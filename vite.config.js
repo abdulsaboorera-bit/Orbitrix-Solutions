@@ -9,6 +9,16 @@ export default defineConfig({
     react(),
     viteCompression({ algorithm: 'brotliCompress' }),
     viteCompression({ algorithm: 'gzip' }),
+    {
+      name: 'diagnose-hanging-build',
+      apply: 'build',
+      enforce: 'post',
+      async closeBundle() {
+        const { default: whyIsNodeRunning } = await import('why-is-node-running');
+        whyIsNodeRunning();
+        setTimeout(() => process.exit(0), 100);
+      },
+    },
   ],
   resolve: {
     alias: {
