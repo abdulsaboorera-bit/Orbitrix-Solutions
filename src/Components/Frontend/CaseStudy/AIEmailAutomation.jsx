@@ -12,9 +12,6 @@ import {
   faPlay,
   faInbox,
   faFilter,
-  faPaperPlane,
-  faHeadset,
-  faMoneyBill,
   faCogs,
   faChartLine,
 } from '@fortawesome/free-solid-svg-icons';

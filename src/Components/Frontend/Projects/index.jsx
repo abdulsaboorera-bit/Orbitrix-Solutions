@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faExternalLinkAlt, faCode, faSearch, faRobot } from '@fortawesome/free-solid-svg-icons';
+import PageIntro, { PageGuide } from '../../PageIntro';
 import SEO from '../../SEO';
 import Footer from '../../Footer';
 import { projects } from '../../../Data/projects';
@@ -30,29 +31,31 @@ const Projects = () => {
     <main id="main-content">
       <SEO
         title="Our Projects | Web Dev, SEO & AI Automation Portfolio – Orbitrix Solutions"
-        description="Explore Orbitrix Solutions' portfolio of WordPress websites, SEO campaigns, and AI-powered social media automation. Custom web development, search engine optimization, and intelligent automation projects with measurable results."
+        description="Browse WordPress and React sites, SEO campaigns and automation workflows from Orbitrix Solutions. Read the project briefs and explore the finished work."
         keywords="web development portfolio, WordPress development, custom websites, SEO services, AI automation, social media automation, Orbitrix Solutions portfolio, responsive web design"
       />
 
+      <PageIntro
+        label="Orbitrix portfolio"
+        title="Projects we’ve worked on"
+        description="Explore websites, search campaigns and automation workflows. Open a case study to see the work behind the interface, from the original brief to the features we delivered."
+      />
       <section className="projects-page" aria-label="Projects">
-        {/* Hero */}
-        <div className="projects-hero reveal-blur">
-          <div className="projects-hero-inner">
-            <span className="about-label">OUR WORK</span>
-            <h1>Our Work Speaks for Itself</h1>
-            <p>
-              From custom WordPress builds and data-driven SEO campaigns to AI-powered social media automation,
-              every project we deliver is designed to perform and convert.
-            </p>
-            <div className="projects-hero-categories">
-              <span className="projects-hero-cat">Web Development</span>
-              <span className="projects-hero-cat-dot"></span>
-              <span className="projects-hero-cat">SEO</span>
-              <span className="projects-hero-cat-dot"></span>
-              <span className="projects-hero-cat">AI Automation</span>
-            </div>
-          </div>
-        </div>
+        <nav className="projects-hero-categories" aria-label="Filter projects">
+          <Link className="projects-hero-cat" to="/projects" aria-current={!categoryFilter || categoryFilter === 'all' ? 'page' : undefined}>
+            All projects
+          </Link>
+          {Object.entries(categoryLabels).map(([category, label]) => (
+            <Link
+              className="projects-hero-cat"
+              key={category}
+              to={`/projects?category=${category}`}
+              aria-current={categoryFilter === category ? 'page' : undefined}
+            >
+              {label}
+            </Link>
+          ))}
+        </nav>
 
         {/* Category heading */}
         {categoryFilter && categoryFilter !== 'all' && (
@@ -75,14 +78,14 @@ const Projects = () => {
               key={project.slug}
               className="project-card reveal-scale"
               role="listitem"
-              style={{ transitionDelay: `${index * 100}ms` }}
+              style={{ transitionDelay: `${(index % 3) * 65}ms` }}
             >
               <Link to={`/projects/${project.slug}`} className="project-card-link" aria-label={`View case study: ${project.name}`}>
                 <div className="project-thumb">
                   {project.thumb ? (
-                    <img src={project.thumb} alt={`${project.name} preview`} loading="lazy" width="800" height="380" decoding="async" />
+                    <img src={project.thumb} alt={`${project.name} preview`} loading={index < 2 ? "eager" : "lazy"} width="800" height="380" decoding="async" />
                   ) : (
-                    <div className="project-thumb-placeholder" style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #0b5c61 0%, #1aa18a 50%, #63c6b8 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '1.1rem', letterSpacing: '0.05em' }}>
+                    <div className="project-thumb-placeholder" style={{ width: '100%', height: '100%', background: '#0b5c61', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '1.1rem', letterSpacing: '0.05em' }}>
                       {project.name}
                     </div>
                   )}
@@ -123,24 +126,16 @@ const Projects = () => {
           )))}
         </div>
 
-        {/* CTA */}
-        <div className="projects-cta reveal-scale">
-          <h2>Ready to Start Your Project?</h2>
-          <p>
-            Let Orbitrix Solutions build your next website or SEO campaign.
-            We deliver measurable results for businesses across Pakistan and beyond.
-          </p>
-          <div className="projects-cta-actions">
-            <Link to="/contact" className="projects-cta-btn primary">
-              Get a Free Quote
-              <FontAwesomeIcon icon={faArrowRight} />
-            </Link>
-            <Link to="/about" className="projects-cta-btn secondary">
-              About Us
-            </Link>
-          </div>
-        </div>
       </section>
+      <PageGuide id="planning" title="Planning something similar?"
+        intro="You don’t need to write a technical brief. Send us the part of a project that caught your eye and a few lines about how your business works."
+        items={[
+          ['For an online shop', 'Tell us how people compare products and where you manage stock. We can look at search, product options, checkout and what happens when something sells out.'],
+          ['For a booking site', 'Explain who controls the calendar, how staff confirm a request and how a customer changes a reservation. These details shape the booking flow more than the number of pages.'],
+          ['For an automated workflow', 'Describe the first event and the last action, such as receiving a message and assigning a task. Include one example that needs a person to make a decision.'],
+        ]}>
+        <Link to="/services">Compare services ↗</Link>
+      </PageGuide>
 
       <Footer />
     </main>

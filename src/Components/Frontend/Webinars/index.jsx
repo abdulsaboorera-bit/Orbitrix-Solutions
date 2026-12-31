@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import PageIntro from '../../PageIntro';
 import { Link } from 'react-router-dom'
 import SEO from '../../SEO'
 import Footer from '../../Footer'
@@ -150,38 +151,7 @@ const Webinars = () => {
       />
 
       {/* ─── HERO ─── */}
-      <section className="wb-hero">
-        <div className="wb-hero-bg" aria-hidden="true">
-          <div className="wb-orb wb-orb-1" />
-          <div className="wb-orb wb-orb-2" />
-          <div className="wb-orb wb-orb-3" />
-        </div>
-        <div className="wb-hero-content">
-          <span className="wb-hero-badge">Free Learning Resources</span>
-          <h1 className="wb-hero-title">
-            Webinars &amp; Resources
-            <br />
-            <span className="wb-hero-gradient">Coming Soon</span>
-          </h1>
-          <p className="wb-hero-sub">
-            We're preparing free educational webinars on web development, SEO, AI automation, and digital marketing. Stay tuned.
-          </p>
-          <div className="wb-hero-stats">
-            <div className="wb-stat">
-              <strong>100%</strong>
-              <span>Free to Attend</span>
-            </div>
-            <div className="wb-stat">
-              <strong>6</strong>
-              <span>Topics Covered</span>
-            </div>
-            <div className="wb-stat">
-              <strong>Live Q&amp;A</strong>
-              <span>Every Session</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro label="Learning resources" title="Webinars we’re putting together" description="We’re preparing free sessions on building websites, improving search, and setting up automation. Browse the topics below." />
 
       {/* ─── TOPICS COVERED ─── */}
       <section className="wb-section wb-topics-section">

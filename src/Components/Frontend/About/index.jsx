@@ -2,45 +2,39 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faLinkedin, faGithub } from '@fortawesome/free-brands-svg-icons'
+import PageIntro, { PageGuide, PageSections } from '../../PageIntro';
 import SEO from '../../SEO'
-import Hero from './Hero'
 import Footer from '../../Footer'
 import Breadcrumbs from '../../Breadcrumbs'
+import founderPhoto from '../../../Images/AbdulSaboor.webp'
 import './index.css'
 
 const teamMembers = [
   {
     name: 'Abdul Saboor',
     role: 'Founder & Lead Developer',
-    bio: 'Full-stack developer with expertise in React, WordPress, and modern web technologies. Passionate about building high-performance digital experiences that drive business growth.',
+    bio: 'Abdul leads development at Orbitrix. He works with React and WordPress and builds integrations that connect websites to the tools teams use every day.',
     linkedin: 'https://www.linkedin.com/in/abdul-saboor-5677643b4/',
     github: 'https://github.com/abdulsaboorera-bit',
   },
 ]
 
-const certifications = [
-  { name: 'Google Analytics', issuer: 'Google' },
-  { name: 'SEO Fundamentals', issuer: 'HubSpot Academy' },
-  { name: 'Digital Marketing', issuer: 'Google Digital Garage' },
-  { name: 'React Development', issuer: 'Meta' },
-]
-
 const values = [
   {
-    title: 'Results-Driven',
-    description: 'Every decision we make is guided by measurable outcomes. We focus on strategies that deliver real business growth, not vanity metrics.',
+    title: 'Agree on what success looks like',
+    description: 'We start with a task you want to improve, such as getting more booking inquiries or spending less time updating listings.',
   },
   {
-    title: 'Transparent Communication',
-    description: 'We believe in honest, clear communication. You will always know the status of your project, what we are working on, and what to expect next.',
+    title: 'Show the work as it develops',
+    description: 'We share drafts and demos so you can give feedback before the final build.',
   },
   {
-    title: 'Quality Over Speed',
-    description: 'We never cut corners. Every project is built to last with clean code, tested functionality, and attention to detail that shows.',
+    title: 'Test the parts people rely on',
+    description: 'Before launch, we check the paths people take to book, make an inquiry, or find what they came for.',
   },
   {
-    title: 'Long-Term Partnership',
-    description: 'We are not just a vendor — we are your digital partner. We invest in understanding your business so we can grow together over time.',
+    title: 'Make the handover clear',
+    description: 'We show your team how to make everyday updates and explain where to get help if you need it.',
   },
 ]
 
@@ -55,7 +49,6 @@ const aboutSchema = {
     "name": "Orbitrix Solutions",
     "url": "https://orbitrixsolutions.com",
     "foundingDate": "2024",
-    "numberOfEmployees": "5+",
     "areaServed": [
       "United States", "Canada", "United Kingdom", "Germany", "Netherlands"
     ]
@@ -66,20 +59,38 @@ const Index = () => {
   return (
     <main id="main-content">
       <SEO
-        title="About Orbitrix Solutions | 80+ Projects, 15 Countries, Web & AI Agency"
-        description="Orbitrix Solutions is a web development, SEO & AI automation agency with 80+ projects delivered across 15+ countries. Meet our team and see our work."
+        title="About Orbitrix Solutions | Our Team and Approach"
+        description="Meet Orbitrix Solutions, a Lahore-based team building websites, improving search visibility, and automating everyday business workflows."
         keywords="about Orbitrix Solutions, web development agency, AI automation agency, SEO services, React development, WordPress development"
         schema={aboutSchema}
       />
       <Breadcrumbs />
-      <Hero />
+      <PageIntro
+        label="About Orbitrix"
+        title="The people behind the work"
+        description="We’re a web development and automation team based in Lahore. We work remotely with businesses that need a site they can manage, a better way to reach customers, or help with tasks they still do by hand."
+      >
+        <div className="page-intro-actions">
+          <a className="page-intro-primary" href="#founder">Meet the founder <span aria-hidden="true">&darr;</span></a>
+          <Link className="page-intro-secondary" to="/contact">Get in touch</Link>
+        </div>
+      </PageIntro>
+      <PageSections items={[['our-story', 'Our story'], ['principles', 'Working principles'], ['founder', 'Meet the founder'], ['collaboration', 'Staying in touch']]} />
+      <PageGuide id="our-story" title="Why we work on both sides of the screen"
+        intro="A visitor sees a booking button. Behind it, someone has to check availability, send a confirmation and keep a calendar up to date. We think about both people when we design a website."
+        items={[
+          ['Where we started', 'Orbitrix is based in Lahore, Pakistan. Our work in WordPress and React brings us into contact with the people who manage sites every day, from the editor updating a product to the person answering the phone. Their questions shape what we build.'],
+          ['Where search and automation fit', 'A redesign can leave an old link pointing to an error page. A new form can send a sales lead to an inbox nobody checks. That’s why we trace the route from a customer’s search to the person who handles the request.'],
+          ['What we want to leave behind', 'Your team should be able to publish a change, check what came in and see what needs attention. We plan training, access and handover alongside the design so you can keep working after launch.'],
+        ]}>
+        <Link to="/projects">See examples of our work ↗</Link>
+      </PageGuide>
 
       {/* Values Section */}
-      <section className="about-values-section reveal-blur">
+      <section id="principles" className="about-values-section reveal-blur">
         <div className="about-values-container">
           <div className="about-values-header">
-            <span className="about-label">OUR VALUES</span>
-            <h2>What Drives Everything We Do</h2>
+            <h2>How we work with you</h2>
           </div>
           <div className="about-values-grid stagger-children">
             {values.map((value) => (
@@ -93,36 +104,32 @@ const Index = () => {
       </section>
 
       {/* Team Section */}
-      <section className="about-team-section reveal-blur">
+      <section className="about-team-section reveal-blur" id="founder">
         <div className="about-team-container">
           <div className="about-team-header">
-            <span className="about-label">OUR TEAM</span>
-            <h2>Meet the People Behind Orbitrix</h2>
-            <p>
-              A dedicated team of developers, designers, and strategists committed to delivering exceptional results for every client.
-            </p>
+            <h2>Meet the founder</h2>
           </div>
 
           <div className="about-team-grid stagger-children">
             {teamMembers.map((member) => (
               <div className="about-team-card reveal-scale" key={member.name}>
-                <div className="about-team-avatar">
-                  {member.name.charAt(0)}
-                </div>
-                <h3>{member.name}</h3>
-                <span className="about-team-role">{member.role}</span>
-                <p>{member.bio}</p>
-                <div className="about-team-socials">
-                  {member.linkedin && (
-                    <a href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} LinkedIn`}>
-                      <FontAwesomeIcon icon={faLinkedin} />
-                    </a>
-                  )}
-                  {member.github && (
-                    <a href={member.github} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} GitHub`}>
-                      <FontAwesomeIcon icon={faGithub} />
-                    </a>
-                  )}
+                <img className="about-team-portrait" src={founderPhoto} alt={member.name} width="711" height="648" loading="lazy" decoding="async" />
+                <div className="about-team-details">
+                  <h3><Link to="/about/ceo">{member.name}</Link></h3>
+                  <span className="about-team-role">{member.role}</span>
+                  <p>{member.bio}</p>
+                  <div className="about-team-socials">
+                    {member.linkedin && (
+                      <a href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} LinkedIn`}>
+                        <FontAwesomeIcon icon={faLinkedin} />
+                      </a>
+                    )}
+                    {member.github && (
+                      <a href={member.github} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} GitHub`}>
+                        <FontAwesomeIcon icon={faGithub} />
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}
@@ -130,29 +137,15 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Certifications */}
-      <section className="about-certs-section reveal-blur">
-        <div className="about-certs-container">
-          <span className="about-label">CERTIFICATIONS</span>
-          <h2 style={{ textAlign: 'center', marginTop: '12px' }}>
-            Trusted & Certified
-          </h2>
-          <div className="about-certs-grid stagger-children">
-            {certifications.map((cert) => (
-              <div className="about-cert-badge reveal-scale" key={cert.name}>
-                <div className="about-cert-icon">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 15l-2 5l-1-3h-3l2.5-2L5 10l3 1l1-3l3 2l3-2l1 3l3-1l-2.5 3l2.5 2h-3l-1 3z"/>
-                    <circle cx="12" cy="12" r="10"/>
-                  </svg>
-                </div>
-                <strong>{cert.name}</strong>
-                <span>{cert.issuer}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      <PageGuide id="collaboration" title="Working together across time zones"
+        intro="If your team is several hours away from Lahore, a question about a button shouldn’t cost you a whole day. We agree on the times and channels that suit the people doing the work."
+        items={[
+          ['A clear person to ask', 'We identify who can answer product questions, who looks after technical access and who makes the final decision. Those can be three different people or just you.'],
+          ['Feedback that travels well', 'A working link or a short walkthrough gives you something concrete to try. We ask for feedback on specific tasks, such as whether a first-time buyer can find delivery costs before checkout.'],
+          ['When priorities change', 'If a new requirement comes up, we explain its effect on the plan. You can swap it for something less urgent, adjust the schedule or keep it for a later release.'],
+        ]}>
+        <Link to="/testimonials">Read client feedback ↗</Link>
+      </PageGuide>
 
       <Footer />
     </main>

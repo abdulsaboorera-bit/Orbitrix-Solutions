@@ -36,7 +36,7 @@
   inset: 0;
   border-radius: 50%;
   border: 2px solid rgba(26, 129, 135, 0.2);
-  animation: ai-logo-spin 4s linear infinite;
+  animation: ai-logo-spin 4s linear 1;
 }
 
 .ai-agent-logo-ring.ai-ring-2 {
@@ -51,10 +51,10 @@
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0b5c61, #1a8187, #63c6b8);
+  background: #0b5c61;
   z-index: 1;
   box-shadow: 0 8px 32px rgba(26, 129, 135, 0.4);
-  animation: ai-logo-glow 2.5s ease-in-out infinite;
+  animation: ai-logo-glow 2.5s ease-in-out 1;
 }
 
 @keyframes ai-logo-spin {
@@ -97,7 +97,7 @@
 
 /* ===== PIPELINE CONTAINER ===== */
 .ai-pipeline-container {
-  background: linear-gradient(165deg, rgba(26, 129, 135, 0.03) 0%, rgba(253, 250, 243, 0.95) 30%, rgba(99, 198, 184, 0.03) 100%);
+  background: var(--orbit-surface);
   border: 1px solid rgba(26, 129, 135, 0.08);
   border-radius: 28px;
   padding: 56px 20px 40px;
@@ -123,7 +123,7 @@
   height: 100%;
   width: 0;
   border-radius: 4px;
-  background: linear-gradient(90deg, #0b5c61, #1a8187, #63c6b8, #1a8187);
+  background: #0b5c61;
   background-size: 300% 100%;
   transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
   animation: ai-flow-anim 2.5s ease-in-out infinite;
@@ -153,7 +153,7 @@
 
 .ai-flow-bullet.on {
   left: var(--p);
-  animation: ai-bullet-pulse 1s ease-in-out infinite;
+  animation: ai-bullet-pulse 1s ease-in-out 1;
 }
 
 @keyframes ai-bullet-pulse {
@@ -217,11 +217,11 @@
 
 /* ---- Unique colors per node ---- */
 .ai-n--agent .ai-n__icon {
-  background: linear-gradient(135deg, #062b29, #0b5c61);
+  background: #062b29;
   box-shadow: 0 8px 28px rgba(6, 43, 41, 0.4);
 }
 .ai-n--agent.on .ai-n__icon {
-  animation: ai-glow-agent 2.2s ease-in-out infinite;
+  animation: ai-glow-agent 2.2s ease-in-out 1;
 }
 @keyframes ai-glow-agent {
   0%, 100% { box-shadow: 0 8px 28px rgba(6, 43, 41, 0.4); }
@@ -229,27 +229,27 @@
 }
 
 .ai-n--scrape .ai-n__icon {
-  background: linear-gradient(135deg, #1a8187, #2ab5a8);
+  background: #1a8187;
   box-shadow: 0 8px 28px rgba(26, 129, 135, 0.35);
 }
 
 .ai-n--analysis .ai-n__icon {
-  background: linear-gradient(135deg, #059669, #34d399);
+  background: #059669;
   box-shadow: 0 8px 28px rgba(5, 150, 105, 0.35);
 }
 
 .ai-n--create .ai-n__icon {
-  background: linear-gradient(135deg, #d97706, #f59e0b);
+  background: #d97706;
   box-shadow: 0 8px 28px rgba(217, 119, 6, 0.35);
 }
 
 .ai-n--publish .ai-n__icon {
-  background: linear-gradient(135deg, #2563eb, #60a5fa);
+  background: #2563eb;
   box-shadow: 0 8px 28px rgba(37, 99, 235, 0.35);
 }
 
 .ai-n--results .ai-n__icon {
-  background: linear-gradient(135deg, #7c3aed, #a78bfa);
+  background: #7c3aed;
   box-shadow: 0 8px 28px rgba(124, 58, 237, 0.35);
 }
 
@@ -280,15 +280,15 @@
 
 .ai-n--agent.on .ai-r--1 {
   border-color: rgba(26, 129, 135, 0.2);
-  animation: ai-orbit 3s linear infinite;
+  animation: ai-orbit 3s linear 1;
 }
 .ai-n--agent.on .ai-r--2 {
   border-color: rgba(99, 198, 184, 0.12);
-  animation: ai-orbit 4.5s linear infinite reverse;
+  animation: ai-orbit 4.5s linear 1 reverse;
 }
 .ai-n--agent.on .ai-r--3 {
   border-color: rgba(26, 129, 135, 0.06);
-  animation: ai-orbit 6s linear infinite;
+  animation: ai-orbit 6s linear 1;
 }
 
 @keyframes ai-orbit {
@@ -386,7 +386,7 @@
   box-shadow: 0 4px 14px rgba(26, 129, 135, 0.12);
   left: var(--tx);
   top: var(--ty);
-  animation: ai-float 2s ease-in-out var(--d) infinite alternate;
+  animation: ai-float 2s ease-in-out var(--d) 1 alternate;
 }
 
 .ai-f svg {
@@ -570,7 +570,7 @@
 .ai-m svg { color: #7c3aed; font-size: .78rem; }
 
 .ai-metric-num {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 1rem;
   font-weight: 700;
   color: var(--orbit-deep);
@@ -606,7 +606,7 @@
 .ai-s.on { opacity: 1; color: var(--orbit-deep); }
 
 .ai-s__n {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-weight: 700;
   font-size: .82rem;
   color: var(--orbit-teal);
@@ -634,18 +634,18 @@
   width: 32px;
   height: 32px;
   border-radius: 50%;
-  background: linear-gradient(135deg, #0b5c61, #1a8187, #63c6b8);
+  background: #0b5c61;
   display: flex;
   align-items: center;
   justify-content: center;
   color: #fff;
   font-size: 0.75rem;
   box-shadow: 0 0 18px rgba(26, 129, 135, 0.5), 0 0 36px rgba(99, 198, 184, 0.2);
-  animation: ai-traveler-pulse 0.8s ease-in-out infinite;
+  animation: ai-traveler-pulse 0.8s ease-in-out 1;
 }
 
 .ai-traveler--done .ai-traveler__icon {
-  background: linear-gradient(135deg, #059669, #34d399);
+  background: #059669;
   box-shadow: 0 0 22px rgba(5, 150, 105, 0.6), 0 0 44px rgba(52, 211, 153, 0.25);
 }
 
@@ -729,8 +729,8 @@
 }
 
 .ai-plat--active .ai-plat__line {
-  background: linear-gradient(180deg, var(--orbit-teal), transparent);
-  animation: ai-connector-pulse 1.5s ease-in-out infinite;
+  background: #0b5c61;
+  animation: ai-connector-pulse 1.5s ease-in-out 1;
 }
 
 .ai-plat__dot {
@@ -746,7 +746,7 @@
   background: var(--orbit-teal);
   border-color: #63c6b8;
   box-shadow: 0 0 16px rgba(26, 129, 135, 0.5);
-  animation: ai-dot-glow 1.2s ease-in-out infinite;
+  animation: ai-dot-glow 1.2s ease-in-out 1;
 }
 
 @keyframes ai-connector-pulse {
@@ -789,9 +789,9 @@
   transition: all 0.5s ease;
 }
 
-.ai-plat__icon--fb { background: linear-gradient(135deg, #1877F2, #42A5F5); }
-.ai-plat__icon--ig { background: linear-gradient(135deg, #E4405F, #F77737, #FCAF45); }
-.ai-plat__icon--li { background: linear-gradient(135deg, #0A66C2, #2196F3); }
+.ai-plat__icon--fb { background: #1877F2; }
+.ai-plat__icon--ig { background: #E4405F; }
+.ai-plat__icon--li { background: #0A66C2; }
 
 .ai-plat--active .ai-plat__icon {
   transform: scale(1.1);
@@ -831,7 +831,7 @@
 .ai-plat__post-img {
   width: 100%;
   height: 80px;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.08), rgba(99, 198, 184, 0.08));
+  background: var(--orbit-surface);
   border-radius: 8px;
   display: flex;
   flex-direction: column;
@@ -849,11 +849,11 @@
 .ai-plat__post-img svg { font-size: 1.2rem; }
 
 .ai-plat__post-img--ig {
-  background: linear-gradient(135deg, rgba(228, 64, 95, 0.08), rgba(247, 119, 55, 0.08));
+  background: var(--orbit-surface);
 }
 
 .ai-plat__post-img--li {
-  background: linear-gradient(135deg, rgba(10, 102, 194, 0.08), rgba(33, 150, 243, 0.08));
+  background: var(--orbit-surface);
 }
 
 /* Posting animation */
@@ -861,8 +861,8 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
-  animation: ai-post-shimmer 2s ease-in-out infinite;
+  background: transparent;
+  animation: ai-post-shimmer 2s ease-in-out 1;
 }
 
 @keyframes ai-post-shimmer {
@@ -922,7 +922,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #fff;
-  background: linear-gradient(135deg, #0b5c61, #1a8187);
+  background: #0b5c61;
   border: none;
   border-radius: 999px;
   cursor: pointer;
@@ -938,7 +938,7 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  background: transparent;
   opacity: 0;
   transition: opacity 0.3s ease;
 }
@@ -957,8 +957,8 @@
 .ai-replay-btn:disabled { cursor: not-allowed; opacity: 0.75; }
 
 .ai-replay-btn--running {
-  background: linear-gradient(135deg, #0b5c61, #63c6b8);
-  animation: ai-btn-shimmer 1.5s ease-in-out infinite;
+  background: #0b5c61;
+  animation: ai-btn-shimmer 1.5s ease-in-out 1;
 }
 
 @keyframes ai-btn-shimmer {
@@ -972,7 +972,7 @@
 }
 
 .ai-replay-btn--running .ai-replay-btn__icon {
-  animation: ai-spin-icon 1s linear infinite;
+  animation: ai-spin-icon 1s linear 1;
 }
 
 @keyframes ai-spin-icon {
@@ -990,7 +990,7 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   color: #fff;
-  background: linear-gradient(135deg, #25D366, #128C7E);
+  background: #117758;
   border: none;
   border-radius: 999px;
   cursor: pointer;
@@ -1006,7 +1006,7 @@
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, rgba(255,255,255,0.15), transparent);
+  background: transparent;
   opacity: 0;
   transition: opacity 0.3s ease;
 }

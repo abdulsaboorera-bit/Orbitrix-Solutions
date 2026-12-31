@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
+import PageIntro from '../../PageIntro';
 import SEO from '../../SEO'
 import Footer from '../../Footer'
 import './index.css'
@@ -19,7 +20,7 @@ const partnershipTypes = [
       'White-label all services under your brand',
       'Dedicated account manager',
       'Priority turnaround times',
-      'Custom pricing and margins',
+      'An agreed scope for each project',
       'Monthly performance reports',
     ],
   },
@@ -50,7 +51,7 @@ const partnershipTypes = [
     subtitle: 'Earn Commissions',
     description: 'Refer clients to Orbitrix Solutions and earn generous commissions for every successful project. No expertise required — just share our services with your network.',
     features: [
-      'Up to 20% commission on first project',
+      'Terms agreed before the first referral',
       'Recurring revenue for ongoing clients',
       'Real-time tracking dashboard',
       'Marketing materials provided',
@@ -159,27 +160,6 @@ const steps = [
   },
 ]
 
-const testimonials = [
-  {
-    quote: "Partnering with Orbitrix has been transformative for our agency. We've expanded our service offerings without hiring a single developer. Their white-label work is flawless.",
-    name: "Sarah Mitchell",
-    role: "CEO, Digital Pulse Agency",
-    location: "New York, USA",
-  },
-  {
-    quote: "The referral program is incredibly straightforward. We earn recurring commissions for simply connecting our clients with Orbitrix. Their team always delivers exceptional results.",
-    name: "James Chen",
-    role: "Managing Director, GrowthPath Consulting",
-    location: "London, UK",
-  },
-  {
-    quote: "We integrated Orbitrix's development capabilities with our SaaS platform. The co-development process was seamless, and our clients love the enhanced features.",
-    name: "Priya Sharma",
-    role: "CTO, TechFlow Solutions",
-    location: "Toronto, Canada",
-  },
-]
-
 const useReveal = () => {
   useEffect(() => {
     const nodes = document.querySelectorAll('.pt-reveal')
@@ -263,7 +243,7 @@ const Partners = () => {
     try {
       const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
           ...formData,
           type: 'partner-application',
@@ -295,38 +275,7 @@ const Partners = () => {
       />
 
       {/* ─── HERO ─── */}
-      <section className="pt-hero">
-        <div className="pt-hero-bg" aria-hidden="true">
-          <div className="pt-orb pt-orb-1" />
-          <div className="pt-orb pt-orb-2" />
-        </div>
-        <div className="pt-hero-content">
-          <span className="pt-hero-badge">Partner Program</span>
-          <h1 className="pt-hero-title">
-            Partner With
-            <br />
-            <span className="pt-hero-gradient">Orbitrix Solutions</span>
-          </h1>
-          <p className="pt-hero-sub">
-            Join our partner network and grow your business. We provide the expertise,
-            technology, and support — you bring the clients and relationships.
-          </p>
-          <div className="pt-hero-stats">
-            <div className="pt-stat">
-              <strong>20%</strong>
-              <span>Commission Rate</span>
-            </div>
-            <div className="pt-stat">
-              <strong>3-5</strong>
-              <span>Day Approval</span>
-            </div>
-            <div className="pt-stat">
-              <strong>100%</strong>
-              <span>White-Label Ready</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro label="Partner program" title="Work with Orbitrix on client projects" description="If clients need web development, search support, or automation, we can discuss a referral or work together behind the scenes." />
 
       {/* ─── PARTNERSHIP TYPES ─── */}
       <section className="pt-section">
@@ -397,39 +346,6 @@ const Partners = () => {
                 <h4>{step.title}</h4>
                 <p>{step.description}</p>
                 {i < steps.length - 1 && <div className="pt-step-connector" />}
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ─── TESTIMONIALS ─── */}
-      <section className="pt-section pt-testimonials-section">
-        <div className="pt-container">
-          <div className="pt-section-header pt-reveal">
-            <span className="pt-label">Partner Stories</span>
-            <h2>What Our Partners Say</h2>
-          </div>
-          <div className="pt-testimonials-grid">
-            {testimonials.map((t, i) => (
-              <div className="pt-testimonial-card pt-reveal" key={i}>
-                <div className="pt-testimonial-quote">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M3 21c3 0 7-1 7-8V5c0-1.25-.756-2.017-2-2H4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2 1 0 1 0 1 1v1c0 1-1 2-2 2s-1 .008-1 1.031V21z"/>
-                    <path d="M15 21c3 0 7-1 7-8V5c0-1.25-.757-2.017-2-2h-4c-1.25 0-2 .75-2 1.972V11c0 1.25.75 2 2 2h.75c0 2.25.25 4-2.75 4v3z"/>
-                  </svg>
-                </div>
-                <p className="pt-testimonial-text">{t.quote}</p>
-                <div className="pt-testimonial-author">
-                  <div className="pt-testimonial-avatar">
-                    {t.name.charAt(0)}
-                  </div>
-                  <div>
-                    <strong>{t.name}</strong>
-                    <span>{t.role}</span>
-                    <span className="pt-testimonial-location">{t.location}</span>
-                  </div>
-                </div>
               </div>
             ))}
           </div>

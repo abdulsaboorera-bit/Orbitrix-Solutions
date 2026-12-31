@@ -6,9 +6,36 @@ import {
   faCode,
   faSearch,
   faBolt,
+  faRobot,
+  faSitemap,
+  faEnvelope,
 } from '@fortawesome/free-solid-svg-icons';
 
 const toolsData = [
+  {
+    id: 'robots-txt-generator',
+    title: 'Robots.txt Generator',
+    description: 'Create a robots.txt file that guides crawlers to the public parts of your website.',
+    icon: faRobot,
+    path: '/tools/robots-txt-generator',
+    badge: 'Free',
+  },
+  {
+    id: 'sitemap-generator',
+    title: 'Sitemap Generator',
+    description: 'Turn a list of pages into an XML sitemap for your site.',
+    icon: faSitemap,
+    path: '/tools/sitemap-generator',
+    badge: 'Free',
+  },
+  {
+    id: 'email-signature-generator',
+    title: 'Email Signature Generator',
+    description: 'Put your name, role, company and contact links into a reusable email signature.',
+    icon: faEnvelope,
+    path: '/tools/email-signature-generator',
+    badge: 'Free',
+  },
   {
     id: 'privacy-policy-generator',
     title: 'Privacy Policy Generator',
@@ -50,11 +77,11 @@ const toolsData = [
     badge: 'Free',
   },
   {
-    id: 'pricing-calculator',
-    title: 'Pricing Calculator',
-    description: 'Get an instant estimate for web development, SEO, digital marketing, and AI automation services.',
+    id: 'speed-test',
+    title: 'Website Speed Test',
+    description: 'Check how quickly a page loads and find improvements to try on mobile and desktop.',
     icon: faBolt,
-    path: '/pricing-calculator',
+    path: '/tools/speed-test',
     badge: 'Free',
   },
   {

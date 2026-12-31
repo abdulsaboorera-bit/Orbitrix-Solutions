@@ -13,6 +13,7 @@ const Footer = () => {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [toast, setToast] = useState('')
+  const [subscribing, setSubscribing] = useState(false)
   const timeoutRef = useRef(null)
 
   useEffect(() => {
@@ -23,56 +24,54 @@ const Footer = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault()
+    if (subscribing) return
+    setToast('')
     const trimmed = email.trim()
     if (!trimmed) { setError('Please enter your email.'); return }
     if (!emailPattern.test(trimmed)) { setError('Enter a valid email address.'); return }
     setError('')
+    setSubscribing(true)
 
     try {
       const response = await fetch('https://formspree.io/f/xpqgpzdq', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({ email: trimmed, type: 'newsletter' }),
       })
 
-      if (response.ok) {
-        setToast('Thanks! You are subscribed.')
-        setEmail('')
-      } else {
-        setToast('Thanks! You are subscribed.')
-        setEmail('')
-      }
-    } catch {
-      setToast('Thanks! You are subscribed.')
-      setEmail('')
-    }
+      if (!response.ok) throw new Error('Subscription request failed')
 
-    if (timeoutRef.current) clearTimeout(timeoutRef.current)
-    timeoutRef.current = setTimeout(() => setToast(''), 3000)
+      setToast('Thanks for signing up.')
+      setEmail('')
+      clearTimeout(timeoutRef.current)
+      timeoutRef.current = setTimeout(() => setToast(''), 5000)
+    } catch {
+      setError('We couldn’t sign you up. Please try again.')
+    } finally {
+      setSubscribing(false)
+    }
   }
 
   return (
     <>
       {/* ─── CTA BANNER ─── */}
       <section className="f-cta">
-        <div className="f-cta-glow" />
         <div className="f-cta-inner">
           <h2 className="f-cta-title">
-            Ready to <span className="f-cta-gradient">Outperform Your Competition</span>?
+            What are you working on?
           </h2>
           <p className="f-cta-sub">
-            Your competitors are investing in their digital presence. Don't let them capture your customers first.
-            Let's build a website and strategy that positions you as the obvious choice.
+            Tell us what you’d like to build or improve. A link to your current site is a good place to start.
           </p>
           <div className="f-cta-actions">
             <Link to="/contact" className="f-cta-btn primary">
-              Get Your Free Strategy Session
+              Tell us about your project
               <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
                 <path d="M3 8h10m0 0L9 4m4 4L9 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
               </svg>
             </Link>
             <a href="https://wa.me/qr/7GSRQFMD6AMZG1" target="_blank" rel="noopener noreferrer" className="f-cta-btn whatsapp">
-              Book a Consultation
+              Chat on WhatsApp
             </a>
           </div>
         </div>
@@ -80,13 +79,6 @@ const Footer = () => {
 
       {/* ─── MAIN FOOTER ─── */}
       <footer className="f-premium">
-        {/* Animated grid pattern */}
-        <div className="f-grid-pattern" />
-        {/* Floating blurred shapes */}
-        <div className="f-float f-float-1" />
-        <div className="f-float f-float-2" />
-        <div className="f-float f-float-3" />
-
         <div className="f-container">
 
           {/* ─── TOP ROW: Brand + Links ─── */}
@@ -97,22 +89,8 @@ const Footer = () => {
                 <img src={logo} alt="Orbitrix Solutions" className="f-brand-logo" width="220" height="56" loading="lazy" style={{ objectFit: 'contain' }} />
               </Link>
               <p className="f-brand-desc">
-                We help ambitious businesses across the USA, UK, Canada, and Europe build high-performance digital presences that attract more customers and drive measurable growth.
+                A web development, SEO, and automation team based in Lahore, working with clients around the world.
               </p>
-              <div className="f-trust-badges">
-                <div className="f-trust-badge">
-                  <span className="f-trust-num">80+</span>
-                  <span className="f-trust-label">Projects Delivered</span>
-                </div>
-                <div className="f-trust-badge">
-                  <span className="f-trust-num">15+</span>
-                  <span className="f-trust-label">Global Clients</span>
-                </div>
-                <div className="f-trust-badge">
-                  <span className="f-trust-num">24h</span>
-                  <span className="f-trust-label">Fast Response</span>
-                </div>
-              </div>
               <div className="f-socials">
                 <a className="f-social" href="https://www.linkedin.com/in/abdul-saboor-5677643b4/" target="_blank" rel="noreferrer" aria-label="LinkedIn">
                   <LinkedInIcon />
@@ -137,6 +115,8 @@ const Footer = () => {
                 <li><Link to="/about" className="f-link">About Us</Link></li>
                 <li><Link to="/projects" className="f-link">Projects</Link></li>
                 <li><Link to="/careers" className="f-link">Careers</Link></li>
+                <li><Link to="/industries" className="f-link">Industries</Link></li>
+                <li><Link to="/locations" className="f-link">Locations</Link></li>
                 <li><Link to="/contact" className="f-link">Contact Us</Link></li>
                 <li><Link to="/webinars" className="f-link">Webinars</Link></li>
                 <li><Link to="/partners" className="f-link">Partners</Link></li>
@@ -164,7 +144,6 @@ const Footer = () => {
               <ul className="f-links">
                 <li><Link to="/tools" className="f-link">View All Tools</Link></li>
                 <li><Link to="/free-seo-audit" className="f-link">Free SEO Audit</Link></li>
-                <li><Link to="/pricing-calculator" className="f-link">Pricing Calculator</Link></li>
                 <li><Link to="/tools/speed-test" className="f-link">Speed Test</Link></li>
                 <li><Link to="/tools/meta-tag-generator" className="f-link">Meta Tag Generator</Link></li>
                 <li><Link to="/tools/schema-generator" className="f-link">Schema Generator</Link></li>
@@ -183,11 +162,11 @@ const Footer = () => {
               <div className="f-contact-items">
                 <div className="f-contact-item">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                  <span>info@orbitrixsolutions.com</span>
+                  <a href="mailto:info@orbitrixsolutions.com">info@orbitrixsolutions.com</a>
                 </div>
                 <div className="f-contact-item">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                  <span>WhatsApp Us</span>
+                  <a href="https://wa.me/qr/7GSRQFMD6AMZG1">Message us on WhatsApp</a>
                 </div>
                 <div className="f-contact-item">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
@@ -201,14 +180,18 @@ const Footer = () => {
                     <input
                       className={`f-newsletter-input ${error ? 'has-error' : ''}`}
                       type="email"
+                      aria-label="Email address for the newsletter"
+                      aria-describedby={error ? 'footer-newsletter-error' : undefined}
+                      autoComplete="email"
+                      disabled={subscribing}
                       placeholder="Enter your email"
                       value={email}
                       onChange={(e) => { setEmail(e.target.value); if (error) setError('') }}
                       aria-invalid={Boolean(error)}
                     />
-                    {error && <span className="f-newsletter-error">{error}</span>}
+                    {error && <span className="f-newsletter-error" id="footer-newsletter-error" role="alert">{error}</span>}
                   </div>
-                  <button className="f-newsletter-btn" type="submit">Subscribe</button>
+                  <button className="f-newsletter-btn" type="submit" disabled={subscribing}>{subscribing ? 'Signing up…' : 'Subscribe'}</button>
                 </form>
                 {toast && <div className="f-newsletter-toast" role="status">{toast}</div>}
               </div>

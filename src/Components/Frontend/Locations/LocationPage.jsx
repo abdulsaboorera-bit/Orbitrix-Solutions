@@ -1,7 +1,8 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCheckCircle, faArrowRight, faGlobe, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import { faCheckCircle, faArrowRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import PageIntro, { PageSections } from '../../PageIntro';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
 import Footer from '../../Footer';
@@ -203,34 +204,15 @@ const LocationPage = () => {
         schema={locationSchema}
       />
 
-      <Breadcrumbs />
+      <Breadcrumbs currentLabel={data.title} />
 
-      <section className="location-hero">
-        <div className="location-hero-bg" aria-hidden="true">
-          <div className="location-orb orb-1"></div>
-          <div className="location-orb orb-2"></div>
+      <PageIntro label="Working with clients remotely" title={data.title} description={data.subtitle}>
+        <div className="page-intro-actions">
+          <Link className="page-intro-primary" to="/contact">Talk to us <span aria-hidden="true">&#8599;</span></Link>
+          <Link className="page-intro-secondary" to="/locations">Browse locations</Link>
         </div>
-        <div className="location-hero-container">
-          <Link to="/services" className="location-back-link">
-            <FontAwesomeIcon icon={faArrowLeft} />
-            Our Services
-          </Link>
-          <div className="location-badge">
-            <FontAwesomeIcon icon={faGlobe} />
-            {country === 'dubai' ? 'UAE' : country.toUpperCase()}
-          </div>
-          <h1>{data.title}</h1>
-          <p className="location-subtitle">{data.subtitle}</p>
-          <div className="location-stats">
-            {data.stats.map((stat, i) => (
-              <div key={i} className="location-stat">
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      </PageIntro>
+      <PageSections items={[['location-options', 'Services'], ['location-focus', 'Planning for your market'], ['location-cities', 'Cities we work with']]} />
 
       <section className="location-content">
         <div className="location-container">
@@ -238,7 +220,7 @@ const LocationPage = () => {
             <h2>Our Services in {data.cities[0]} & Across {country.toUpperCase()}</h2>
             <p>{data.description}</p>
 
-            <div className="location-services">
+            <div className="location-services" id="location-options">
               <h3>What We Offer</h3>
               <ul>
                 {data.services.map((service, i) => (
@@ -250,13 +232,13 @@ const LocationPage = () => {
               </ul>
             </div>
 
-            <div className="location-seo-section">
-              <h3>Local SEO for {country.toUpperCase()}</h3>
+            <div className="location-seo-section" id="location-focus">
+              <h3>Planning for local search</h3>
               <p>{data.localSeo}</p>
             </div>
 
-            <div className="location-cities">
-              <h3>Cities We Serve</h3>
+            <div className="location-cities" id="location-cities">
+              <h3>Cities we work with remotely</h3>
               <div className="location-cities-grid">
                 {data.cities.map((city, i) => (
                   <span key={i} className="location-city-tag">{city}</span>
@@ -267,7 +249,7 @@ const LocationPage = () => {
 
           <div className="location-sidebar">
             <div className="location-cta-box">
-              <h3>Get Started Today</h3>
+              <h3>Tell us what you need</h3>
               <p>{data.cta}</p>
               <a
                 className="location-cta-btn"

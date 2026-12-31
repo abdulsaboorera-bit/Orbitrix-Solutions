@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import PageIntro from '../../PageIntro';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faSitemap, faCopy, faDownload, faPlus, faTrash, faCheckCircle, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import SEO from '../../SEO';
@@ -16,11 +17,7 @@ const sitemapGeneratorSchema = {
   "name": "Free XML Sitemap Generator",
   "url": "https://orbitrixsolutions.com/tools/sitemap-generator",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const SitemapGenerator = () => {
@@ -152,7 +149,7 @@ const SitemapGenerator = () => {
   const urlCount = urls.filter((u) => u.path.trim()).length;
 
   return (
-    <div className="sitemap-page">
+    <main className="sitemap-page" id="main-content">
       <SEO
         title="Free XML Sitemap Generator | Create Sitemap for SEO | Orbitrix Solutions"
         description="Generate a valid XML sitemap for your website. Add multiple URLs with lastmod, changefreq, and priority settings for better search engine indexing."
@@ -160,14 +157,7 @@ const SitemapGenerator = () => {
         schema={sitemapGeneratorSchema}
       />
 
-      <section className="sitemap-hero">
-        <div className="about-label">FREE SITEMAP GENERATOR</div>
-        <h1>Generate Your XML Sitemap</h1>
-        <p>
-          Create a valid XML sitemap to help search engines discover and index all your pages efficiently.
-          Add URLs, set priorities, and download your sitemap.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="XML sitemap generator" description="Add the pages you want search engines to discover, then download the XML sitemap." />
 
       <div className="sitemap-main">
         <div className="sitemap-form">
@@ -311,7 +301,7 @@ const SitemapGenerator = () => {
       </div>
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

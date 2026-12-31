@@ -2,7 +2,6 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faLightbulb,
-  faRobot,
   faPenFancy,
   faImage,
   faClock,
@@ -10,12 +9,9 @@ import {
   faBolt,
   faHeart,
   faComment,
-  faRetweet,
-  faThumbsUp,
   faCheckCircle,
   faPlay,
   faHashtag,
-  faCalendarAlt,
   faRocket,
   faChartLine,
 } from '@fortawesome/free-solid-svg-icons';

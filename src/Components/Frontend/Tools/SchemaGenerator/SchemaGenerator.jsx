@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import PageIntro from '../../../PageIntro';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCopy,
@@ -69,7 +70,6 @@ const defaultWebSite = {
   searchAction: '',
 };
 
-const defaultBreadcrumbItem = { name: '', url: '' };
 
 const defaultService = {
   name: '',
@@ -84,11 +84,7 @@ const schemaGeneratorAppSchema = {
   "name": "Free Schema Markup Generator",
   "url": "https://orbitrixsolutions.com/tools/schema-generator",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const SchemaGenerator = () => {
@@ -132,7 +128,7 @@ const SchemaGenerator = () => {
           },
           telephone: localBusiness.phone || '+1-555-555-5555',
           openingHours: localBusiness.openingHours || 'Mo-Fr 09:00-17:00',
-          priceRange: localBusiness.priceRange || '$$',
+          ...(localBusiness.priceRange && { priceRange: localBusiness.priceRange }),
         };
       case 'Product':
         return {
@@ -142,8 +138,7 @@ const SchemaGenerator = () => {
           description: product.description || 'Product description.',
           offers: {
             '@type': 'Offer',
-            price: product.price || '9.99',
-            priceCurrency: product.currency || 'USD',
+            ...(product.price && { price: product.price, priceCurrency: product.currency || 'USD' }),
             availability: `https://schema.org/${product.availability || 'InStock'}`,
           },
           image: product.image || 'https://example.com/product.jpg',
@@ -222,7 +217,7 @@ const SchemaGenerator = () => {
 
   const formatJSON = (obj) => {
     const cleaned = Object.fromEntries(
-      Object.entries(obj).filter(([_, v]) => v !== undefined)
+      Object.entries(obj).filter(([, v]) => v !== undefined)
     );
     return JSON.stringify(cleaned, null, 2);
   };
@@ -390,7 +385,7 @@ const SchemaGenerator = () => {
               <label>Price Range</label>
               <input
                 type="text"
-                placeholder="$$"
+                placeholder="Optional"
                 value={localBusiness.priceRange}
                 onChange={(e) => setLocalBusiness({ ...localBusiness, priceRange: e.target.value })}
                 className="sg-input"
@@ -427,7 +422,7 @@ const SchemaGenerator = () => {
                 <label>Price</label>
                 <input
                   type="number"
-                  placeholder="9.99"
+                  placeholder="Optional"
                   value={product.price}
                   onChange={(e) => setProduct({ ...product, price: e.target.value })}
                   className="sg-input"
@@ -690,7 +685,7 @@ const SchemaGenerator = () => {
   };
 
   return (
-    <div className="sg-page">
+    <main className="sg-page" id="main-content">
       <SEO
         title="Free Schema Markup Generator | Create JSON-LD Structured Data | Orbitrix Solutions"
         description="Generate valid Schema.org JSON-LD markup for your website. Supports Article, Local Business, Product, FAQ, Organization, and more."
@@ -698,14 +693,7 @@ const SchemaGenerator = () => {
         schema={schemaGeneratorAppSchema}
       />
 
-      <section className="sg-hero">
-        <div className="about-label">FREE TOOL</div>
-        <h1>Schema Markup Generator</h1>
-        <p>
-          Generate valid Schema.org JSON-LD structured data to help search engines
-          understand your content and display rich results.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="Schema markup generator" description="Enter the details for your page or business and copy the generated JSON-LD." />
 
       {!generated ? (
         <section className="sg-tool-section">
@@ -799,7 +787,7 @@ const SchemaGenerator = () => {
                 <div className="sg-preview-detail">
                   <strong>{product.name || 'Product Name'}</strong>
                   <p>{product.description || 'Product description.'}</p>
-                  <span>${product.price || '0.00'} {product.currency}</span>
+                  {product.price && <span>{product.price} {product.currency}</span>}
                 </div>
               )}
               {schemaType === 'FAQPage' && (
@@ -852,7 +840,7 @@ const SchemaGenerator = () => {
       )}
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

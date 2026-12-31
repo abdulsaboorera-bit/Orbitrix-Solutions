@@ -5,9 +5,9 @@ const serviceLocations = {
     locationShort: 'USA',
     slug: 'web-development-usa',
     title: 'US Web Development Agency | Custom React & WordPress Sites',
-    subtitle: 'Custom Web Development for US Startups & Businesses — From $3K',
+    subtitle: 'Custom Web Development for US Startups & Businesses',
     description:
-      'Orbitrix Solutions builds custom React & WordPress websites for businesses across the United States. From startup MVPs in San Francisco to enterprise platforms in New York, we deliver fast, conversion-optimized websites from $3K.',
+      'Orbitrix Solutions builds custom React & WordPress websites for businesses across the United States. From startup MVPs in San Francisco to enterprise platforms in New York, we deliver fast, responsive websites.',
     services: [
       'Custom Website Development',
       'React & Next.js Applications',

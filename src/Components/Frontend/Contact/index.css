@@ -1,38 +1,3 @@
-.contact-hero {
-  padding: 80px 6% 30px;
-}
-
-.contact-hero-inner {
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.15), rgba(253, 250, 243, 0.95));
-  border-radius: 32px;
-  padding: 60px 8%;
-  box-shadow: var(--orbit-shadow);
-  animation: fadeUp 0.9s ease both;
-}
-
-.contact-hero-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
-  color: #fff;
-  font-size: 0.85rem;
-  font-weight: 600;
-  padding: 6px 18px;
-  border-radius: 999px;
-  margin-bottom: 16px;
-  letter-spacing: 0.04em;
-}
-
-.contact-hero-title {
-  font-size: clamp(2.2rem, 4vw, 4.2rem);
-  margin-bottom: 12px;
-}
-
-.contact-hero-copy {
-  max-width: 680px;
-  color: var(--orbit-muted-strong);
-  font-size: 1.1rem;
-}
-
 /* ── Main Section ── */
 .contact-section {
   padding: 40px 6% 80px;
@@ -40,7 +5,9 @@
 
 .contact-grid {
   display: grid;
-  grid-template-columns: 1fr 1.2fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  max-width: 1200px;
+  margin-inline: auto;
   gap: 48px;
   align-items: start;
 }
@@ -125,38 +92,9 @@
   align-items: center;
   justify-content: center;
   border-radius: 12px;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   font-size: 1rem;
-}
-
-/* ── Trust ── */
-.contact-trust {
-  display: flex;
-  gap: 24px;
-  padding: 20px 0;
-  border-top: 1px solid rgba(26, 129, 135, 0.1);
-}
-
-.contact-trust-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  flex: 1;
-}
-
-.contact-trust-num {
-  font-family: 'Playfair Display', serif;
-  font-size: 1.6rem;
-  font-weight: 700;
-  color: var(--orbit-teal-strong);
-}
-
-.contact-trust-label {
-  font-size: 0.8rem;
-  color: var(--orbit-muted);
-  text-align: center;
-  margin-top: 2px;
 }
 
 /* ── Form Wrapper ── */
@@ -170,6 +108,15 @@
 
 .cf-form-header {
   margin-bottom: 24px;
+}
+
+.cf-form-title {
+  font-size: clamp(1.55rem, 2.8vw, 2.15rem);
+}
+
+.cf-error-alert a {
+  text-decoration: underline;
+  text-underline-offset: .16em;
 }
 
 .cf-form-subtitle {
@@ -186,7 +133,7 @@
 
 .cf-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -300,7 +247,7 @@
 }
 
 .cf-btn-submit {
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
 }
 
@@ -387,32 +334,14 @@
 }
 
 @media (max-width: 768px) {
-  .contact-hero {
-    padding: 60px 5% 24px;
-  }
 
-  .contact-hero-inner {
-    padding: 40px 6%;
-    border-radius: 24px;
-  }
 
-  .contact-hero-title {
-    font-size: clamp(1.8rem, 6vw, 2.8rem);
-  }
 
   .contact-section {
     padding: 24px 5% 60px;
   }
 
-  .contact-trust {
-    flex-wrap: wrap;
-    gap: 16px;
-  }
 
-  .contact-trust-item {
-    flex: 1 1 calc(33% - 16px);
-    min-width: 80px;
-  }
 
   .cf-form-wrapper {
     padding: 24px;
@@ -428,21 +357,9 @@
 }
 
 @media (max-width: 480px) {
-  .contact-hero {
-    padding: 48px 4% 16px;
-  }
 
-  .contact-hero-inner {
-    padding: 28px 5%;
-  }
 
-  .contact-hero-title {
-    font-size: clamp(1.5rem, 7vw, 2rem);
-  }
 
-  .contact-hero-copy {
-    font-size: 0.95rem;
-  }
 
   .contact-section {
     padding: 20px 4% 48px;
@@ -462,13 +379,7 @@
     justify-content: center;
   }
 
-  .contact-trust {
-    gap: 12px;
-  }
 
-  .contact-trust-num {
-    font-size: 1.3rem;
-  }
 
   .contact-map-section {
     padding: 0 4% 24px;
@@ -484,105 +395,21 @@
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* ── Testimonials ── */
-.contact-testimonials {
-  padding: 60px 6%;
-  text-align: center;
-}
 
-.contact-testimonials-container {
-  max-width: 1100px;
-  margin: 0 auto;
-}
-
-.contact-testimonials-container h2 {
-  margin-top: 12px;
-}
-
-.contact-testimonials-sub {
-  color: var(--orbit-muted-strong);
-  font-size: 1.05rem;
-  max-width: 560px;
-  margin: 8px auto 32px;
-}
-
-.contact-testimonials-grid {
+.contact-next { border-left: 3px solid var(--orbit-teal); padding-inline-start: 18px; }
+.contact-next h3 { font-size: 1.25rem; letter-spacing: -.01em; }
+.contact-next p { color: var(--orbit-muted-strong); line-height: 1.65; }
+.contact-card-text, .cf-field, #contact-form { min-width: 0; overflow-wrap: anywhere; }
+.contact-questions {
+  padding-block: clamp(44px, 6vw, 90px);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: 24px clamp(32px, 6vw, 90px);
 }
-
-.contact-testimonial-card {
-  background: var(--orbit-white);
-  border-radius: 20px;
-  padding: 28px 24px;
-  border: 1px solid rgba(26, 129, 135, 0.1);
-  box-shadow: 0 12px 32px rgba(11, 92, 97, 0.08);
-  text-align: left;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.contact-testimonial-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 40px rgba(11, 92, 97, 0.14);
-}
-
-.contact-testimonial-stars {
-  display: flex;
-  gap: 3px;
-  margin-bottom: 16px;
-}
-
-.contact-testimonial-stars .star-icon {
-  color: #f59e0b;
-  font-size: 0.85rem;
-}
-
-.contact-testimonial-quote {
-  color: var(--orbit-muted-strong);
-  font-size: 0.95rem;
-  line-height: 1.65;
-  margin: 0 0 20px;
-  font-style: italic;
-}
-
-.contact-testimonial-author {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.contact-testimonial-avatar {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
-  color: #fff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.contact-testimonial-author strong {
-  display: block;
-  font-size: 0.9rem;
-  color: var(--orbit-deep);
-}
-
-.contact-testimonial-author span {
-  font-size: 0.8rem;
-  color: var(--orbit-muted);
-}
-
-@media (max-width: 768px) {
-  .contact-testimonials-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .contact-testimonials {
-    padding: 40px 5%;
-  }
+.contact-questions h2 { font-size: clamp(2rem, 3.7vw, 3.25rem); letter-spacing: -.035em; line-height: 1.07; margin-bottom: 16px; }
+.contact-questions p { line-height: 1.6; max-width: 36ch; }
+.contact-questions a { text-decoration: underline; text-underline-offset: .22em; color: var(--orbit-teal-strong); font-weight: 650; overflow-wrap: anywhere; }
+@media (max-width: 800px) {
+  .contact-questions { grid-template-columns: minmax(0, 1fr); }
+  .contact-grid, .cf-row { grid-template-columns: minmax(0, 1fr); }
 }

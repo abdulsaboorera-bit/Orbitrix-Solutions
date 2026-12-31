@@ -16,7 +16,7 @@
 .pp-progress-fill {
   height: 100%;
   width: var(--progress, 0%);
-  background: linear-gradient(90deg, var(--orbit-teal), var(--orbit-mint));
+  background: #0b5c61;
   transition: width 0.1s linear;
   border-radius: 0 2px 2px 0;
 }
@@ -37,9 +37,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(26, 129, 135, 0.15), transparent 60%),
-    radial-gradient(ellipse 60% 50% at 80% 70%, rgba(99, 198, 184, 0.12), transparent 55%),
-    radial-gradient(ellipse 40% 40% at 50% 50%, rgba(253, 250, 243, 0.9), transparent 70%);
+    transparent;
   animation: meshShift 12s ease-in-out infinite alternate;
 }
 
@@ -88,10 +86,7 @@
 }
 
 .pp-hero-gradient {
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-mint));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--orbit-teal-strong);
 }
 
 .pp-hero-sub {
@@ -146,7 +141,7 @@
   padding: 14px 32px;
   border-radius: 14px;
   border: none;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   font-size: 0.95rem;
   font-weight: 600;
@@ -291,7 +286,7 @@
 /* ─── DIVIDER ─── */
 .pp-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(26, 129, 135, 0.15), transparent);
+  background: rgba(99, 198, 184, .32);
   margin: 56px 0;
 }
 
@@ -329,7 +324,7 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.1), rgba(99, 198, 184, 0.12));
+  background: var(--orbit-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -379,7 +374,7 @@
 }
 
 .pp-split-card-accent {
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.06), rgba(99, 198, 184, 0.08));
+  background: var(--orbit-surface);
   border-color: rgba(26, 129, 135, 0.15);
 }
 
@@ -417,7 +412,7 @@
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-mint));
+  background: #0b5c61;
 }
 
 /* ─── HORIZONTAL BAND ─── */
@@ -454,7 +449,7 @@
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   font-size: 0.75rem;
   font-weight: 700;
@@ -584,7 +579,7 @@
 .pp-glass {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.04), rgba(99, 198, 184, 0.06));
+  background: var(--orbit-surface);
   border: 1px solid rgba(26, 129, 135, 0.12);
   border-radius: 24px;
   padding: 40px;
@@ -594,8 +589,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 20% 80%, rgba(99, 198, 184, 0.12), transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(26, 129, 135, 0.1), transparent 50%);
+    transparent;
   pointer-events: none;
 }
 
@@ -641,7 +635,7 @@
   width: 40px;
   height: 40px;
   border-radius: 10px;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.12), rgba(99, 198, 184, 0.15));
+  background: var(--orbit-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -690,7 +684,7 @@
 
 /* ─── HIGHLIGHT BAND ─── */
 .pp-highlight {
-  background: linear-gradient(135deg, var(--orbit-teal-strong), var(--orbit-teal));
+  background: #0b5c61;
   border-radius: 24px;
   padding: 48px 40px;
   color: #fff;
@@ -781,7 +775,7 @@
   display: inline-block;
   padding: 6px 16px;
   border-radius: 999px;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   font-size: 0.75rem;
   font-weight: 700;
@@ -790,7 +784,7 @@
 }
 
 .pp-rights-badge.ccpa {
-  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  background: #3b82f6;
 }
 
 .pp-rights-block h4 {
@@ -892,7 +886,7 @@
   width: 52px;
   height: 52px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.1), rgba(99, 198, 184, 0.12));
+  background: var(--orbit-surface);
   color: var(--orbit-teal-strong);
   margin-bottom: 16px;
 }
@@ -938,7 +932,7 @@
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(180deg, var(--orbit-mint), rgba(26, 129, 135, 0.1));
+  background: var(--orbit-mint);
 }
 
 .pp-timeline-item {
@@ -1008,7 +1002,7 @@
 
 /* ─── CONTACT SECTION ─── */
 .pp-contact-section {
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.04), rgba(99, 198, 184, 0.06));
+  background: var(--orbit-surface);
   border: 1px solid rgba(26, 129, 135, 0.1);
   border-radius: 24px;
   padding: 48px 40px;
@@ -1043,7 +1037,7 @@
   width: 48px;
   height: 48px;
   border-radius: 14px;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.1), rgba(99, 198, 184, 0.12));
+  background: var(--orbit-surface);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1080,7 +1074,7 @@
 }
 
 .pp-cta-inner {
-  background: linear-gradient(135deg, var(--orbit-teal-strong), var(--orbit-teal));
+  background: #0b5c61;
   border-radius: 24px;
   padding: 56px 48px;
   text-align: center;
@@ -1093,8 +1087,7 @@
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 30% 50%, rgba(99, 198, 184, 0.2), transparent 50%),
-    radial-gradient(circle at 70% 50%, rgba(253, 250, 243, 0.08), transparent 50%);
+    transparent;
   pointer-events: none;
 }
 

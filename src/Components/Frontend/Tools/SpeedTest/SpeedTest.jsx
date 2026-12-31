@@ -1,13 +1,12 @@
 import React, { useState, useCallback } from 'react';
+import PageIntro from '../../../PageIntro';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
-  faSpinner,
   faPlay,
   faArrowRight,
   faMobileAlt,
   faDesktop,
-  faCheckCircle,
   faExclamationTriangle,
   faInfoCircle,
   faBolt,
@@ -26,13 +25,6 @@ const getScoreColor = (score) => {
   if (score >= 90) return '#1aa356';
   if (score >= 50) return '#e6a800';
   return '#dc3545';
-};
-
-const getScoreLabel = (score) => {
-  if (score >= 90) return 'Excellent';
-  if (score >= 70) return 'Good';
-  if (score >= 50) return 'Needs Work';
-  return 'Poor';
 };
 
 const getMetricColor = (value, thresholds) => {
@@ -83,11 +75,7 @@ const speedTestSchema = {
   "name": "Free Website Speed Test",
   "url": "https://orbitrixsolutions.com/free-seo-audit",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const SpeedTest = () => {
@@ -261,7 +249,7 @@ const SpeedTest = () => {
       setError(err.message || 'Something went wrong. Please try again.');
       setStatus('idle');
     }
-  }, [url, strategy]);
+  }, [url, strategy, loadingSteps.length]);
 
   const reset = () => {
     setStatus('idle');
@@ -272,7 +260,7 @@ const SpeedTest = () => {
   };
 
   return (
-    <div className="st-page">
+    <main className="st-page" id="main-content">
       <SEO
         title="Free Website Speed Test | Check Page Speed & Core Web Vitals | Orbitrix Solutions"
         description="Test your website speed and Core Web Vitals for free. Get FCP, LCP, TBT, CLS scores and actionable performance recommendations."
@@ -280,14 +268,7 @@ const SpeedTest = () => {
         schema={speedTestSchema}
       />
 
-      <section className="st-hero">
-        <div className="about-label">FREE TOOL</div>
-        <h1>Website Speed Test</h1>
-        <p>
-          Test your website's performance and Core Web Vitals. Get real data
-          powered by Google Lighthouse with actionable recommendations.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="Website speed test" description="Check a page’s loading performance and review the results for mobile or desktop." />
 
       {status === 'idle' && (
         <section className="st-tool-section">
@@ -522,7 +503,7 @@ const SpeedTest = () => {
       )}
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

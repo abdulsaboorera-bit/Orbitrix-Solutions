@@ -1,4 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
+import PageIntro from '../../PageIntro';
 import { Link } from 'react-router-dom';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
@@ -176,23 +177,7 @@ const ApplyPage = () => {
       <Breadcrumbs />
 
       {/* Hero */}
-      <section className="careers-hero" style={{ paddingBottom: '48px' }}>
-        <div className="careers-hero-bg" aria-hidden="true">
-          <div className="careers-orb careers-orb-1"></div>
-          <div className="careers-orb careers-orb-2"></div>
-          <div className="careers-particle"></div>
-          <div className="careers-particle"></div>
-          <div className="careers-particle"></div>
-        </div>
-        <div className="careers-hero-content">
-          <span className="careers-badge">We Are Hiring</span>
-          <h1>Apply for {formData.position} at Orbitrix Solutions</h1>
-          <p className="careers-hero-sub">
-            We would love to hear from you. Fill out the form below and our team will review
-            your application within 5 business days.
-          </p>
-        </div>
-      </section>
+      <PageIntro label="Careers" title={`Apply for ${formData.position}`} description="Use the form below to share your experience with Orbitrix Solutions." />
 
       {/* Application Form */}
       <section className="careers-section careers-form-section">
@@ -217,7 +202,7 @@ const ApplyPage = () => {
                 <a
                   href={`mailto:info@orbitrixsolutions.com?subject=Job Application: ${formData.position || 'Graphic Designer'} - ${formData.fullName || 'Applicant'}&body=Name: ${formData.fullName}%0AEmail: ${formData.email}%0APhone: ${formData.phone || 'Not provided'}%0APosition: ${formData.position}%0ALinkedin: ${formData.linkedin || 'Not provided'}%0ACover Letter: ${formData.coverLetter || 'Not provided'}`}
                   className="careers-cta-btn"
-                  style={{ background: 'linear-gradient(135deg, #25D366, #128C7E)' }}
+                  style={{ background: '#117758' }}
                 >
                   Also Email Us Directly
                 </a>

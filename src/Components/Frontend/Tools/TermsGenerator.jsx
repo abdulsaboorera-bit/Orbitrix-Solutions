@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import PageIntro from '../../PageIntro';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCopy,
@@ -209,11 +210,7 @@ const termsGeneratorSchema = {
   "name": "Free Terms & Conditions Generator",
   "url": "https://orbitrixsolutions.com/tools/terms-generator",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const TermsGenerator = () => {
@@ -279,7 +276,7 @@ const TermsGenerator = () => {
   };
 
   return (
-    <div className="tg-page">
+    <main className="tg-page" id="main-content">
       <SEO
         title="Free Terms & Conditions Generator | Create Terms of Service | Orbitrix Solutions"
         description="Generate professional terms and conditions for your website or app. Customizable for e-commerce, SaaS, content, service providers, and marketplaces."
@@ -287,14 +284,7 @@ const TermsGenerator = () => {
         schema={termsGeneratorSchema}
       />
 
-      <section className="tg-hero">
-        <div className="about-label">FREE TOOL</div>
-        <h1>Terms & Conditions Generator</h1>
-        <p>
-          Create legally structured terms and conditions for your website or app
-          in seconds. Tailored to your business type and jurisdiction.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="Terms and conditions draft" description="Put together a starting draft based on the type of website or app you run." />
 
       {!generated ? (
         <section className="tg-tool-section">
@@ -420,7 +410,7 @@ const TermsGenerator = () => {
       )}
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

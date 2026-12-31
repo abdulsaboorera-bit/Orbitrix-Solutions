@@ -31,7 +31,7 @@ class ErrorBoundary extends React.Component {
             }}
             style={{
               padding: '10px 24px',
-              background: 'linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong))',
+              background: '#0b5c61',
               color: '#fff',
               border: 'none',
               borderRadius: '999px',

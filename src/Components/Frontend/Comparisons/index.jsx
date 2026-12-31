@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight, faCheckCircle, faTimesCircle } from '@fortawesome/free-solid-svg-icons';
+import PageIntro, { PageSections } from '../../PageIntro';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
 import Footer from '../../Footer';
@@ -105,34 +106,19 @@ const ComparisonPage = () => {
 
       <Breadcrumbs />
 
-      <section className="comparison-hero">
-        <div className="comparison-hero-bg" aria-hidden="true">
-          <div className="comparison-orb orb-1"></div>
-          <div className="comparison-orb orb-2"></div>
-        </div>
-        <div className="comparison-hero-container">
-          <div className="comparison-badge">
-            <span>{data.optionA}</span>
-            <span className="comparison-badge-vs">vs</span>
-            <span>{data.optionB}</span>
-          </div>
-          <h1>{data.heroTitle}</h1>
-          <p className="comparison-hero-subtitle">
-            A detailed, unbiased comparison to help you make the right decision for your project.
-          </p>
-        </div>
-      </section>
+      <PageIntro label="Technology comparison" title={data.heroTitle} description={`Compare ${data.optionA} and ${data.optionB} by the features, trade-offs, and work your project actually needs.`} />
+      <PageSections items={[['verdict', 'Quick answer'], ['comparison-table', 'Side by side']]} />
 
-      <section className="comparison-verdict reveal-scale">
+      <section className="comparison-verdict reveal-scale" id="verdict">
         <div className="comparison-container">
           <div className="comparison-verdict-card">
-            <h2>Quick Verdict</h2>
+            <h2>Quick answer</h2>
             <p>{data.verdict}</p>
           </div>
         </div>
       </section>
 
-      <section className="comparison-table-section reveal-scale">
+      <section className="comparison-table-section reveal-scale" id="comparison-table">
         <div className="comparison-container">
           <h2>{data.title} — Side by Side</h2>
           <div className="comparison-table-wrapper">

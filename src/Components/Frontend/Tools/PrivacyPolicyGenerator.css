@@ -5,7 +5,7 @@
 /* Hero */
 .ppg-hero {
   padding: 80px 6% 60px;
-  background: linear-gradient(165deg, rgba(26, 129, 135, 0.06) 0%, rgba(253, 250, 243, 0.95) 40%, rgba(99, 198, 184, 0.08) 100%);
+  background: var(--orbit-surface);
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -17,7 +17,7 @@
   width: 400px;
   height: 400px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(26, 129, 135, 0.1), transparent 70%);
+  background: transparent;
   bottom: -10%;
   right: -5%;
   filter: blur(60px);
@@ -28,7 +28,7 @@
 }
 
 .ppg-hero h1 {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   font-weight: 700;
   color: var(--orbit-deep);
@@ -193,7 +193,7 @@
   width: 100%;
   padding: 16px;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   font-size: 1rem;
   font-weight: 700;

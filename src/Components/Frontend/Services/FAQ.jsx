@@ -29,9 +29,9 @@ const faqData = [
       'AI Automation uses artificial intelligence to streamline business workflows, automate repetitive tasks, and create data-driven decision systems. Benefits include reduced operational costs, elimination of manual errors, 24/7 operational capability, faster response times, and the ability to scale operations without proportional cost increases.',
   },
   {
-    question: 'How much do your services cost?',
+    question: 'How should I describe my project?',
     answer:
-      'Our pricing varies based on the scope and complexity of each project. We offer flexible pricing models including project-based, monthly retainer, and custom packages. Contact us for a free consultation and we will provide a detailed quote tailored to your specific business needs and budget.',
+      'Start with the task your customer or team needs to complete. If you have a site already, send a link and tell us where people get stuck.',
   },
   {
     question: 'Do you work with startups and small businesses?',

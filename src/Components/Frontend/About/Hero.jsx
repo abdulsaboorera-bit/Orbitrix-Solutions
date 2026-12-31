@@ -5,25 +5,23 @@ const Hero = () => {
     <section className="about-hero">
       <div className="about-hero-inner reveal-blur">
         <span className="about-hero-badge">Orbitrix Solutions</span>
-        <h1 className="about-hero-title">About Orbitrix Solutions – Web Development & Digital Marketing Agency</h1>
+        <h1 className="about-hero-title">The people behind Orbitrix</h1>
         <p className="about-hero-copy">
-          Orbitrix Solutions is a results-driven web development agency and digital marketing company helping businesses 
-          launch faster, scale with confidence, and deliver premium digital experiences. We blend strategy, design, and 
-          engineering to create websites, SEO campaigns, and AI-powered automation systems that perform.
+          We’re a web development and automation team based in Lahore. We work remotely with businesses that need a site they can manage, a better way to reach customers, or help with tasks they still do by hand.
         </p>
 
         <div className="about-hero-stats">
           <div className="about-hero-stat">
             <h3>80+</h3>
-            <p>Projects delivered with measurable results.</p>
+            <p>Projects delivered</p>
           </div>
           <div className="about-hero-stat">
             <h3>2+ years</h3>
-            <p>Building digital systems that perform.</p>
+            <p>Building websites and software</p>
           </div>
           <div className="about-hero-stat">
             <h3>15+</h3>
-            <p>Countries served globally.</p>
+            <p>Countries served</p>
           </div>
         </div>
       </div>

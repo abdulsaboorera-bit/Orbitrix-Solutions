@@ -10,7 +10,6 @@ const comparisons = {
     table: {
       headers: ['Feature', 'WordPress', 'React'],
       rows: [
-        ['Starting Cost', '$500 - $3,000', '$5,000 - $25,000+'],
         ['Speed', 'Moderate (depends on hosting & plugins)', 'Blazing fast (client-side rendering)'],
         ['Scalability', 'Limited by plugins & hosting', 'Highly scalable, handles millions of users'],
         ['SEO', 'Good with plugins (Yoast, RankMath)', 'Excellent with Next.js SSR'],
@@ -85,7 +84,6 @@ const comparisons = {
     table: {
       headers: ['Feature', 'Wix', 'Custom Website'],
       rows: [
-        ['Starting Cost', '$0 - $500/year', '$3,000 - $30,000+'],
         ['Speed', 'Slow (platform bloat)', 'Optimized, loads in under 2 seconds'],
         ['Design Freedom', 'Templates with drag-drop editor', 'Unlimited, pixel-perfect design'],
         ['SEO', 'Basic SEO tools, limited control', 'Full technical SEO control'],
@@ -135,7 +133,7 @@ const comparisons = {
     },
     whenToChooseA: [
       'You are building a personal portfolio or hobby website',
-      'Your budget is extremely limited (under $500)',
+      'You need a simple first version with a visual editor',
       'You need a site live today with zero technical knowledge',
       'You are testing an idea and need a quick landing page',
       'You do not plan to grow or scale the website',
@@ -162,7 +160,6 @@ const comparisons = {
     table: {
       headers: ['Factor', 'In-House Team', 'Digital Agency'],
       rows: [
-        ['Monthly Cost', '$15,000 - $50,000+ (salaries + benefits)', '$2,000 - $10,000 (retainer)'],
         ['Skill Range', 'Limited to hired expertise', 'Full team: designers, developers, marketers, SEO specialists'],
         ['Scalability', 'Hire and train for each new need', 'Scale up or down as needed, instantly'],
         ['Speed to Start', 'Weeks to months for hiring', 'Can start within days'],

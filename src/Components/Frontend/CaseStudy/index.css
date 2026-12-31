@@ -26,21 +26,20 @@
 .cs-hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(10, 24, 22, 0.92) 0%, rgba(10, 24, 22, 0.5) 50%, rgba(10, 24, 22, 0.2) 100%);
+  background: rgba(10, 24, 22, .75);
 }
 
 /* AI Automation Hero - Gradient instead of image */
 .cs-hero-ai {
-  background: linear-gradient(135deg, #0b2f2d 0%, #1a8187 40%, #0b5c61 70%, #184832 100%);
+  background: #0f2f2d;
 }
 
 .cs-hero-ai .cs-hero-image {
-  background: radial-gradient(ellipse at 30% 50%, rgba(99, 198, 184, 0.15) 0%, transparent 60%),
-              radial-gradient(ellipse at 70% 30%, rgba(26, 129, 135, 0.2) 0%, transparent 50%);
+  background: transparent;
 }
 
 .cs-hero-ai .cs-hero-overlay {
-  background: linear-gradient(to top, rgba(10, 24, 22, 0.95) 0%, rgba(10, 24, 22, 0.6) 50%, rgba(10, 24, 22, 0.3) 100%);
+  background: rgba(10, 24, 22, .75);
 }
 
 /* ===== AI HERO DECORATIVE NODES ===== */
@@ -120,7 +119,7 @@
 .ai-hn-line {
   position: absolute;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(99, 198, 184, 0.15), transparent);
+  background: rgba(99, 198, 184, .32);
 }
 
 .ai-hn-l1 {
@@ -191,7 +190,7 @@
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   padding: 12px 28px;
   border-radius: 999px;
@@ -286,7 +285,7 @@
 }
 
 .cs-section-number {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--orbit-teal);
@@ -342,7 +341,7 @@
 }
 
 .cs-result-metric {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 2.8rem;
   font-weight: 700;
   color: var(--orbit-teal);
@@ -395,7 +394,7 @@
 .cs-chart-bar-fill {
   height: 100%;
   width: 0;
-  background: linear-gradient(90deg, var(--orbit-teal), var(--orbit-mint));
+  background: #0b5c61;
   border-radius: 8px;
   display: flex;
   align-items: center;
@@ -494,7 +493,7 @@
 }
 
 .cs-highlight-value {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 1.6rem;
   font-weight: 700;
   color: var(--orbit-deep);
@@ -556,7 +555,7 @@
 
 /* Testimonial */
 .cs-testimonial {
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.06), rgba(99, 198, 184, 0.06));
+  background: var(--orbit-surface);
   border: 1px solid rgba(26, 129, 135, 0.12);
   border-radius: 24px;
   padding: 40px 36px;
@@ -565,7 +564,7 @@
 }
 
 .cs-quote-icon {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 4rem;
   color: var(--orbit-teal);
   opacity: 0.2;
@@ -980,4 +979,18 @@
   .cs-nav-link {
     padding: 18px 16px;
   }
+}
+.cs-project-preview {
+  margin: 0 0 28px;
+  border-radius: 12px;
+  padding: clamp(10px, 2vw, 22px);
+  border: 1px solid color-mix(in srgb, var(--orbit-ink) 14%, transparent);
+  background: var(--orbit-white);
+}
+
+.cs-project-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2;
+  object-fit: contain;
 }

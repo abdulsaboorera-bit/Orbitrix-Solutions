@@ -1,6 +1,7 @@
 import React, { useState, useRef, useCallback } from 'react';
+import PageIntro from '../../PageIntro';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSignature, faCopy, faDownload, faCheckCircle, faEnvelope, faPhone, faGlobe, faLinkedin, faTwitter, faInstagram } from '@fortawesome/free-solid-svg-icons';
+import { faCopy, faDownload, faCheckCircle } from '@fortawesome/free-solid-svg-icons';
 import { faLinkedin as faLinkedinBrand, faTwitter as faTwitterBrand, faInstagram as faInstagramBrand } from '@fortawesome/free-brands-svg-icons';
 import SEO from '../../SEO';
 import Footer from '../../Footer';
@@ -13,7 +14,7 @@ const TEMPLATES = {
   },
   modern: {
     name: 'Modern',
-    description: 'Gradient accent styling',
+    description: 'Solid teal accent',
   },
   minimal: {
     name: 'Minimal',
@@ -68,7 +69,7 @@ const getSignatureHTML = (data, template) => {
     return `<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,Helvetica,sans-serif;font-size:14px;color:#333333;line-height:1.5;">
   <tr>
     <td style="padding:0;">
-      <table cellpadding="0" cellspacing="0" border="0" style="background:linear-gradient(135deg,#1a8187,#0b5c61);border-radius:8px;padding:20px;">
+      <table cellpadding="0" cellspacing="0" border="0" style="background:#0b5c61;border-radius:8px;padding:20px;">
         <tr>
           <td style="padding:0;">
             ${logoHtml ? `<div style="margin-bottom:12px;">${logoHtml.replace(/height="40"/, 'height="36"').replace(/style="height:40px;/, 'style="height:36px;')}</div>` : ''}
@@ -115,11 +116,7 @@ const emailSignatureSchema = {
   "name": "Free Email Signature Generator",
   "url": "https://orbitrixsolutions.com/tools/email-signature-generator",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const EmailSignatureGenerator = () => {
@@ -213,7 +210,7 @@ const EmailSignatureGenerator = () => {
   };
 
   return (
-    <div className="esign-page">
+    <main className="esign-page" id="main-content">
       <SEO
         title="Free Email Signature Generator | Professional Email Signatures | Orbitrix Solutions"
         description="Create professional email signatures with your branding. Choose from multiple templates, add social links, and copy to any email client."
@@ -221,14 +218,7 @@ const EmailSignatureGenerator = () => {
         schema={emailSignatureSchema}
       />
 
-      <section className="esign-hero">
-        <div className="about-label">FREE EMAIL SIGNATURE GENERATOR</div>
-        <h1>Create Your Email Signature</h1>
-        <p>
-          Design a professional email signature with your branding, contact info, and social media links.
-          Copy directly to Gmail or download as HTML.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="Email signature builder" description="Add your contact details and branding, then copy the signature or download it as HTML." />
 
       <div className="esign-main">
         <div className="esign-form">
@@ -431,7 +421,7 @@ const EmailSignatureGenerator = () => {
       </div>
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

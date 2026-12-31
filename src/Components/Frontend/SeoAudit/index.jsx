@@ -1,7 +1,8 @@
 import React, { useState, useCallback } from 'react';
+import PageIntro from '../../PageIntro';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSpinner, faPlay, faArrowRight, faExclamationTriangle, faInfoCircle, faCheckCircle, faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
+import { faSpinner, faPlay, faArrowRight, faExclamationTriangle, faInfoCircle, faCheckCircle } from '@fortawesome/free-solid-svg-icons';
 import SEO from '../../SEO';
 import Footer from '../../Footer';
 import './SeoAudit.css';
@@ -12,13 +13,6 @@ const getScoreColor = (score) => {
   if (score >= 90) return '#1aa356';
   if (score >= 50) return '#e6a800';
   return '#dc3545';
-};
-
-const getScoreLabel = (score) => {
-  if (score >= 90) return 'Excellent';
-  if (score >= 70) return 'Good';
-  if (score >= 50) return 'Needs Work';
-  return 'Poor';
 };
 
 const CIRCUMFERENCE = 2 * Math.PI * 40;
@@ -241,7 +235,7 @@ const SeoAudit = () => {
       setStatus('results');
       setTimeout(() => setAnimateScores(true), 100);
     }
-  }, [url, email, analyzeWithPageSpeed]);
+  }, [url, email, analyzeWithPageSpeed, loadingSteps.length]);
 
   const handleFullReport = async (e) => {
     e.preventDefault();
@@ -277,21 +271,15 @@ const SeoAudit = () => {
   };
 
   return (
-    <div className="seo-audit-page">
+    <main className="seo-audit-page" id="main-content">
       <SEO
         title="Free SEO Audit Tool | Analyze Your Website Performance | Orbitrix Solutions"
         description="Run a free SEO audit on your website. Get instant scores for performance, SEO, mobile-friendliness, and security with actionable recommendations from Orbitrix Solutions."
         keywords="free SEO audit, website analysis, page speed test, SEO checker, website performance, Google ranking check"
       />
 
-      <section className="seo-audit-hero">
-        <div className="about-label">FREE SEO AUDIT</div>
-        <h1>Analyze Your Website for Free</h1>
-        <p>
-          Enter your website URL and get an instant audit report powered by Google PageSpeed Insights.
-          Real scores for performance, SEO, mobile-friendliness, and security with actionable recommendations.
-        </p>
-
+      <PageIntro label="Free SEO audit" title="Check how your website is doing" description="Enter a URL to review its performance and SEO checks, then see where to start making changes." />
+      <section className="seo-audit-hero" aria-label="Run a website audit">
         {status === 'idle' && (
           <div className="seo-audit-form-wrapper">
             <form className="seo-audit-form" onSubmit={(e) => { e.preventDefault(); runAudit(); }}>
@@ -443,7 +431,7 @@ const SeoAudit = () => {
       )}
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

@@ -12,11 +12,9 @@ import {
   faIndustry,
   faClipboardList,
   faChartLine,
-  faRobot,
-  faCheckCircle,
-  faBolt,
 } from '@fortawesome/free-solid-svg-icons';
 import { faLinkedin, faFacebook } from '@fortawesome/free-brands-svg-icons';
+import PageIntro, { PageSections } from '../../PageIntro';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
 import Footer from '../../Footer';
@@ -103,7 +101,6 @@ const CaseStudy = () => {
       '@type': 'Organization',
       name: project.projectDetails.client,
     },
-    datePublished: new Date().toISOString(),
   };
 
   return (
@@ -120,48 +117,20 @@ const CaseStudy = () => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
 
-      <Breadcrumbs />
+      <Breadcrumbs currentLabel={project.name} />
 
       <article className="case-study-page" aria-label={`Case study: ${project.name}`}>
-        {/* Hero */}
-        <section className={`cs-hero ${AI_AUTOMATION_SLUGS.includes(project.slug) ? 'cs-hero-ai' : ''}`} aria-label="Project hero">
-          <div className="cs-hero-image">
-            {project.heroImage && !AI_AUTOMATION_SLUGS.includes(project.slug) && (
-              <img src={project.heroImage} alt={`${project.name} hero`} width="1900" height="900" loading="eager" decoding="async" />
-            )}
-            {!project.heroImage && !AI_AUTOMATION_SLUGS.includes(project.slug) && (
-              <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #0b5c61 0%, #1aa18a 50%, #63c6b8 100%)' }}></div>
-            )}
-            <div className="cs-hero-overlay"></div>
-          </div>
-
-          {/* Decorative floating nodes for AI hero */}
-          {AI_AUTOMATION_SLUGS.includes(project.slug) && (
-            <div className="ai-hero-nodes" aria-hidden="true">
-              <span className="ai-hn ai-hn--1"><FontAwesomeIcon icon={faRobot} /></span>
-              <span className="ai-hn ai-hn--2"><FontAwesomeIcon icon={faShareAlt} /></span>
-              <span className="ai-hn ai-hn--3"><FontAwesomeIcon icon={faChartLine} /></span>
-              <span className="ai-hn ai-hn--4"><FontAwesomeIcon icon={faCogs} /></span>
-              <span className="ai-hn ai-hn--5"><FontAwesomeIcon icon={faCheckCircle} /></span>
-              <span className="ai-hn ai-hn--6"><FontAwesomeIcon icon={faBolt} /></span>
-              <span className="ai-hn-line ai-hn-l1"></span>
-              <span className="ai-hn-line ai-hn-l2"></span>
-              <span className="ai-hn-line ai-hn-l3"></span>
-            </div>
-          )}
-
-          <div className="cs-hero-content">
-            <span className="cs-category-badge">{project.categoryLabel}</span>
-            <h1>{project.name}</h1>
-            <p className="cs-hero-desc">{project.shortDescription}</p>
-            {project.url !== '#' && (
-              <a href={project.url} target="_blank" rel="noreferrer" className="cs-hero-link">
-                Visit Live Site
-                <FontAwesomeIcon icon={faArrowRight} />
+        <PageIntro label={project.categoryLabel} title={project.name} description={project.shortDescription}>
+          <div className="page-intro-actions">
+            {project.url && project.url !== '#' && (
+              <a href={project.url} target="_blank" rel="noreferrer" className="page-intro-primary">
+                Visit the live site <span aria-hidden="true">&#8599;</span>
               </a>
             )}
+            <Link to="/projects" className="page-intro-secondary">All projects</Link>
           </div>
-        </section>
+        </PageIntro>
+        <PageSections items={[['cs-challenge', 'The brief'], ['cs-solution', 'What we built'], ['cs-results', 'Results'], ['cs-deliverables', 'Deliverables']]} />
 
         <div className="cs-container">
           {/* Project Meta Bar */}
@@ -196,6 +165,12 @@ const CaseStudy = () => {
             </div>
           </div>
 
+          {project.heroImage && !AI_AUTOMATION_SLUGS.includes(project.slug) && (
+            <figure className="cs-project-preview">
+              <img src={project.heroImage} alt={`${project.name} project preview`} loading="lazy" decoding="async" />
+            </figure>
+          )}
+
           {/* AI Automation Visualization — right after meta bar */}
           {project.slug === 'ai-automation-suite' && <AIAutomation />}
           {project.slug === 'ai-voice-agent-salon' && <AIVoiceAgent />}
@@ -208,7 +183,7 @@ const CaseStudy = () => {
           <section className="cs-section reveal-left" aria-labelledby="cs-challenge">
             <div className="cs-section-header">
               <span className="cs-section-number">01</span>
-              <h2 id="cs-challenge">The Challenge</h2>
+              <h2 id="cs-challenge">What the client needed</h2>
             </div>
             <p className="cs-section-text">{project.challenge}</p>
           </section>
@@ -217,7 +192,7 @@ const CaseStudy = () => {
           <section className="cs-section cs-section-alt reveal-right" aria-labelledby="cs-approach">
             <div className="cs-section-header">
               <span className="cs-section-number">02</span>
-              <h2 id="cs-approach">Our Approach</h2>
+              <h2 id="cs-approach">How we approached it</h2>
             </div>
             <p className="cs-section-text">{project.approach}</p>
           </section>
@@ -226,7 +201,7 @@ const CaseStudy = () => {
           <section className="cs-section reveal-left" aria-labelledby="cs-solution">
             <div className="cs-section-header">
               <span className="cs-section-number">03</span>
-              <h2 id="cs-solution">The Solution</h2>
+              <h2 id="cs-solution">What we built</h2>
             </div>
             <p className="cs-section-text">{project.solution}</p>
           </section>
@@ -235,7 +210,7 @@ const CaseStudy = () => {
           <section className="cs-results reveal-scale" aria-labelledby="cs-results">
             <div className="cs-section-header">
               <span className="cs-section-number">04</span>
-              <h2 id="cs-results">The Results</h2>
+              <h2 id="cs-results">What changed</h2>
             </div>
             <div className="cs-results-grid">
               {project.results.map((result, idx) => (
@@ -397,7 +372,7 @@ const CaseStudy = () => {
                       {rel.thumb ? (
                         <img src={rel.thumb} alt={`${rel.name} preview`} loading="lazy" width="800" height="380" decoding="async" />
                       ) : (
-                        <div style={{ width: '100%', height: '100%', background: 'linear-gradient(135deg, #0b5c61 0%, #1aa18a 50%, #63c6b8 100%)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '0.95rem' }}>
+                        <div style={{ width: '100%', height: '100%', background: '#0b5c61', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '0.95rem' }}>
                           {rel.name}
                         </div>
                       )}

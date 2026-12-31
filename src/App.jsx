@@ -1,5 +1,5 @@
 
-import React, { useEffect, lazy, Suspense, useCallback, useRef } from 'react';
+import React, { useEffect, lazy, Suspense } from 'react';
 import './App.scss';
 import './Components/widgets.css';
 
@@ -10,7 +10,6 @@ import ScrollToTop from './Components/ScrollToTop';
 import ErrorBoundary from './Components/ErrorBoundary';
 
 const WhatsAppWidget = lazy(() => import('./Components/WhatsAppWidget'));
-const LiveChat = lazy(() => import('./Components/LiveChat'));
 const CookieConsent = lazy(() => import('./Components/CookieConsent'));
 
 const StickySocial = () => (
@@ -29,86 +28,57 @@ const StickySocial = () => (
 
 const App = () => {
   const location = useLocation();
-  const observerRef = useRef(null);
-  const domObserverRef = useRef(null);
+  const isHome = location.pathname === '/';
 
   useEffect(() => {
-    const loadBootstrap = () => {
-      import("bootstrap/dist/js/bootstrap.bundle.min.js");
+    if (isHome || !('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const revealSelector = '.reveal:not(.is-visible), .reveal-left:not(.is-visible), .reveal-right:not(.is-visible), .reveal-scale:not(.is-visible), .reveal-blur:not(.is-visible), .reveal-draw:not(.is-visible), .reveal-flip:not(.is-visible)';
+    const revealObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          revealObserver.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.06 });
+
+    const observeReveals = () => {
+      document.querySelectorAll(revealSelector).forEach((element) => revealObserver.observe(element));
     };
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(loadBootstrap, { timeout: 5000 });
-    } else {
-      const timer = setTimeout(loadBootstrap, 2000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
 
-  const observeNewElements = useCallback(() => {
-    if (!observerRef.current) return;
-    const pending = document.querySelectorAll('.reveal:not(.is-visible), .reveal-left:not(.is-visible), .reveal-right:not(.is-visible), .reveal-scale:not(.is-visible), .reveal-blur:not(.is-visible), .reveal-draw:not(.is-visible), .reveal-flip:not(.is-visible)');
-    for (let i = 0; i < pending.length; i++) {
-      observerRef.current.observe(pending[i]);
-    }
-  }, []);
-
-  useEffect(() => {
-    if (observerRef.current) observerRef.current.disconnect();
-    if (domObserverRef.current) domObserverRef.current.disconnect();
-
-    const setupObservers = () => {
-      observerRef.current = new IntersectionObserver(
-        (entries) => {
-          for (let i = 0; i < entries.length; i++) {
-            const entry = entries[i];
-            if (entry.isIntersecting) {
-              entry.target.classList.add('is-visible');
-              observerRef.current.unobserve(entry.target);
-            }
-          }
-        },
-        { threshold: 0.15, rootMargin: '0px 0px -60px 0px' }
-      );
-
-      observeNewElements();
-
-      domObserverRef.current = new MutationObserver(() => {
-        if (domObserverRef._timer) return;
-        domObserverRef._timer = requestAnimationFrame(() => {
-          domObserverRef._timer = null;
-          observeNewElements();
-        });
+    let frame;
+    const pageObserver = new MutationObserver(() => {
+      if (frame !== undefined) return;
+      frame = requestAnimationFrame(() => {
+        frame = undefined;
+        observeReveals();
       });
-      domObserverRef.current.observe(document.body, { childList: true, subtree: true });
-    };
+    });
 
-    if ('requestIdleCallback' in window) {
-      requestIdleCallback(setupObservers, { timeout: 2000 });
-    } else {
-      setTimeout(setupObservers, 0);
-    }
+    pageObserver.observe(document.body, { childList: true, subtree: true });
+    observeReveals();
 
     return () => {
-      if (observerRef.current) observerRef.current.disconnect();
-      if (domObserverRef.current) domObserverRef.current.disconnect();
+      pageObserver.disconnect();
+      revealObserver.disconnect();
+      if (frame !== undefined) cancelAnimationFrame(frame);
     };
-  }, [location.pathname, location.search, observeNewElements]);
+  }, [isHome, location.pathname, location.search]);
 
   return (
-  <ErrorBoundary>
-  <>
-  <ScrollToTop />
-  <Navbar />
-  <Routes/>
-  <StickySocial />
-  <Suspense fallback={null}>
-    <WhatsAppWidget />
-    <LiveChat />
-    <CookieConsent />
-  </Suspense>
-  </>
-  </ErrorBoundary>
-  )
-}
+    <ErrorBoundary>
+      <ScrollToTop />
+      <a className="skip-to-content" href="#main-content">Skip to content</a>
+      <Navbar />
+      <Routes />
+      {!isHome && <StickySocial />}
+      <Suspense fallback={null}>
+        {!isHome && <WhatsAppWidget />}
+        <CookieConsent />
+      </Suspense>
+    </ErrorBoundary>
+  );
+};
 
 export default App

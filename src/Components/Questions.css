@@ -1,0 +1,72 @@
+.orbit-questions {
+  --question-line: color-mix(in srgb, var(--orbit-ink) 18%, transparent);
+  min-width: 0;
+  border-top: 1px solid var(--question-line);
+}
+
+.orbit-question {
+  border-bottom: 1px solid var(--question-line);
+}
+
+.orbit-questions .orbit-question h3 {
+  margin: 0;
+  letter-spacing: normal;
+}
+
+.orbit-question button {
+  display: flex;
+  width: 100%;
+  min-height: 66px;
+  gap: 18px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 2px;
+  font: 600 clamp(1.05rem, 1.48vw, 1.24rem)/1.35 var(--orbit-font);
+  text-align: left;
+  letter-spacing: -.012em;
+  color: var(--orbit-ink);
+  background: none;
+  border: 0;
+}
+
+.orbit-question button:is(:hover, [aria-expanded="true"]) { color: var(--orbit-teal-strong); }
+.orbit-question button:focus-visible { outline: 2px solid var(--orbit-teal-strong); outline-offset: 3px; }
+
+.orbit-question button span {
+  display: grid;
+  place-items: center;
+  flex: 0 0 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: var(--orbit-teal-strong);
+  background: color-mix(in srgb, var(--orbit-mint) 22%, var(--orbit-white));
+}
+
+.orbit-question button span::before, .orbit-question button span::after {
+  content: '';
+  grid-area: 1 / 1;
+  width: 14px;
+  height: 2px;
+  background: currentColor;
+}
+
+.orbit-question button span::after { transform: rotate(90deg); }
+.orbit-question [aria-expanded="true"] span { color: var(--orbit-white); background: var(--orbit-teal-strong); }
+.orbit-question [aria-expanded="true"] span::after { transform: rotate(0); }
+.orbit-answer { display: grid; grid-template-rows: 0fr; opacity: 0; }
+.orbit-answer[aria-hidden="false"] { grid-template-rows: 1fr; opacity: 1; }
+.orbit-answer > div { min-height: 0; overflow: hidden; }
+.orbit-questions .orbit-answer p {
+  max-width: 65ch;
+  color: var(--orbit-muted-strong);
+  margin: 0;
+  padding: 0 20px 20px 2px;
+  font-size: 1.04rem;
+  line-height: 1.65;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .orbit-answer { transition: grid-template-rows .25s ease-out, opacity .21s; }
+  .orbit-question button span::after { transition: transform .23s; }
+  .orbit-question button span { transition: color .2s, background-color .2s; }
+}

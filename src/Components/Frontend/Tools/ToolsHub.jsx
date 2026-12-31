@@ -1,4 +1,5 @@
 import React from 'react';
+import PageIntro from '../../PageIntro';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faArrowRight } from '@fortawesome/free-solid-svg-icons';
@@ -47,7 +48,7 @@ const toolsHubSchema = {
           "name": "What tools does Orbitrix Solutions offer?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "We offer a Privacy Policy Generator, Terms & Conditions Generator, Color Palette Generator, Meta Tag Generator, Free SEO Audit Tool, Pricing Calculator, and Schema Markup Generator."
+            "text": "We offer a Privacy Policy Generator, Terms & Conditions Generator, Color Palette Generator, Meta Tag Generator, Free SEO Audit Tool, Website Speed Test, and Schema Markup Generator."
           }
         },
         {
@@ -65,7 +66,7 @@ const toolsHubSchema = {
 
 const ToolsHub = () => {
   return (
-    <div className="th-page">
+    <main className="th-page" id="main-content">
       <SEO
         title="Free Digital Tools for Your Business | SEO, Legal & Design Tools | Orbitrix Solutions"
         description="Professional free tools to help you optimize your website, generate legal documents, create color palettes, and grow your business. 100% free, no signup required."
@@ -75,19 +76,7 @@ const ToolsHub = () => {
 
       <Breadcrumbs />
 
-      <section className="th-hero">
-        <div className="th-hero-bg">
-          <div className="th-hero-circle th-hero-circle-1" />
-          <div className="th-hero-circle th-hero-circle-2" />
-        </div>
-        <div className="th-hero-content">
-          <div className="th-label">FREE TOOLS</div>
-          <h1>Free Digital Tools for Your Business</h1>
-          <p>
-            Professional tools to help you optimize your website, generate code, and grow your business — 100% free.
-          </p>
-        </div>
-      </section>
+      <PageIntro label="Free tools" title="Tools for the next small job" description="Check a page, prepare metadata, build a color palette, or make an email signature." />
 
       <section className="th-tools-section">
         <div className="th-tools-grid">
@@ -111,7 +100,7 @@ const ToolsHub = () => {
         <div className="th-cta-card">
           <h2>Need a Custom Tool?</h2>
           <p>
-            We build custom web tools, calculators, and generators tailored to your business needs.
+            We build custom web tools and generators tailored to your business needs.
             Let's talk about what we can create for you.
           </p>
           <Link to="/contact" className="th-cta-btn">
@@ -121,7 +110,7 @@ const ToolsHub = () => {
       </section>
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

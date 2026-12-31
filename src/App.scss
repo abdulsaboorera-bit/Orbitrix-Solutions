@@ -1,12 +1,14 @@
 @use "./Scss/_bootstrap.scss";
 
 :root {
+  --orbit-font: "Source Sans 3", "Segoe UI", sans-serif;
   --orbit-ink: #0f2f2d;
   --orbit-deep: #184832;
   --orbit-teal: #1a8187;
   --orbit-teal-strong: #0b5c61;
   --orbit-mint: #63c6b8;
   --orbit-sand: #fdfaf3;
+  --orbit-surface: #eaf4ef;
   --orbit-white: #ffffff;
   --orbit-shadow: 0 24px 60px rgba(8, 34, 34, 0.18);
   --orbit-muted-strong: rgba(15, 47, 45, 0.82);
@@ -16,7 +18,7 @@
 }
 
 html, body, #root {
-  height: 100%;
+  min-height: 100%;
   margin: 0;
   padding: 0;
   overflow-x: clip;
@@ -27,11 +29,9 @@ html {
 }
 
 body {
-  font-family: "Source Sans 3", "Segoe UI", sans-serif;
+  font-family: var(--orbit-font);
   color: var(--orbit-ink);
-  background: radial-gradient(1200px 600px at 10% -10%, rgba(26, 129, 135, 0.18), transparent 65%),
-    radial-gradient(900px 500px at 90% 0%, rgba(24, 72, 50, 0.18), transparent 60%),
-    var(--orbit-sand);
+  background: var(--orbit-sand);
   overflow-x: clip;
 }
 
@@ -42,19 +42,19 @@ body[data-theme='dark'] {
   --orbit-teal-strong: #49a79c;
   --orbit-mint: #8fd9cc;
   --orbit-sand: #0c1c1a;
+  --orbit-surface: #16332f;
   --orbit-white: #132422;
   --orbit-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   --orbit-muted-strong: rgba(231, 242, 239, 0.85);
   --orbit-muted: rgba(231, 242, 239, 0.8);
   --orbit-muted-light: rgba(231, 242, 239, 0.72);
   --orbit-muted-faint: rgba(231, 242, 239, 0.6);
-  background: radial-gradient(1200px 600px at 10% -10%, rgba(26, 129, 135, 0.22), transparent 65%),
-    radial-gradient(900px 500px at 90% 0%, rgba(24, 72, 50, 0.25), transparent 60%),
-    #0a1816;
+  background: var(--orbit-sand);
 }
 
 h1, h2, h3, h4, h5, h6 {
-  font-family: "Playfair Display", "Times New Roman", serif;
+  font-family: var(--orbit-font);
+  font-weight: 650;
   color: var(--orbit-deep);
   letter-spacing: 0.02em;
 }
@@ -152,7 +152,7 @@ body[data-theme='dark'] .site-nav {
   bottom: -6px;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, var(--orbit-mint), var(--orbit-teal));
+  background: #0b5c61;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -177,7 +177,7 @@ body[data-theme='dark'] .site-nav {
 }
 
 .nav-cta-primary {
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong)) !important;
+  background: #0b5c61 !important;
   border: 2px solid var(--orbit-teal) !important;
 }
 
@@ -322,7 +322,7 @@ body[data-theme='dark'] .site-nav {
   bottom: -6px;
   width: 100%;
   height: 2px;
-  background: linear-gradient(90deg, var(--orbit-mint), var(--orbit-teal));
+  background: #0b5c61;
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 0.3s ease;
@@ -475,111 +475,32 @@ body[data-theme='dark'] .site-nav {
   }
 }
 
-/* ===== ENHANCED SCROLL ANIMATIONS ===== */
-
-/* Slide in from left */
-.reveal-left {
-  opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+/* Content stays readable before the observer starts. */
+@media (prefers-reduced-motion: no-preference) {
+  main :is(.reveal, .reveal-left, .reveal-right, .reveal-scale, .reveal-blur, .reveal-draw, .reveal-flip).is-visible {
+    animation: content-enter .36s ease-out;
+  }
 }
 
-.reveal-left.is-visible {
-  opacity: 1;
-  transform: translateX(0);
-  will-change: auto;
+@keyframes content-enter {
+  from { opacity: .78; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
-/* Slide in from right */
-.reveal-right {
-  opacity: 0;
-  transform: translateX(40px);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
+.skip-to-content {
+  position: fixed;
+  z-index: 1100;
+  inset: 10px auto auto 10px;
+  padding: 10px 15px;
+  border-radius: 6px;
+  background: var(--orbit-white);
+  color: var(--orbit-ink);
+  transform: translateY(-150%);
 }
 
-.reveal-right.is-visible {
-  opacity: 1;
-  transform: translateX(0);
-  will-change: auto;
-}
-
-/* Scale up */
-.reveal-scale {
-  opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-scale.is-visible {
-  opacity: 1;
-  transform: scale(1);
-  will-change: auto;
-}
-
-/* Fade up with subtle scale (default reveal enhanced) */
-.reveal-blur {
-  opacity: 0;
-  transform: translateY(24px) scale(0.98);
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-blur.is-visible {
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  will-change: auto;
-}
-
-/* Stagger children - add to parent, children animate sequentially */
-.stagger-children > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.is-visible .stagger-children > *:nth-child(1),
-.stagger-children.is-visible > *:nth-child(1) { transition-delay: 0ms; opacity: 1; transform: translateY(0); }
-.is-visible .stagger-children > *:nth-child(2),
-.stagger-children.is-visible > *:nth-child(2) { transition-delay: 80ms; opacity: 1; transform: translateY(0); }
-.is-visible .stagger-children > *:nth-child(3),
-.stagger-children.is-visible > *:nth-child(3) { transition-delay: 160ms; opacity: 1; transform: translateY(0); }
-.is-visible .stagger-children > *:nth-child(4),
-.stagger-children.is-visible > *:nth-child(4) { transition-delay: 240ms; opacity: 1; transform: translateY(0); }
-.is-visible .stagger-children > *:nth-child(5),
-.stagger-children.is-visible > *:nth-child(5) { transition-delay: 320ms; opacity: 1; transform: translateY(0); }
-.is-visible .stagger-children > *:nth-child(6),
-.stagger-children.is-visible > *:nth-child(6) { transition-delay: 400ms; opacity: 1; transform: translateY(0); }
-
-/* Draw line from left */
-.reveal-draw {
-  opacity: 0;
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-draw.is-visible {
-  opacity: 1;
-  transform: scaleX(1);
-  will-change: auto;
-}
-
-/* Flip in */
-.reveal-flip {
-  opacity: 0;
-  transform: perspective(600px) rotateY(-8deg);
-  transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal-flip.is-visible {
-  opacity: 1;
-  transform: perspective(600px) rotateY(0);
-  will-change: auto;
+.skip-to-content:focus {
+  transform: none;
+  outline: 2px solid var(--orbit-teal-strong);
 }
 
 @media (prefers-reduced-motion: reduce) {

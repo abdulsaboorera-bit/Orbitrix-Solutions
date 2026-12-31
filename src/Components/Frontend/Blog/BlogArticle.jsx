@@ -1,7 +1,8 @@
 import React from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faArrowLeft, faCalendarAlt, faClock, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import { faArrowLeft, faArrowRight } from '@fortawesome/free-solid-svg-icons';
+import PageIntro from '../../PageIntro';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
 import blogPosts from '../../../Data/blog';
@@ -75,24 +76,18 @@ const BlogArticle = () => {
         dateModified={post.date}
       />
 
-      <Breadcrumbs />
+      <Breadcrumbs currentLabel={post.title} />
 
-      <article className="blog-article">
+      <PageIntro label={post.category} title={post.title} description={post.excerpt}>
+        <div className="page-intro-meta">
+          <span>Abdul Saboor</span>
+          <time dateTime={post.date}>{new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</time>
+          <span>{post.readTime}</span>
+        </div>
+      </PageIntro>
+
+      <article className="blog-article" aria-labelledby="page-intro-title">
         <div className="blog-article-container">
-          <Link to="/blog" className="blog-back-link">
-            <FontAwesomeIcon icon={faArrowLeft} />
-            All Articles
-          </Link>
-
-          <div className="blog-article-header">
-            <span className="blog-card-category">{post.category}</span>
-            <h1>{post.title}</h1>
-            <div className="blog-article-meta">
-              <span><FontAwesomeIcon icon={faCalendarAlt} /> {new Date(post.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}</span>
-              <span><FontAwesomeIcon icon={faClock} /> {post.readTime}</span>
-            </div>
-          </div>
-
           <div
             className="blog-article-content"
             dangerouslySetInnerHTML={{ __html: post.content }}

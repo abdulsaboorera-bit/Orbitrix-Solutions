@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React from 'react';
+import PageIntro from '../../PageIntro';
 import { Link } from 'react-router-dom';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
@@ -91,36 +92,6 @@ const cultureValues = [
 ];
 
 /* Simple count-up hook */
-function useCountUp(end, duration = 1800) {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const started = useRef(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !started.current) {
-          started.current = true;
-          const startTime = performance.now();
-          const animate = (now) => {
-            const elapsed = now - startTime;
-            const progress = Math.min(elapsed / duration, 1);
-            const eased = 1 - Math.pow(1 - progress, 3);
-            setCount(Math.floor(eased * end));
-            if (progress < 1) requestAnimationFrame(animate);
-          };
-          requestAnimationFrame(animate);
-        }
-      },
-      { threshold: 0.3 }
-    );
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, [end, duration]);
-
-  return [count, ref];
-}
-
 const jobPostingSchema = {
   "@context": "https://schema.org",
   "@type": "JobPosting",
@@ -141,102 +112,6 @@ const jobPostingSchema = {
 };
 
 const Careers = () => {
-  const [formData, setFormData] = useState({
-    fullName: '',
-    email: '',
-    phone: '',
-    position: '',
-    linkedin: '',
-    coverLetter: '',
-    cv: null,
-  });
-  const [errors, setErrors] = useState({});
-  const [submitStatus, setSubmitStatus] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const formRef = useRef(null);
-  const fileInputRef = useRef(null);
-
-  const [countries, countriesRef] = useCountUp(10, 1600);
-  const [projects, projectsRef] = useCountUp(80, 1800);
-  const [remote, remoteRef] = useCountUp(100, 1400);
-
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors((prev) => ({ ...prev, [name]: '' }));
-  };
-
-  const handleFileChange = (e) => {
-    const file = e.target.files[0];
-    if (file) {
-      const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
-      if (!allowedTypes.includes(file.type)) {
-        setErrors((prev) => ({ ...prev, cv: 'Please upload a PDF or Word document.' }));
-        return;
-      }
-      if (file.size > 5 * 1024 * 1024) {
-        setErrors((prev) => ({ ...prev, cv: 'File size must be under 5MB.' }));
-        return;
-      }
-      setFormData((prev) => ({ ...prev, cv: file }));
-      setErrors((prev) => ({ ...prev, cv: '' }));
-    }
-  };
-
-  const validate = () => {
-    const newErrors = {};
-    if (!formData.fullName.trim()) newErrors.fullName = 'Full name is required.';
-    if (!formData.email.trim()) newErrors.email = 'Email is required.';
-    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = 'Enter a valid email address.';
-    if (!formData.position) newErrors.position = 'Please select a position.';
-    if (!formData.cv) newErrors.cv = 'Please upload your CV/Resume.';
-    return newErrors;
-  };
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    const newErrors = validate();
-    if (Object.keys(newErrors).length > 0) {
-      setErrors(newErrors);
-      return;
-    }
-
-    setIsSubmitting(true);
-    setSubmitStatus('');
-
-    try {
-      const formDataToSend = new FormData();
-      formDataToSend.append('fullName', formData.fullName);
-      formDataToSend.append('email', formData.email);
-      formDataToSend.append('_replyto', formData.email);
-      formDataToSend.append('_subject', `Job Application: ${formData.position} - ${formData.fullName}`);
-      formDataToSend.append('_captcha', 'false');
-      formDataToSend.append('phone', formData.phone || 'Not provided');
-      formDataToSend.append('position', formData.position);
-      formDataToSend.append('linkedin', formData.linkedin || 'Not provided');
-      formDataToSend.append('coverLetter', formData.coverLetter || 'Not provided');
-      formDataToSend.append('cv', formData.cv);
-      formDataToSend.append('type', 'job-application');
-
-      const response = await fetch('https://formspree.io/f/xpqgpzdq', {
-        method: 'POST',
-        body: formDataToSend,
-      });
-
-      if (response.ok) {
-        setSubmitStatus('success');
-        setFormData({ fullName: '', email: '', phone: '', position: '', linkedin: '', coverLetter: '', cv: null });
-        if (fileInputRef.current) fileInputRef.current.value = '';
-      } else {
-        setSubmitStatus('error');
-      }
-    } catch {
-      setSubmitStatus('error');
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
   return (
     <main id="main-content">
       <SEO
@@ -249,39 +124,9 @@ const Careers = () => {
       <Breadcrumbs />
 
       {/* Hero */}
-      <section className="careers-hero">
-        <div className="careers-hero-bg" aria-hidden="true">
-          <div className="careers-orb careers-orb-1"></div>
-          <div className="careers-orb careers-orb-2"></div>
-          <div className="careers-particle"></div>
-          <div className="careers-particle"></div>
-          <div className="careers-particle"></div>
-          <div className="careers-particle"></div>
-          <div className="careers-particle"></div>
-        </div>
-        <div className="careers-hero-content">
-          <span className="careers-badge">We Are Hiring</span>
-          <h1>Build the Future of Digital With Us</h1>
-          <p className="careers-hero-sub">
-            Join a team that works with ambitious businesses across the USA, UK, Canada,
-            Europe &amp; Dubai. We are always looking for talented people who want to make an impact.
-          </p>
-          <div className="careers-hero-stats">
-            <div className="careers-stat" ref={countriesRef}>
-              <strong>{countries}+</strong>
-              <span>Countries Served</span>
-            </div>
-            <div className="careers-stat" ref={projectsRef}>
-              <strong>{projects}+</strong>
-              <span>Projects Delivered</span>
-            </div>
-            <div className="careers-stat" ref={remoteRef}>
-              <strong>{remote}%</strong>
-              <span>Remote Friendly</span>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageIntro label="Careers" title="Build websites and tools with us" description="Find out how our team works, what roles are open, and what to include when you apply.">
+        <div className="page-intro-actions"><a className="page-intro-primary" href="#open-roles">See open roles <span aria-hidden="true">&darr;</span></a></div>
+      </PageIntro>
 
       {/* Life at Orbitrix */}
       <section className="careers-section careers-life-section">
@@ -304,7 +149,7 @@ const Careers = () => {
       </section>
 
       {/* Open Positions */}
-      <section className="careers-section">
+      <section className="careers-section" id="open-roles">
         <div className="careers-container">
           <div className="careers-section-header">
             <span className="careers-label">Open Positions</span>

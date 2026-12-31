@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import PageIntro from '../../PageIntro';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faRobot, faCopy, faDownload, faPlus, faTrash, faCheckCircle, faFileCode } from '@fortawesome/free-solid-svg-icons';
 import SEO from '../../SEO';
@@ -45,11 +46,7 @@ const robotsTxtSchema = {
   "name": "Free Robots.txt Generator",
   "url": "https://orbitrixsolutions.com/tools/robots-txt-generator",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const RobotsTxtGenerator = () => {
@@ -199,7 +196,7 @@ const RobotsTxtGenerator = () => {
   };
 
   return (
-    <div className="robotstxt-page">
+    <main className="robotstxt-page" id="main-content">
       <SEO
         title="Free Robots.txt Generator | Create SEO Robots File | Orbitrix Solutions"
         description="Generate a valid robots.txt file for your website. Control search engine crawling with allow/disallow rules, sitemaps, and common templates."
@@ -207,14 +204,7 @@ const RobotsTxtGenerator = () => {
         schema={robotsTxtSchema}
       />
 
-      <section className="robotstxt-hero">
-        <div className="about-label">FREE ROBOTS.TXT GENERATOR</div>
-        <h1>Generate Your Robots.txt File</h1>
-        <p>
-          Control how search engines crawl your website. Generate a valid robots.txt with
-          allow/disallow rules, sitemap references, and common templates.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="Robots.txt generator" description="Choose which paths crawlers can access and add a sitemap URL before downloading the file." />
 
       <div className="robotstxt-main">
         <div className="robotstxt-form">
@@ -381,7 +371,7 @@ const RobotsTxtGenerator = () => {
       </div>
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

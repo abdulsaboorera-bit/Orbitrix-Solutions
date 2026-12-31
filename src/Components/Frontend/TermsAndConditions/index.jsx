@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
+import PageIntro from '../../PageIntro';
 import { Link } from 'react-router-dom'
 import SEO from '../../SEO'
 import Footer from '../../Footer'
@@ -77,56 +78,6 @@ const ProgressBar = () => {
   )
 }
 
-const ParticleField = () => {
-  const canvasRef = useRef(null)
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    let raf
-    let particles = []
-    const resize = () => {
-      canvas.width = canvas.offsetWidth * window.devicePixelRatio
-      canvas.height = canvas.offsetHeight * window.devicePixelRatio
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio)
-    }
-    resize()
-    window.addEventListener('resize', resize)
-    const w = () => canvas.offsetWidth
-    const h = () => canvas.offsetHeight
-    for (let i = 0; i < 50; i++) {
-      particles.push({
-        x: Math.random() * w(),
-        y: Math.random() * h(),
-        r: Math.random() * 2 + 0.5,
-        dx: (Math.random() - 0.5) * 0.3,
-        dy: (Math.random() - 0.5) * 0.3,
-        o: Math.random() * 0.5 + 0.1,
-      })
-    }
-    const draw = () => {
-      ctx.clearRect(0, 0, w(), h())
-      particles.forEach((p) => {
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(99, 198, 184, ${p.o})`
-        ctx.fill()
-        p.x += p.dx
-        p.y += p.dy
-        if (p.x < 0 || p.x > w()) p.dx *= -1
-        if (p.y < 0 || p.y > h()) p.dy *= -1
-      })
-      raf = requestAnimationFrame(draw)
-    }
-    draw()
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
-  return <canvas ref={canvasRef} className="tc-particles" />
-}
-
 const AccordionItem = ({ title, children, defaultOpen }) => {
   const [open, setOpen] = useState(defaultOpen || false)
   return (
@@ -154,7 +105,7 @@ const TermsAndConditions = () => {
   }, [])
 
   return (
-    <main>
+    <main id="main-content">
       <SEO
         title="Terms & Conditions | Orbitrix Solutions - Web Development & Digital Marketing Agency"
         description="Read the Terms and Conditions governing all web development, SEO, and digital marketing services provided by Orbitrix Solutions. Learn about our policies on payments, refunds, intellectual property, and more."
@@ -164,36 +115,10 @@ const TermsAndConditions = () => {
       <ProgressBar />
 
       {/* ─── HERO ─── */}
-      <section className="tc-hero">
-        <ParticleField />
-        <div className="tc-hero-mesh" />
-        <div className="tc-hero-content">
-          <span className="tc-hero-badge">Legal Documentation</span>
-          <h1 className="tc-hero-title">
-            Terms &amp; Conditions – Orbitrix Solutions
-            <br />
-            <span className="tc-hero-gradient">Web Development & Digital Marketing Agency</span>
-          </h1>
-          <p className="tc-hero-sub">
-            Please read these Terms and Conditions carefully before engaging
-            with Orbitrix Solutions. By using our services, you agree to be
-            bound by the terms outlined below.
-          </p>
-          <div className="tc-hero-meta">
-            <div className="tc-hero-date">
-              <span className="tc-hero-dot" />
-              Last updated June 14, 2026
-            </div>
-            <div className="tc-hero-reading">Estimated reading: 8 min</div>
-          </div>
-          <button className="tc-hero-cta" onClick={() => scrollTo('services')}>
-            Read the terms
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 3v10m0 0l4-4m-4 4L4 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-        </div>
-      </section>
+      <PageIntro label="Orbitrix Solutions" title="Terms and conditions" description="How we agree on work, handle payment, and deliver projects.">
+        <p className="page-intro-meta">Last updated June 14, 2026</p>
+        <div className="page-intro-actions"><a className="page-intro-primary" href="#services">Read the document <span aria-hidden="true">&darr;</span></a></div>
+      </PageIntro>
 
       {/* ─── MAIN ─── */}
       <div className="tc-layout">
@@ -215,7 +140,7 @@ const TermsAndConditions = () => {
         </aside>
 
         {/* Content */}
-        <main className="tc-content">
+        <div className="tc-content">
 
           {/* ─── 1. SERVICES — Split Card ─── */}
           <article id="services" className="tc-section tc-split tc-reveal">
@@ -626,7 +551,7 @@ const TermsAndConditions = () => {
             </div>
           </div>
 
-        </main>
+        </div>
       </div>
 
       <Footer />

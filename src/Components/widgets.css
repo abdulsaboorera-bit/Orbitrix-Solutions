@@ -140,7 +140,7 @@
 .lead-magnet-card {
   max-width: 800px;
   margin: 0 auto;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.08), rgba(253, 250, 243, 0.95));
+  background: var(--orbit-surface);
   border: 1px solid rgba(26, 129, 135, 0.15);
   border-radius: 20px;
   padding: 32px;
@@ -177,7 +177,7 @@
   height: 52px;
   min-width: 52px;
   border-radius: 14px;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   display: flex;
   align-items: center;
@@ -223,7 +223,7 @@
   padding: 12px 24px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   font-weight: 600;
   cursor: pointer;
@@ -361,5 +361,14 @@
 
   .lead-magnet-section {
     padding: 0 4% 32px;
+  }
+}
+.breadcrumbs .breadcrumb-item + .breadcrumb-item::before {
+  content: none;
+}
+
+@media (max-width: 920px) {
+  #root > .sticky-social {
+    display: none;
   }
 }

@@ -1,65 +1,47 @@
-import React from 'react'
-import { Link } from 'react-router-dom'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faAngleDown } from '@fortawesome/free-solid-svg-icons'
+import React from 'react';
+import Questions from '../../Questions';
+import { Link } from 'react-router-dom';
 
-const faqItems = [
-   {
-      question: 'How do I start a project with Orbitrix Solutions?',
-      answer: 'Share your goals through our ',
-      link: { to: '/contact', text: 'contact page' },
-      suffix: ', WhatsApp, or email. We reply within 24 hours with next steps and a clear plan.',
-   },
-   {
-      question: 'What services does your web development agency offer?',
-      answer: 'We deliver WordPress and React web development, SEO services, AI automation, digital marketing, and social media growth services as a full-service digital marketing company.',
-   },
-   {
-      question: 'How long does a typical website take?',
-      answer: 'Most websites launch in 2 to 6 weeks, depending on scope and content readiness. We confirm a timeline after a discovery call.',
-   },
-   {
-      question: 'Do you provide ongoing support?',
-      answer: 'Yes. We offer maintenance, optimization, and marketing support after launch with flexible monthly plans. Visit our ',
-      link: { to: '/about', text: 'about page' },
-      suffix: ' to learn more.',
-   },
-]
+const questions = [
+  {
+    question: 'Do you work with clients outside Pakistan?',
+    answer: 'Yes. We’re based in Lahore and work remotely. We agree on a time for calls and use written updates or demos so your team can review the work in its own time.',
+  },
+  {
+    question: 'What does Orbitrix do?',
+    answer: 'We build WordPress sites and React applications, help people discover them through SEO and marketing, and automate tasks such as sorting inquiries or sending appointment reminders.',
+  },
+  {
+    question: 'Where is AI useful in a small business?',
+    answer: 'A good starting point is a repetitive task with clear examples, like sorting incoming email or drafting replies to common questions. We test what needs a human decision before connecting anything to a live inbox.',
+  },
+  {
+    question: 'What should I bring to the first call?',
+    answer: 'Tell us what you want to change, when you need it, and what you have in place today. If you already have a website, send us the link.',
+  },
+  {
+    question: 'How long does a website take?',
+    answer: 'The timeline depends on the number of pages, any integrations, and how much content is ready. We agree on a schedule before the project starts.',
+  },
+  {
+    question: 'Can you improve the site I already have?',
+    answer: 'Yes. We can review your current site, identify what is slowing it down or making it hard to find, and help you decide which fixes to tackle first.',
+  },
+  {
+    question: 'Can you help after launch?',
+    answer: 'Yes. We offer ongoing maintenance, optimization, and marketing support. You can discuss monthly support when we plan the project.',
+  },
+];
 
-const FAQ = () => {
-   return (
-      <section className="home-section reveal-blur" id="faq">
-         <div className="container">
-            <h2 className="faq-title">
-               Frequently Asked Questions
-            </h2>
-         </div>
-
-         <div style={{ height: '24px' }} />
-
-         <div className="stagger-children">
-         {faqItems.map((item) => (
-            <details className="accordian" key={item.question}>
-               <summary className="question">
-                  <span>{item.question}</span>
-                  <span className="drop_icon">
-                     <FontAwesomeIcon icon={faAngleDown} />
-                  </span>
-               </summary>
-               <div className="answer">
-                  <p>
-                     {item.answer}
-                     {item.link && <Link to={item.link.to}>{item.link.text}</Link>}
-                     {item.suffix || ''}
-                  </p>
-               </div>
-            </details>
-         ))}
-         </div>
-
-         <div style={{ height: '24px' }} />
-      </section>
-   )
+export default function FAQ() {
+  return (
+    <section className="studio-wrap studio-section studio-split studio-faq" id="faq" aria-labelledby="faq-heading">
+      <div>
+        <h2 id="faq-heading">Before we start</h2>
+        <p>Still have a question?</p>
+        <Link className="studio-link" to="/contact">Ask our team <span aria-hidden="true">↗</span></Link>
+      </div>
+      <Questions items={questions} openFirst />
+    </section>
+  );
 }
-
-export default FAQ

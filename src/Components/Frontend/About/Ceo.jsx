@@ -1,8 +1,9 @@
 import React from 'react'
+import PageIntro from '../../PageIntro';
 import SEO from '../../SEO'
 import Footer from '../../Footer'
 import Breadcrumbs from '../../Breadcrumbs'
-import ceoPic from '../../../Images/AbdulSaboor.png'
+import ceoPic from '../../../Images/AbdulSaboor.webp'
 import './index.css'
 
 const ceoSchema = {
@@ -34,15 +35,7 @@ const Ceo = () => {
       />
       <Breadcrumbs />
 
-      <section className="about-hero">
-        <div className="about-hero-inner reveal-blur">
-          <span className="about-hero-badge">Leadership</span>
-          <h1 className="about-hero-title">Meet Our CEO</h1>
-          <p className="about-hero-copy">
-            The vision, engineering expertise, and leadership behind Orbitrix Solutions.
-          </p>
-        </div>
-      </section>
+      <PageIntro label="Founder profile" title="Abdul Saboor" description="Founder and software engineer at Orbitrix Solutions." />
 
       <section className="about-section">
         <div className="about-ceo reveal-left">
@@ -50,24 +43,9 @@ const Ceo = () => {
             <img src={ceoPic} alt="Abdul Saboor - Founder and CEO of Orbitrix Solutions" width="711" height="648" loading="lazy" decoding="async" />
           </div>
           <div className="about-ceo-content reveal-right">
-            <span className="about-label">FOUNDER &amp; CEO</span>
-            <h2>Abdul Saboor</h2>
-            <span className="about-ceo-role">Founder &amp; CEO, Orbitrix Solutions</span>
-            <p>
-              Abdul Saboor is a Full Stack Software Engineer, AI Solutions Developer, and technology entrepreneur passionate
-              about building innovative digital products that help businesses grow. As the Founder &amp; CEO of Orbitrix
-              Solutions, he leads a team dedicated to delivering high-quality web applications, AI-powered automation, SEO
-              strategies, and scalable software solutions for clients worldwide.
-            </p>
-            <p>
-              With expertise in modern technologies including React, Node.js, Express.js, MongoDB, Docker, Linux, CI/CD, and
-              AI integration, Abdul focuses on creating secure, high-performance, and future-ready solutions. His vision is
-              to empower startups and businesses through technology that drives measurable results and long-term success.
-            </p>
-            <p>
-              Under his leadership, Orbitrix Solutions continues to help organizations transform ideas into powerful digital
-              experiences while maintaining a strong commitment to innovation, quality, and customer satisfaction.
-            </p>
+            <h2>What Abdul works on</h2>
+            <p>Abdul leads development at Orbitrix, building websites and web apps in React and WordPress and integrating the tools businesses use for bookings, inquiries, and follow-up.</p>
+            <p>His engineering work spans frontend development, Node.js applications, deployment, and automation. He helps define what needs to be built, tests the customer-facing flows, and prepares the handover so the team can manage what comes next.</p>
             <div className="about-ceo-highlights">
               <span>Full Stack Engineering</span>
               <span>AI-Powered Automation</span>
@@ -80,7 +58,7 @@ const Ceo = () => {
                 rel="noopener noreferrer"
                 style={{ padding: '10px 20px', borderRadius: '8px', background: 'var(--orbit-teal)', color: '#fff', textDecoration: 'none', fontWeight: 600, fontSize: '0.9rem', display: 'inline-flex', alignItems: 'center', gap: '6px' }}
               >
-                Explore More About Our CEO →
+                Visit Abdul’s website →
               </a>
             </div>
           </div>

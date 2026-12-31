@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useEffect } from 'react';
+import PageIntro from '../../PageIntro';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCopy,
@@ -159,11 +160,7 @@ const colorPaletteSchema = {
   "name": "Free Color Palette Generator",
   "url": "https://orbitrixsolutions.com/tools/color-palette-generator",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const ColorPaletteGenerator = () => {
@@ -262,7 +259,7 @@ const ColorPaletteGenerator = () => {
   }, [randomize]);
 
   return (
-    <div className="cpg-page">
+    <main className="cpg-page" id="main-content">
       <SEO
         title="Free Color Palette Generator | Create Beautiful Color Schemes | Orbitrix Solutions"
         description="Generate stunning color palettes using color theory. Export as CSS custom properties, Tailwind config, or JSON. Supports complementary, analogous, triadic, and more."
@@ -270,14 +267,7 @@ const ColorPaletteGenerator = () => {
         schema={colorPaletteSchema}
       />
 
-      <section className="cpg-hero">
-        <div className="about-label">FREE TOOL</div>
-        <h1>Color Palette Generator</h1>
-        <p>
-          Generate beautiful color palettes using color theory algorithms.
-          Export as CSS, Tailwind config, or JSON.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="Color palette generator" description="Generate a set of colors, then copy it as CSS, Tailwind configuration, or JSON." />
 
       <section className="cpg-tool-section">
         {/* Controls */}
@@ -406,7 +396,7 @@ const ColorPaletteGenerator = () => {
       </section>
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

@@ -24,56 +24,41 @@ const Hero = () => {
       <div className="services-hero-container">
         <div className="services-hero-badge">
           <span className="badge-pulse"></span>
-          Our Professional Services
+          Web development, SEO &amp; automation
         </div>
 
         <h1 className="services-hero-heading">
-          Full-Service <span className="heading-accent">Digital Solutions</span> for Global Business Growth
+          What would make your <span className="heading-accent">day easier?</span>
         </h1>
 
         <p className="services-hero-description">
-          From custom web development and search engine optimization to AI-powered marketing automation,
-          Orbitrix Solutions delivers end-to-end digital services that help businesses across the USA,
-          Canada, UK, Germany, and Europe scale their online presence and drive measurable revenue growth.
+          A site your team can update. Search results that bring people to the right page. Fewer hours spent answering the same questions. Tell us what’s getting in the way and we’ll help you work out where to start.
         </p>
 
         <div className="services-hero-tags">
-          <span className="services-hero-tag">Web Development</span>
-          <span className="services-hero-tag">SEO Services</span>
-          <span className="services-hero-tag">AI Automation</span>
-          <span className="services-hero-tag">Digital Marketing</span>
-          <span className="services-hero-tag">Social Media</span>
+          <Link className="services-hero-tag" to="/services/wordpress-development">WordPress</Link>
+          <Link className="services-hero-tag" to="/services/react-development">React</Link>
+          <Link className="services-hero-tag" to="/services/seo-services">SEO</Link>
+          <Link className="services-hero-tag" to="/services/ai-automation-services">AI automation</Link>
+          <Link className="services-hero-tag" to="/services/digital-marketing">Digital marketing</Link>
         </div>
 
         <div className="services-hero-actions">
-          <a
-            className="services-hero-btn services-hero-btn-primary"
-            href="https://wa.me/qr/7GSRQFMD6AMZG1"
-            target="_blank"
-            rel="noreferrer"
-          >
-            Get a Free Consultation
+          <Link className="services-hero-btn services-hero-btn-primary" to="/contact">
+            Talk through your project
             <FontAwesomeIcon icon={faArrowRight} className="btn-arrow-icon" />
-          </a>
+          </Link>
           <a className="services-hero-btn services-hero-btn-secondary" href="#all-services">
-            Explore Our Services
+            Browse all services
             <FontAwesomeIcon icon={faChevronDown} />
           </a>
         </div>
 
-        <div className="services-hero-trust">
-          <div className="trust-item">
-            <strong>80+</strong> Projects Delivered
-          </div>
-          <div className="trust-divider"></div>
-          <div className="trust-item">
-            <strong>15+</strong> Countries Served
-          </div>
-          <div className="trust-divider"></div>
-          <div className="trust-item">
-            <strong>98%</strong> Client Satisfaction
-          </div>
-        </div>
+        <nav className="services-hero-trust" aria-label="Examples of our work">
+          <Link className="trust-item" to="/projects/prime-safari-dubai">Tour booking website</Link>
+          <Link className="trust-item" to="/projects/fonalize-seo-campaign">Search campaign</Link>
+          <Link className="trust-item" to="/projects/ai-voice-agent-salon">Appointment automation</Link>
+        </nav>
       </div>
     </section>
   );

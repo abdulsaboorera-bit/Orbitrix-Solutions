@@ -1,4 +1,5 @@
 import React, { useState, useRef } from 'react';
+import PageIntro from '../../PageIntro';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCopy,
@@ -40,7 +41,6 @@ const generatePrivacyPolicy = (data) => {
   const usesAnalytics = practices.includes('analytics');
   const usesThirdParty = practices.includes('thirdParty');
   const collectsPersonal = practices.includes('personalData');
-  const usesEmailMarketing = practices.includes('emailMarketing');
 
   let policy = '';
 
@@ -189,11 +189,7 @@ const privacyPolicySchema = {
   "name": "Free Privacy Policy Generator",
   "url": "https://orbitrixsolutions.com/tools/privacy-policy-generator",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const PrivacyPolicyGenerator = () => {
@@ -265,7 +261,7 @@ const PrivacyPolicyGenerator = () => {
   };
 
   return (
-    <div className="ppg-page">
+    <main className="ppg-page" id="main-content">
       <SEO
         title="Free Privacy Policy Generator | Create a Privacy Policy | Orbitrix Solutions"
         description="Generate a professional, customizable privacy policy for your website in seconds. Free tool with support for cookies, analytics, and data collection disclosures."
@@ -273,14 +269,7 @@ const PrivacyPolicyGenerator = () => {
         schema={privacyPolicySchema}
       />
 
-      <section className="ppg-hero">
-        <div className="about-label">FREE TOOL</div>
-        <h1>Privacy Policy Generator</h1>
-        <p>
-          Generate a professional privacy policy for your website in seconds.
-          Fully customizable for your business type and jurisdiction.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="Privacy policy draft" description="Build a starting draft using details about your website and how it handles information." />
 
       {!generated ? (
         <section className="ppg-tool-section">
@@ -406,7 +395,7 @@ const PrivacyPolicyGenerator = () => {
       )}
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

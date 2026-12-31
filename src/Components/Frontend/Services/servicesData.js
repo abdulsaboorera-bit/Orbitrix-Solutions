@@ -26,11 +26,8 @@ import {
   faPaintBrush,
   faVideo,
   faHashtag,
-  faClipboardList,
-  faDollarSign,
   faPhone,
   faComments,
-  faPen,
 } from '@fortawesome/free-solid-svg-icons';
 import { faWordpress } from '@fortawesome/free-brands-svg-icons';
 
@@ -81,15 +78,15 @@ const servicesData = [
       },
       {
         question: 'Can you redesign my existing WordPress site?',
-        answer: 'Yes, we regularly redesign and migrate existing WordPress websites. We audit your current site for UX issues, performance bottlenecks, and outdated code, then rebuild it on a modern theme with improved speed and security — all while preserving your SEO rankings and existing content.',
+        answer: 'Yes, we regularly redesign and migrate existing WordPress websites. We audit your current site for UX issues, performance bottlenecks, and outdated code, then rebuild it on a modern theme with improved speed and security — all while mapping existing content and redirects.',
       },
       {
         question: 'Do you provide WordPress hosting?',
         answer: 'We recommend and set up optimized hosting through trusted partners like Cloudways, SiteGround, or WP Engine. We configure caching, SSL, and CDN for maximum speed. While we don\'t operate our own servers, we manage your hosting setup and ongoing performance tuning.',
       },
       {
-        question: 'How much does a custom WordPress website cost?',
-        answer: 'Custom WordPress development projects typically range from $3,000 for a basic business site to $15,000+ for complex WooCommerce or membership platforms. Pricing depends on design requirements, custom functionality, number of pages, and integrations needed. We provide transparent quotes after an initial consultation.',
+        question: 'Can you keep the parts of my site that already work?',
+        answer: 'Yes. We can keep your best pages and reuse content, forms or integrations that still suit you. We check each one on a private copy of the site before changing the live version.',
       },
       {
         question: 'Will I be able to update content myself?',
@@ -97,7 +94,7 @@ const servicesData = [
       },
       {
         question: 'Do you offer WordPress maintenance?',
-        answer: 'Yes, we provide ongoing WordPress maintenance plans that include core and plugin updates, security monitoring, daily backups, uptime monitoring, and performance optimization. Our maintenance plans start at $99/month and keep your site secure and running fast.',
+        answer: 'Yes, we provide ongoing WordPress maintenance plans that include core and plugin updates, security monitoring, daily backups, uptime monitoring, and performance optimization. We agree on which tasks you want us to look after.',
       },
     ],
   },
@@ -155,7 +152,7 @@ const servicesData = [
       },
       {
         question: 'Can you migrate my existing site to React?',
-        answer: 'Yes, we can migrate your existing website — whether it\'s built with WordPress, plain HTML, or another framework — to React. We preserve your URL structure, SEO rankings, and content while upgrading to a modern, faster architecture with improved user experience.',
+        answer: 'Yes, we can migrate your existing website — whether it\'s built with WordPress, plain HTML, or another framework — to React. We plan for existing URLs and content while upgrading to a modern, faster architecture with improved user experience.',
       },
       {
         question: 'What backend works best with React?',
@@ -282,8 +279,8 @@ const servicesData = [
         answer: 'We manage campaigns across Google Ads (Search, Display, Shopping, YouTube), Meta Ads (Facebook and Instagram), LinkedIn Ads, TikTok Ads, and Microsoft Ads. We recommend platforms based on where your target audience is most active and where your budget will deliver the best ROI.',
       },
       {
-        question: 'How much should I spend on ads?',
-        answer: 'Ad budgets depend on your industry, competition, and goals. We typically recommend a minimum of $1,500-$3,000/month for Google Ads and $1,000-$2,000/month for Meta Ads to generate meaningful data. We\'ll analyze your market and recommend a budget that aligns with your customer acquisition targets.',
+        question: 'How do you decide which ads to test first?',
+        answer: 'We choose one audience, a specific offer and a measurable action. We check the tracking with a test submission, then compare variations against the same goal.',
       },
       {
         question: 'Can you manage my existing campaigns?',
@@ -432,6 +429,49 @@ const servicesData = [
     ],
   },
   {
+    id: 'ai-automation-services',
+    num: '07',
+    title: 'AI Automation',
+    icon: faRobot,
+    slug: '/services/ai-automation-services',
+    summary: 'Voice agents, WhatsApp assistants, and inbox workflows that handle routine requests and pass the rest to your team.',
+    description: 'We build customer-facing and internal automations around the tools you already use. Start with one task, agree on what the system can handle, and test how it responds when it needs help.',
+    benefits: [
+      'Voice agents connected to appointment calendars',
+      'WhatsApp assistants for common questions and booking updates',
+      'Inbox routing based on the type of request',
+      'Human handoff for questions that need judgment',
+    ],
+    problemsSolved: [
+      'Calls missed while staff are helping customers',
+      'Routine questions spread across several channels',
+      'Inquiries sitting in a shared inbox with no clear owner',
+    ],
+    features: [
+      { icon: faPhone, label: 'Voice agents' },
+      { icon: faComments, label: 'Chat assistants' },
+      { icon: faEnvelope, label: 'Inbox routing' },
+    ],
+    relatedLinks: [
+      { label: 'n8n Automation', slug: '/services/n8n-automation' },
+      { label: 'Digital Marketing', slug: '/services/digital-marketing' },
+    ],
+    faq: [
+      {
+        question: 'Can we start with just one workflow?',
+        answer: 'Yes. A single workflow helps us agree what the system should handle, test it with examples, and decide whether it is worth expanding.',
+      },
+      {
+        question: 'Can the assistant hand a conversation to a person?',
+        answer: 'Yes. We can define the situations that need a human response and choose how your team receives the request.',
+      },
+      {
+        question: 'Can it work with our calendar or inbox?',
+        answer: 'That depends on the tools you use and what access they support. We check integration options before proposing the build.',
+      },
+    ],
+  },
+  {
     id: 'n8n-automation',
     num: '08',
     title: 'n8n Automation',
@@ -474,7 +514,7 @@ const servicesData = [
     faq: [
       {
         question: 'What is n8n and why should I use it?',
-        answer: 'n8n is an open-source workflow automation tool that connects different apps and services. Unlike Zapier or Make, n8n can be self-hosted for complete data control, offers more complex logic capabilities, and has no per-task pricing — making it ideal for businesses with high-volume automation needs.',
+        answer: 'n8n is an open-source workflow automation tool that connects different apps and services. Unlike Zapier or Make, n8n can be self-hosted for complete data control, offers more complex logic capabilities, and supports custom integrations.',
       },
       {
         question: 'What can n8n automate for my business?',
@@ -489,12 +529,12 @@ const servicesData = [
         answer: 'No. We build the workflows and provide training so your team can make simple changes. For complex modifications, we offer ongoing support plans. n8n also has a visual workflow builder that non-technical users can understand.',
       },
       {
-        question: 'How much does n8n automation cost?',
-        answer: 'Simple workflow setups start at $2,000-$5,000. Complex multi-workflow systems with AI integration range from $5,000-$15,000. We provide ROI projections showing how quickly the automation pays for itself through time savings.',
+        question: 'Can we start with a single workflow?',
+        answer: 'Yes. We can connect one form to your sales inbox or CRM, test missing and duplicate entries, and show you how to monitor each run before adding more steps.',
       },
       {
         question: 'Can n8n replace Zapier or Make?',
-        answer: 'Yes. n8n offers more flexibility, can be self-hosted for data privacy, handles complex logic better, and has no per-task pricing. Many businesses migrate from Zapier/Make to n8n when their automation needs grow beyond basic app connections.',
+        answer: 'Yes. n8n offers more flexibility, can be self-hosted for data privacy, handles complex logic better, and supports custom workflows. Many businesses migrate from Zapier/Make to n8n when their automation needs grow beyond basic app connections.',
       },
     ],
   },

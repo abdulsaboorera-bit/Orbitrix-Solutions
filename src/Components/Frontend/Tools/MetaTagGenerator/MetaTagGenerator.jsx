@@ -1,4 +1,5 @@
 import React, { useState, useCallback, useRef } from 'react';
+import PageIntro from '../../../PageIntro';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
   faCopy,
@@ -24,11 +25,7 @@ const metaTagGeneratorSchema = {
   "name": "Free Meta Tag Generator",
   "url": "https://orbitrixsolutions.com/tools/meta-tag-generator",
   "applicationCategory": "UtilityApplication",
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  }
+  "isAccessibleForFree": true
 };
 
 const MetaTagGenerator = () => {
@@ -159,7 +156,7 @@ ${getMetaTags().split('\n').map(l => '  ' + l).join('\n')}
   const preview = getGooglePreview();
 
   return (
-    <div className="mtg-page">
+    <main className="mtg-page" id="main-content">
       <SEO
         title="Free Meta Tag Generator | Create SEO Meta Tags | Orbitrix Solutions"
         description="Generate optimized HTML meta tags for your website. Create Open Graph, Twitter Card, and canonical meta tags with our free tool."
@@ -167,14 +164,7 @@ ${getMetaTags().split('\n').map(l => '  ' + l).join('\n')}
         schema={metaTagGeneratorSchema}
       />
 
-      <section className="mtg-hero">
-        <div className="about-label">FREE TOOL</div>
-        <h1>Meta Tag Generator</h1>
-        <p>
-          Generate optimized meta tags for better SEO and social sharing.
-          Includes Open Graph, Twitter Card, and canonical URL support.
-        </p>
-      </section>
+      <PageIntro label="Free tools" title="Meta tag generator" description="Prepare the title, description, canonical URL, and social preview tags for a page." />
 
       {!generated ? (
         <section className="mtg-tool-section">
@@ -478,7 +468,7 @@ ${getMetaTags().split('\n').map(l => '  ' + l).join('\n')}
       )}
 
       <Footer />
-    </div>
+    </main>
   );
 };
 

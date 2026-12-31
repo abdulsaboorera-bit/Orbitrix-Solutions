@@ -1,11 +1,23 @@
 import React, { useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faCheckCircle, faArrowRight, faRocket, faArrowLeft, faHardHat, faGavel, faUtensils, faTooth, faHome } from '@fortawesome/free-solid-svg-icons';
+import { faCheckCircle, faArrowRight, faArrowLeft } from '@fortawesome/free-solid-svg-icons';
+import PageIntro, { PageSections } from '../../PageIntro';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
 import Footer from '../../Footer';
 import './Industries.css';
+
+const serviceRoutes = {
+  'React Web Development': 'react-development',
+  'WordPress Development': 'wordpress-development',
+  'SEO Services': 'seo-services',
+  'Digital Marketing': 'digital-marketing',
+  'AI Automation Services': 'ai-automation-services',
+  'AI Automation': 'ai-automation-services',
+  'AI Ads & Marketing': 'ai-ads-marketing',
+  'Social Media Marketing': 'social-media-account-management',
+};
 
 const industryData = {
   startups: {
@@ -117,7 +129,7 @@ const industryData = {
     ],
     solutions: [
       'Visual property listing websites with search and filter functionality',
-      'Local SEO targeting "[city] real estate" keywords',
+      'Local pages that explain which neighborhoods each agent covers',
       'Lead capture forms and automated follow-up sequences',
       'Virtual tour integration and interactive property maps',
       'Social media marketing for property promotion',
@@ -328,43 +340,24 @@ const IndustryPage = () => {
         schema={industrySchema}
       />
 
-      <Breadcrumbs />
+      <Breadcrumbs currentLabel={data.title} />
 
-      <section className="industry-hero">
-        <div className="industry-hero-bg" aria-hidden="true">
-          <div className="industry-orb orb-1"></div>
-          <div className="industry-orb orb-2"></div>
+      <PageIntro label="Industries" title={data.title} description={data.subtitle}>
+        <div className="page-intro-actions">
+          <Link className="page-intro-primary" to="/contact">Talk through your project <span aria-hidden="true">&#8599;</span></Link>
+          <Link className="page-intro-secondary" to="/industries">All industries</Link>
         </div>
-        <div className="industry-hero-container">
-          <Link to="/services" className="industry-back-link">
-            <FontAwesomeIcon icon={faArrowLeft} />
-            Our Services
-          </Link>
-          <div className="industry-badge">
-            <FontAwesomeIcon icon={faRocket} />
-            {industry.replace('-', ' ')}
-          </div>
-          <h1>{data.title}</h1>
-          <p className="industry-subtitle">{data.subtitle}</p>
-          <div className="industry-stats">
-            {data.stats.map((stat, i) => (
-              <div key={i} className="industry-stat">
-                <strong>{stat.value}</strong>
-                <span>{stat.label}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
+      </PageIntro>
+      <PageSections items={[['industry-challenges', 'Common challenges'], ['industry-solutions', 'What we can build'], ['industry-services', 'Recommended services']]} />
 
       <section className="industry-content">
         <div className="industry-container">
           <div className="industry-main">
-            <h2>How We Help {data.title.replace('Web Development for ', '')} Businesses</h2>
+            <h2>Planning your website</h2>
             <p>{data.description}</p>
 
-            <div className="industry-challenges">
-              <h3>Common Challenges</h3>
+            <div className="industry-challenges" id="industry-challenges">
+              <h3>What often gets in the way</h3>
               <ul>
                 {data.challenges.map((challenge, i) => (
                   <li key={i}>
@@ -375,8 +368,8 @@ const IndustryPage = () => {
               </ul>
             </div>
 
-            <div className="industry-solutions">
-              <h3>Our Solutions</h3>
+            <div className="industry-solutions" id="industry-solutions">
+              <h3>What we can build</h3>
               <ul>
                 {data.solutions.map((solution, i) => (
                   <li key={i}>
@@ -387,11 +380,11 @@ const IndustryPage = () => {
               </ul>
             </div>
 
-            <div className="industry-services-section">
+            <div className="industry-services-section" id="industry-services">
               <h3>Recommended Services</h3>
               <div className="industry-service-tags">
                 {data.services.map((service, i) => (
-                  <span key={i} className="industry-service-tag">{service}</span>
+                  <Link key={i} className="industry-service-tag" to={`/services/${serviceRoutes[service]}`}>{service} ↗</Link>
                 ))}
               </div>
             </div>
@@ -399,8 +392,8 @@ const IndustryPage = () => {
 
           <div className="industry-sidebar">
             <div className="industry-cta-box">
-              <h3>Ready to Grow Your {data.title.replace('Web Development for ', '')} Business?</h3>
-              <p>Contact us today for a free consultation. We will discuss your goals and create a custom strategy.</p>
+              <h3>What needs to work better?</h3>
+              <p>Tell us what your customers need to do, and where your current site makes that difficult.</p>
               <a
                 className="industry-cta-btn"
                 href="https://wa.me/qr/7GSRQFMD6AMZG1"

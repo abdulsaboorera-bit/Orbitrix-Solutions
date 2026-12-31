@@ -3,10 +3,15 @@
    ═══════════════════════════════════════════════════════════ */
 
 /* ─── CTA BANNER ─── */
+.f-cta,
+.f-premium {
+  flex-shrink: 0;
+}
+
 .f-cta {
   position: relative;
   padding: 100px 6% 80px;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.06), rgba(99, 198, 184, 0.08));
+  background: var(--orbit-surface);
 }
 
 .f-cta-glow {
@@ -17,10 +22,10 @@
   width: 700px;
   height: 400px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(26, 129, 135, 0.12), transparent 70%);
+  background: transparent;
   filter: blur(60px);
   pointer-events: none;
-  animation: ctaPulse 6s ease-in-out infinite alternate;
+  animation: ctaPulse 3.5s ease-in-out both;
 }
 
 @keyframes ctaPulse {
@@ -45,10 +50,7 @@
 }
 
 .f-cta-gradient {
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-mint));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+  color: var(--orbit-teal-strong);
 }
 
 .f-cta-sub {
@@ -79,7 +81,7 @@
 }
 
 .f-cta-btn.primary {
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
 }
 
@@ -129,23 +131,13 @@
 /* ─── MAIN FOOTER ─── */
 .f-premium {
   position: relative;
-  background: linear-gradient(180deg, #0B1F1D, #102B28);
+  background: #0b211f;
   padding: 80px 0 0;
   overflow: hidden;
 }
 
 /* Grid pattern overlay */
-.f-grid-pattern {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(99, 198, 184, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(99, 198, 184, 0.04) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent 80%);
-  -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black, transparent 80%);
-}
+
 
 /* Floating blurred shapes */
 .f-float {
@@ -161,7 +153,7 @@
   top: -120px;
   left: -100px;
   background: rgba(26, 129, 135, 0.1);
-  animation: floatA 10s ease-in-out infinite alternate;
+  animation: floatA 4s ease-in-out both;
 }
 
 .f-float-2 {
@@ -170,7 +162,7 @@
   bottom: -80px;
   right: -60px;
   background: rgba(99, 198, 184, 0.08);
-  animation: floatB 12s ease-in-out infinite alternate;
+  animation: floatB 4s ease-in-out both;
 }
 
 .f-float-3 {
@@ -179,7 +171,7 @@
   top: 40%;
   right: 20%;
   background: rgba(73, 167, 156, 0.06);
-  animation: floatC 8s ease-in-out infinite alternate;
+  animation: floatC 4s ease-in-out both;
 }
 
 @keyframes floatA {
@@ -436,7 +428,7 @@
   padding: 10px 20px;
   border-radius: 10px;
   border: none;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-mint));
+  background: #0b5c61;
   color: #0B1F1D;
   font-size: 0.85rem;
   font-weight: 700;
@@ -470,13 +462,7 @@
 /* ─── GLOWING DIVIDER ─── */
 .f-divider {
   height: 1px;
-  background: linear-gradient(90deg,
-    transparent,
-    rgba(99, 198, 184, 0.25),
-    rgba(26, 129, 135, 0.4),
-    rgba(99, 198, 184, 0.25),
-    transparent
-  );
+  background: rgba(99, 198, 184, .32);
   box-shadow: 0 0 12px rgba(26, 129, 135, 0.15);
 }
 
@@ -489,7 +475,7 @@
 }
 
 .f-bottom-left span {
-  color: rgba(253, 250, 243, 0.35);
+  color: #b9d3cb;
   font-size: 0.82rem;
 }
 
@@ -499,7 +485,7 @@
 }
 
 .f-bottom-link {
-  color: rgba(253, 250, 243, 0.4);
+  color: #b9d3cb;
   font-size: 0.82rem;
   text-decoration: none;
   transition: color 0.25s ease;
@@ -606,5 +592,13 @@ button.f-bottom-link {
     flex-direction: row;
     gap: 8px;
     align-items: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .f-cta-glow,
+  .f-float,
+  .f-newsletter-toast {
+    animation: none;
   }
 }

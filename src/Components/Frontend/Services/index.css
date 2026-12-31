@@ -26,14 +26,14 @@
   left: 0;
   width: 100%;
   height: 3px;
-  background: linear-gradient(90deg, var(--orbit-teal), var(--orbit-mint));
+  background: #0b5c61;
   border-radius: 2px;
 }
 
 /* ===== HERO ===== */
 .services-hero-section {
   padding: 80px 6% 60px;
-  background: linear-gradient(165deg, rgba(26, 129, 135, 0.06) 0%, rgba(253, 250, 243, 0.95) 40%, rgba(99, 198, 184, 0.08) 100%);
+  background: var(--orbit-surface);
   min-height: 85vh;
   display: flex;
   align-items: center;
@@ -79,7 +79,7 @@
 .services-hero-orb.orb-1 {
   width: 400px;
   height: 400px;
-  background: radial-gradient(circle, rgba(26, 129, 135, 0.15), transparent 70%);
+  background: transparent;
   top: -10%;
   left: -5%;
 }
@@ -87,7 +87,7 @@
 .services-hero-orb.orb-2 {
   width: 300px;
   height: 300px;
-  background: radial-gradient(circle, rgba(99, 198, 184, 0.12), transparent 70%);
+  background: transparent;
   bottom: -5%;
   right: -3%;
   animation-delay: -3s;
@@ -96,7 +96,7 @@
 .services-hero-orb.orb-3 {
   width: 200px;
   height: 200px;
-  background: radial-gradient(circle, rgba(26, 129, 135, 0.1), transparent 70%);
+  background: transparent;
   top: 40%;
   right: 20%;
   animation-delay: -5s;
@@ -137,7 +137,7 @@
 }
 
 .services-hero-heading {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: clamp(2.5rem, 5.5vw, 4.5rem);
   font-weight: 700;
   line-height: 1.1;
@@ -171,11 +171,16 @@
   padding: 10px 20px;
   border-radius: 999px;
   border: 1px solid rgba(26, 129, 135, 0.15);
-  background: rgba(255, 255, 255, 0.7);
+  background: var(--orbit-white);
   font-size: 0.9rem;
   font-weight: 600;
   color: var(--orbit-muted);
   backdrop-filter: blur(8px);
+}
+
+.services-hero-tag:is(:hover, :focus-visible) {
+  color: var(--orbit-teal-strong);
+  border-color: var(--orbit-teal);
 }
 
 .services-hero-actions {
@@ -202,7 +207,7 @@
 }
 
 .services-hero-btn-primary {
-  background: linear-gradient(135deg, #1aa356, #128c44);
+  background: #117758;
   color: #fff;
   box-shadow: 0 8px 24px rgba(26, 163, 86, 0.3);
 }
@@ -235,10 +240,16 @@
 
 .services-hero-trust {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 24px;
   animation: descFadeIn 0.8s 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.services-hero-trust a {
+  text-decoration: underline;
+  text-underline-offset: .25em;
 }
 
 .trust-item {
@@ -262,8 +273,9 @@
 
 /* ===== SERVICE OVERVIEW ===== */
 .services-overview-section {
+  scroll-margin-top: 90px;
   padding: 80px 6% 60px;
-  background: linear-gradient(180deg, transparent, rgba(26, 129, 135, 0.03) 50%, transparent);
+  background: var(--orbit-surface);
 }
 
 .services-overview-container {
@@ -325,7 +337,7 @@
 }
 
 .services-overview-card-num {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 1.2rem;
   font-weight: 700;
   color: var(--orbit-teal-strong);
@@ -391,7 +403,7 @@
 /* ===== SERVICE DETAILS ===== */
 .service-details-section {
   padding: 80px 6% 60px;
-  background: linear-gradient(165deg, rgba(26, 129, 135, 0.06) 0%, rgba(253, 250, 243, 0.95) 40%, rgba(99, 198, 184, 0.06) 100%);
+  background: var(--orbit-surface);
   border-radius: 24px;
   margin: 0 6% 24px;
 }
@@ -450,7 +462,7 @@
   width: 72px;
   height: 72px;
   border-radius: 20px;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   display: flex;
   align-items: center;
@@ -687,7 +699,7 @@
 }
 
 .why-choose-stat-value {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 2.4rem;
   font-weight: 700;
   color: var(--orbit-teal);
@@ -786,7 +798,7 @@
 /* ===== OUR APPROACH ===== */
 .approach-section {
   padding: 80px 6% 60px;
-  background: linear-gradient(165deg, rgba(26, 129, 135, 0.06) 0%, rgba(253, 250, 243, 0.95) 40%, rgba(99, 198, 184, 0.06) 100%);
+  background: var(--orbit-surface);
   border-radius: 24px;
   margin: 0 6% 24px;
 }
@@ -836,7 +848,7 @@
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   border: 3px solid var(--orbit-white);
   display: flex;
   align-items: center;
@@ -887,7 +899,7 @@
 }
 
 .approach-step-num {
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 1.4rem;
   font-weight: 700;
   color: rgba(26, 129, 135, 0.2);
@@ -1007,7 +1019,7 @@
   position: absolute;
   top: 20px;
   right: 20px;
-  font-family: 'Playfair Display', serif;
+  font-family: var(--orbit-font);
   font-size: 2.5rem;
   font-weight: 700;
   color: rgba(26, 129, 135, 0.08);
@@ -1058,7 +1070,7 @@
 /* ===== INDUSTRIES ===== */
 .industries-section {
   padding: 80px 6% 60px;
-  background: linear-gradient(165deg, rgba(26, 129, 135, 0.06) 0%, rgba(253, 250, 243, 0.95) 40%, rgba(99, 198, 184, 0.06) 100%);
+  background: var(--orbit-surface);
   border-radius: 24px;
   margin: 0 6% 24px;
 }
@@ -1359,7 +1371,7 @@
 
 .international-cta {
   text-align: center;
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.16), rgba(253, 250, 243, 0.95));
+  background: var(--orbit-surface);
   border-radius: 24px;
   padding: 48px 40px;
   box-shadow: var(--orbit-shadow);
@@ -1390,7 +1402,7 @@
 /* ===== FAQ ===== */
 .faq-services-section {
   padding: 80px 6% 60px;
-  background: linear-gradient(165deg, rgba(26, 129, 135, 0.06) 0%, rgba(253, 250, 243, 0.95) 40%, rgba(99, 198, 184, 0.06) 100%);
+  background: var(--orbit-surface);
   border-radius: 24px;
   margin: 0 6% 24px;
 }
@@ -1506,7 +1518,7 @@
 }
 
 .cta-services-card {
-  background: linear-gradient(135deg, rgba(26, 129, 135, 0.16), rgba(253, 250, 243, 0.95));
+  background: var(--orbit-surface);
   border-radius: 24px;
   padding: 48px 40px;
   box-shadow: var(--orbit-shadow);
@@ -1565,7 +1577,7 @@
 }
 
 .cta-services-btn-email {
-  background: linear-gradient(135deg, var(--orbit-teal), var(--orbit-teal-strong));
+  background: #0b5c61;
   color: #fff;
   box-shadow: 0 8px 24px rgba(26, 129, 135, 0.3);
 }
@@ -1886,4 +1898,31 @@
     animation: none !important;
     transition: none !important;
   }
+}
+.service-process-list {
+  list-style: decimal inside;
+  padding: 0;
+}
+
+.service-process-list li::marker {
+  color: var(--orbit-teal-strong);
+  font-weight: 700;
+}
+
+.service-process-list h3 {
+  margin-top: 9px;
+}
+
+.service-industry-wrap { background: var(--orbit-surface); }
+.service-industry-guide {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: 25px clamp(32px, 6vw, 86px);
+  padding-block: clamp(44px, 6vw, 82px);
+}
+.service-industry-guide h2 { font-size: clamp(2rem, 4vw, 3.3rem); line-height: 1.08; letter-spacing: -.035em; }
+.service-industry-guide p { line-height: 1.65; }
+.service-industry-guide a { text-decoration: underline; text-underline-offset: 4px; color: var(--orbit-teal-strong); font-weight: 650; }
+@media (max-width: 750px) {
+  .service-industry-guide { grid-template-columns: minmax(0, 1fr); }
 }

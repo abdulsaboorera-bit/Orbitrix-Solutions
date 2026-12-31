@@ -14,7 +14,6 @@ import {
   faThumbsUp,
   faTag,
   faReply,
-  faEllipsisH,
   faHeart,
 } from '@fortawesome/free-solid-svg-icons';
 import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
@@ -181,7 +180,7 @@ const AIChatbot = () => {
             <span className="ai-n__sub">{phase >= 2 ? 'Analyzing...' : 'Waiting'}</span>
             {phase >= 2 && (
               <div className="ai-card">
-                <div className="ai-row"><FontAwesomeIcon icon={faTag} /><span>Topic</span><strong className="ai-green">Pricing</strong></div>
+                <div className="ai-row"><FontAwesomeIcon icon={faTag} /><span>Topic</span><strong className="ai-green">Appointments</strong></div>
                 <div className="ai-row"><FontAwesomeIcon icon={faBolt} /><span>Intent</span><strong className="ai-green">Service inquiry</strong></div>
                 <div className="ai-row"><FontAwesomeIcon icon={faHeart} /><span>Sentiment</span><strong>Neutral</strong></div>
                 <div className="ai-done"><FontAwesomeIcon icon={faCheckCircle} /> Message classified</div>
@@ -203,7 +202,7 @@ const AIChatbot = () => {
             <span className="ai-n__sub">{phase >= 3 ? 'Typing...' : 'Waiting'}</span>
             {phase >= 3 && (
               <div className="ai-card ai-card--analysis">
-                <div className="ai-cl ai-cl--1"><span className="ai-tag" style={{ background: '#059669' }}>REPLY</span><span>Hi! Our haircut service starts at $35...</span></div>
+                <div className="ai-cl ai-cl--1"><span className="ai-tag" style={{ background: '#059669' }}>REPLY</span><span>Hi! Which day would suit you for a haircut?</span></div>
                 <div className="ai-cl ai-cl--2"><span className="ai-tag" style={{ background: '#059669' }}>TONE</span><span>Warm, professional, helpful</span></div>
                 <div className="ai-cl ai-cl--3"><span className="ai-tag" style={{ background: '#059669' }}>CTA</span><span>Would you like to book?</span></div>
                 <div className="ai-done"><FontAwesomeIcon icon={faCheckCircle} /> Response ready</div>
@@ -225,7 +224,7 @@ const AIChatbot = () => {
             <span className="ai-n__sub">{phase >= 4 ? 'Sending...' : 'Waiting'}</span>
             {phase >= 4 && (
               <div className="ai-card ai-card--content">
-                <div className="ai-cl ai-cl--1"><span className="ai-tag" style={{ background: '#d97706' }}>MSG</span><span>Here are our services & pricing...</span></div>
+                <div className="ai-cl ai-cl--1"><span className="ai-tag" style={{ background: '#d97706' }}>MSG</span><span>Here are the available appointments...</span></div>
                 <div className="ai-cl ai-cl--2"><span className="ai-tag" style={{ background: '#d97706' }}>BTN</span><span className="ai-tags" style={{ color: '#d97706' }}>Book Now | See Menu | Call Us</span></div>
                 <div className="ai-cl ai-cl--3"><span className="ai-tag" style={{ background: '#d97706' }}>STATUS</span><span className="ai-tags" style={{ color: '#059669' }}>Delivered & Read</span></div>
                 <div className="ai-done"><FontAwesomeIcon icon={faCheckCircle} /> Message sent</div>

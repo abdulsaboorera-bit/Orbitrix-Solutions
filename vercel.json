@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/pricing-calculator", "destination": "/contact", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ],

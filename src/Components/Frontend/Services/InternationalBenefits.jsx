@@ -20,7 +20,7 @@ const markets = [
     countries: 'USA & Canada',
     description:
       'We help businesses in the United States and Canada build strong digital presences with targeted SEO strategies, high-performance web development, and data-driven marketing campaigns that connect with North American audiences.',
-    highlights: ['Local SEO for US & Canadian markets', 'Multi-state/province targeting', 'USD & CAD pricing flexibility'],
+    highlights: ['Local SEO for US & Canadian markets', 'Multi-state/province targeting', 'Regional content planning'],
   },
   {
     icon: faGlobeEurope,
@@ -55,9 +55,9 @@ const benefits = [
   },
   {
     icon: faMoneyBillWave,
-    title: 'Competitive Global Pricing',
+    title: 'A shared plan for launch',
     description:
-      'We offer world-class digital services at competitive rates, providing exceptional value for businesses in high-cost markets like the USA, UK, and Europe.',
+      'We map out reviews, dependencies and approval dates so your team can plan alongside our developers.',
   },
   {
     icon: faHandshake,

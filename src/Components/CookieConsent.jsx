@@ -25,7 +25,12 @@ const getStoredConsent = () => {
 
 const storeConsent = (preferences) => {
   const data = { version: CONSENT_VERSION, preferences, timestamp: Date.now() }
-  localStorage.setItem(CONSENT_KEY, JSON.stringify(data))
+  try {
+    localStorage.setItem(CONSENT_KEY, JSON.stringify(data))
+  } catch {
+    // Storage can be unavailable in private browsing. Keep optional cookies disabled.
+    return
+  }
   window.dispatchEvent(new Event('cookie-consent-updated'))
 }
 
@@ -33,7 +38,6 @@ const CookieConsent = () => {
   const [visible, setVisible] = useState(false)
   const [showCustomize, setShowCustomize] = useState(false)
   const [preferences, setPreferences] = useState(defaultPreferences)
-  const [animateIn, setAnimateIn] = useState(false)
 
   useEffect(() => {
     const consent = getStoredConsent()
@@ -42,14 +46,6 @@ const CookieConsent = () => {
       return () => clearTimeout(timer)
     }
   }, [])
-
-  useEffect(() => {
-    if (visible) {
-      requestAnimationFrame(() => requestAnimationFrame(() => setAnimateIn(true)))
-    } else {
-      setAnimateIn(false)
-    }
-  }, [visible])
 
   const handleAcceptAll = useCallback(() => {
     storeConsent({ essential: true, analytics: true, advertising: true, marketing: true })
@@ -73,7 +69,7 @@ const CookieConsent = () => {
 
   const reopen = useCallback(() => {
     const stored = getStoredConsent()
-    if (stored) setPreferences(stored.preferences)
+    if (stored?.preferences) setPreferences(stored.preferences)
     setVisible(true)
     setShowCustomize(true)
   }, [])
@@ -86,10 +82,8 @@ const CookieConsent = () => {
   if (!visible) return null
 
   return (
-    <div className={`cc-overlay ${animateIn ? 'cc-visible' : ''}`}>
-      <div className={`cc-banner ${animateIn ? 'cc-banner-visible' : ''}`}>
-        <div className="cc-banner-glow" />
-
+    <div className="cc-overlay">
+      <div className="cc-banner" role="region" aria-label="Cookie preferences">
         <div className="cc-header">
           <div className="cc-icon-wrap">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

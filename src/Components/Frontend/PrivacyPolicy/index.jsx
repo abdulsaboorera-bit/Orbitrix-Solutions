@@ -1,4 +1,5 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useEffect, useCallback } from 'react'
+import PageIntro from '../../PageIntro';
 import { Link } from 'react-router-dom'
 import SEO from '../../SEO'
 import Footer from '../../Footer'
@@ -76,56 +77,6 @@ const ProgressBar = () => {
   )
 }
 
-const ParticleField = () => {
-  const canvasRef = useRef(null)
-  useEffect(() => {
-    const canvas = canvasRef.current
-    if (!canvas) return
-    const ctx = canvas.getContext('2d')
-    let raf
-    let particles = []
-    const resize = () => {
-      canvas.width = canvas.offsetWidth * window.devicePixelRatio
-      canvas.height = canvas.offsetHeight * window.devicePixelRatio
-      ctx.scale(window.devicePixelRatio, window.devicePixelRatio)
-    }
-    resize()
-    window.addEventListener('resize', resize)
-    const w = () => canvas.offsetWidth
-    const h = () => canvas.offsetHeight
-    for (let i = 0; i < 50; i++) {
-      particles.push({
-        x: Math.random() * w(),
-        y: Math.random() * h(),
-        r: Math.random() * 2 + 0.5,
-        dx: (Math.random() - 0.5) * 0.3,
-        dy: (Math.random() - 0.5) * 0.3,
-        o: Math.random() * 0.5 + 0.1,
-      })
-    }
-    const draw = () => {
-      ctx.clearRect(0, 0, w(), h())
-      particles.forEach((p) => {
-        ctx.beginPath()
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2)
-        ctx.fillStyle = `rgba(99, 198, 184, ${p.o})`
-        ctx.fill()
-        p.x += p.dx
-        p.y += p.dy
-        if (p.x < 0 || p.x > w()) p.dx *= -1
-        if (p.y < 0 || p.y > h()) p.dy *= -1
-      })
-      raf = requestAnimationFrame(draw)
-    }
-    draw()
-    return () => {
-      cancelAnimationFrame(raf)
-      window.removeEventListener('resize', resize)
-    }
-  }, [])
-  return <canvas ref={canvasRef} className="pp-particles" />
-}
-
 const AccordionItem = ({ title, children, defaultOpen }) => {
   const [open, setOpen] = useState(defaultOpen || false)
   return (
@@ -153,7 +104,7 @@ const PrivacyPolicy = () => {
   }, [])
 
   return (
-    <main>
+    <main id="main-content">
       <SEO
         title="Privacy Policy | Orbitrix Solutions - Web Development & Digital Marketing Agency"
         description="Read the Privacy Policy of Orbitrix Solutions. Learn how we collect, use, protect, and handle your personal data in compliance with GDPR, CCPA, and international privacy regulations."
@@ -163,36 +114,10 @@ const PrivacyPolicy = () => {
       <ProgressBar />
 
       {/* ─── HERO ─── */}
-      <section className="pp-hero">
-        <ParticleField />
-        <div className="pp-hero-mesh" />
-        <div className="pp-hero-content">
-          <span className="pp-hero-badge">Legal Documentation</span>
-          <h1 className="pp-hero-title">
-            Privacy Policy
-            <br />
-            <span className="pp-hero-gradient">Orbitrix Solutions</span>
-          </h1>
-          <p className="pp-hero-sub">
-            Your privacy matters to us. This policy explains how Orbitrix Solutions
-            collects, uses, and protects your personal information when you interact
-            with our website and services.
-          </p>
-          <div className="pp-hero-meta">
-            <div className="pp-hero-date">
-              <span className="pp-hero-dot" />
-              Last updated August 19, 2026
-            </div>
-            <div className="pp-hero-reading">Estimated reading: 10 min</div>
-          </div>
-          <button className="pp-hero-cta" onClick={() => scrollTo('info-we-collect')}>
-            Read the policy
-            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-              <path d="M8 3v10m0 0l4-4m-4 4L4 9" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-            </svg>
-          </button>
-        </div>
-      </section>
+      <PageIntro label="Orbitrix Solutions" title="Privacy policy" description="How Orbitrix collects, uses, and protects personal information.">
+        <p className="page-intro-meta">Last updated August 19, 2026</p>
+        <div className="page-intro-actions"><a className="page-intro-primary" href="#info-we-collect">Read the document <span aria-hidden="true">&darr;</span></a></div>
+      </PageIntro>
 
       {/* ─── MAIN ─── */}
       <div className="pp-layout">
@@ -214,7 +139,7 @@ const PrivacyPolicy = () => {
         </aside>
 
         {/* Content */}
-        <main className="pp-content">
+        <div className="pp-content">
 
           {/* ─── 1. INFORMATION WE COLLECT ─── */}
           <article id="info-we-collect" className="pp-section pp-split pp-reveal">
@@ -663,7 +588,7 @@ const PrivacyPolicy = () => {
             </div>
           </div>
 
-        </main>
+        </div>
       </div>
 
       <Footer />

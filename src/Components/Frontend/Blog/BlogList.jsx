@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faCalendarAlt, faClock, faArrowRight, faSearch } from '@fortawesome/free-solid-svg-icons';
+import PageIntro from '../../PageIntro';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
 import blogPosts, { categories } from '../../../Data/blog';
@@ -28,13 +29,7 @@ const BlogList = () => {
 
       <Breadcrumbs />
 
-      <section className="blog-hero">
-        <div className="blog-hero-container">
-          <span className="about-label">Our Blog</span>
-          <h1>Web Development, SEO & <span className="heading-accent">Digital Growth Insights</span></h1>
-          <p>Expert articles on web development, search engine optimization, AI automation, and digital marketing strategies to help your business grow online.</p>
-        </div>
-      </section>
+      <PageIntro label="Orbitrix journal" title="Notes from the work" description="Practical guides to building websites, improving search visibility, and making everyday work easier to manage." />
 
       <section className="blog-list-section">
         <div className="blog-list-container">
@@ -42,8 +37,9 @@ const BlogList = () => {
             <div className="blog-search">
               <FontAwesomeIcon icon={faSearch} className="blog-search-icon" />
               <input
-                type="text"
-                placeholder="Search articles..."
+                type="search"
+                aria-label="Search articles"
+                placeholder="Search articles…"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
               />
@@ -53,6 +49,8 @@ const BlogList = () => {
                 <button
                   key={cat.slug}
                   className={`blog-category-btn ${activeCategory === cat.slug ? 'active' : ''}`}
+                  type="button"
+                  aria-pressed={activeCategory === cat.slug}
                   onClick={() => setActiveCategory(cat.slug)}
                 >
                   {cat.name}

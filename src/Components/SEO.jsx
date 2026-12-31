@@ -110,6 +110,8 @@ const SEO = ({ title, description, canonicalUrl, keywords, schema, type = 'websi
       metaMod.setAttribute('content', dateModified);
     }
 
+    if (!dateModified) document.querySelector('meta[itemprop="dateModified"]')?.remove();
+
     // 9. Inject structured data
     // Remove existing dynamic schema
     const existingSchemas = document.querySelectorAll('script[data-dynamic-schema]');
@@ -146,7 +148,7 @@ const SEO = ({ title, description, canonicalUrl, keywords, schema, type = 'websi
       const dynamicHreflang = document.querySelectorAll('link[data-hreflang]');
       dynamicHreflang.forEach(el => el.remove());
     };
-  }, [title, description, canonicalUrl, keywords, schema, type, dateModified, articlePublishedTime, articleSection, location, hreflang]);
+  }, [title, description, canonicalUrl, keywords, schema, type, dateModified, articlePublishedTime, articleSection, location, hreflang, ogImage]);
 
   return null;
 };

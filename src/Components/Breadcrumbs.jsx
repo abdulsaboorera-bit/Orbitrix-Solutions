@@ -13,13 +13,15 @@ const routeLabels = {
   '/contact': 'Contact',
   '/terms-and-conditions': 'Terms & Conditions',
   '/industries': 'Industries',
+  '/locations': 'Locations',
+  '/compare': 'Comparisons',
   '/tools': 'Free Tools',
   '/tools/privacy-policy-generator': 'Privacy Policy Generator',
   '/tools/terms-generator': 'Terms & Conditions Generator',
   '/tools/color-palette-generator': 'Color Palette Generator',
 };
 
-const Breadcrumbs = () => {
+const Breadcrumbs = ({ currentLabel }) => {
   const location = useLocation();
   const pathnames = location.pathname.split('/').filter((x) => x);
 
@@ -29,7 +31,8 @@ const Breadcrumbs = () => {
     { label: 'Home', path: '/' },
     ...pathnames.map((name, index) => {
       const routePath = '/' + pathnames.slice(0, index + 1).join('/');
-      const label = routeLabels[routePath] || name.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      const fallback = name.replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
+      const label = (index === pathnames.length - 1 && currentLabel) || routeLabels[routePath] || fallback;
       return { label, path: routePath };
     }),
   ];
@@ -37,7 +40,7 @@ const Breadcrumbs = () => {
   const schema = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    "itemListElement": items.map((item, index) => ({
+    "itemListElement": items.filter((item) => item.path !== '/compare').map((item, index) => ({
       "@type": "ListItem",
       "position": index + 1,
       "name": item.label,
@@ -62,7 +65,9 @@ const Breadcrumbs = () => {
                   <span className="breadcrumb-current" aria-current="page">{item.label}</span>
                 ) : (
                   <>
-                    <Link to={item.path} className="breadcrumb-link">{item.label}</Link>
+                    {item.path === '/compare'
+                      ? <span>{item.label}</span>
+                      : <Link to={item.path} className="breadcrumb-link">{item.label}</Link>}
                     <FontAwesomeIcon icon={faChevronRight} className="breadcrumb-sep" />
                   </>
                 )}

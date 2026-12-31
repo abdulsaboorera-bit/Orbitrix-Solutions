@@ -27,10 +27,7 @@ const CountUp = ({ end, duration = 2000 }) => {
     if (!hasStarted) return;
 
     const numericMatch = end.match(/^(\d+)(.*)$/);
-    if (!numericMatch) {
-      setCount(end);
-      return;
-    }
+    if (!numericMatch) return;
 
     const endNum = parseInt(numericMatch[1], 10);
     const suffix = numericMatch[2] || '';
@@ -53,7 +50,7 @@ const CountUp = ({ end, duration = 2000 }) => {
     return () => clearInterval(timer);
   }, [hasStarted, end, duration]);
 
-  return <span ref={elementRef}>{count}</span>;
+  return <span ref={elementRef}>{/^\d/.test(end) ? count : end}</span>;
 };
 
 const StatsCounter = () => {

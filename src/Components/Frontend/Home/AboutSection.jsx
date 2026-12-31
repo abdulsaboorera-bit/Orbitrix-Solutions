@@ -51,7 +51,7 @@ const AboutSection = () => {
                 loading="lazy"
                 decoding="async"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+              <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
               <div className="absolute top-6 right-6 w-16 h-16 border-2 border-orange-500 rounded-full flex items-center justify-center text-orange-500 text-2xl font-bold bg-black/50 backdrop-blur-sm shadow-lg floating-emoji-badge">
                 ⚡
               </div>
