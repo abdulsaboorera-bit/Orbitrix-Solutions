@@ -1,4 +1,7 @@
 import {
+  faCartShopping,
+  faPenRuler,
+  faScrewdriverWrench,
   faCode,
   faSearch,
   faRobot,
@@ -69,7 +72,7 @@ const servicesData = [
     ],
     relatedLinks: [
       { label: 'SEO Services', slug: '/services/seo-services' },
-      { label: 'Digital Marketing', slug: '/services/digital-marketing' },
+      { label: 'E-commerce Development', slug: '/services/ecommerce-development' },
     ],
     faq: [
       {
@@ -165,6 +168,120 @@ const servicesData = [
     ],
   },
   {
+    id: 'ecommerce-development',
+    title: 'E-commerce Development',
+    icon: faCartShopping,
+    slug: '/services/ecommerce-development',
+    benefits: [
+      'A product template with clear options, dimensions and availability',
+      'Cart, checkout and order emails tested with sample data',
+      'An editing guide for adding products and changing fulfilment settings',
+    ],
+    problemsSolved: [
+      'Buyers have to message you to check which sizes are available.',
+      'A product looks available online after the last one has sold in store.',
+      'The packing team has to open several emails to find the delivery instructions.',
+    ],
+    relatedLinks: [
+      { slug: '/services/wordpress-development' },
+      { slug: '/services/n8n-automation' },
+    ],
+    faq: [
+      {
+        question: 'Can we keep our existing product codes?',
+        answer: 'Yes. We first match a sample export to the fields in your new store. Separate codes for different sizes or colours help us trace stock changes and avoid duplicate items.',
+      },
+      {
+        question: 'What if some orders need a conversation first?',
+        answer: 'We can give custom items a request form and keep ordinary products available for direct checkout. The message includes the choices the buyer has already made.',
+      },
+      {
+        question: 'Can our shop and website share inventory?',
+        answer: 'That depends on the shop system. We check its export or integration options and decide which record is authoritative. If updates are delayed, we can limit online availability or ask staff to confirm the last unit.',
+      },
+      {
+        question: 'Will changing platforms break old product links?',
+        answer: 'We collect existing product and category addresses, map them to the closest equivalents and test redirects before switching over. Discontinued items need a separate decision about alternatives.',
+      },
+    ],
+  },
+  {
+    id: 'website-redesign',
+    title: 'Website Redesign',
+    icon: faPenRuler,
+    slug: '/services/website-redesign',
+    benefits: [
+      'A page inventory with keep, combine and retire decisions',
+      'Reusable layouts with mobile navigation and accessible forms',
+      'A launch checklist covering redirects, analytics and enquiry delivery',
+    ],
+    problemsSolved: [
+      'People can find an old article but have no way to reach the current service.',
+      'The desktop menu is several screens long on a phone.',
+      'Editors duplicate an entire page just to publish a short update.',
+    ],
+    relatedLinks: [
+      { slug: '/services/seo-services' },
+      { slug: '/services/website-maintenance' },
+    ],
+    faq: [
+      {
+        question: 'Does a redesign mean moving to another platform?',
+        answer: 'We can often keep a working publishing system and change the templates. We would consider moving if ordinary edits are difficult, essential integrations are missing or the software is hard to maintain.',
+      },
+      {
+        question: 'Can we launch in sections?',
+        answer: 'Yes, if the existing site allows it. We can start with a shared header and one service journey. We agree which pages should switch together so visitors can still find their way back.',
+      },
+      {
+        question: 'Can we keep what already performs well in search?',
+        answer: 'We identify useful landing pages and keep their addresses where possible. If an address changes, we test the redirect and monitor the page after launch. Search positions can still change.',
+      },
+      {
+        question: 'Who writes the new copy?',
+        answer: 'You can provide finished copy, ask us to edit existing material or work through a draft together. We’ll agree who can check specialist details and sign off before anything goes live.',
+      },
+    ],
+  },
+  {
+    id: 'website-maintenance',
+    title: 'Website Maintenance & Support',
+    icon: faScrewdriverWrench,
+    slug: '/services/website-maintenance',
+    benefits: [
+      'An agreed schedule for updates, checks and reporting',
+      'A list of important forms, integrations and account owners',
+      'Notes on fixes, recovery options and outstanding improvements',
+    ],
+    problemsSolved: [
+      'A form says “sent” but messages never reach the right person.',
+      'Updates keep getting postponed because nobody knows what might break.',
+      'A former supplier set up hosting and the team is unsure who can renew it.',
+    ],
+    relatedLinks: [
+      { slug: '/services/website-redesign' },
+      { slug: '/services/wordpress-development' },
+    ],
+    faq: [
+      {
+        question: 'Can you take over a site someone else built?',
+        answer: 'We can review the setup first. We’ll need to establish what your team controls, where the code lives and whether there is a working backup. That review sets the boundaries for ongoing support.',
+      },
+      {
+        question: 'How do we report an intermittent problem?',
+        answer: 'Tell us the page, device, approximate time and what you expected to happen. Include any error text you saw. We can compare that information with available logs and try the same steps.',
+      },
+      {
+        question: 'What counts as an urgent issue?',
+        answer: 'A store that cannot accept orders usually needs attention before a missing image on a blog post. We agree on priorities, contact channels and coverage with you before support begins.',
+      },
+      {
+        question: 'Can we still edit our own pages?',
+        answer: 'Yes. We can show editors which content they can change directly and which updates need a preview. A shared record helps us tell a recent content edit from a software change.',
+      },
+    ],
+  },
+  {
     id: 'seo-services',
     num: '03',
     title: 'SEO Services',
@@ -210,7 +327,7 @@ const servicesData = [
       },
       {
         question: 'Do you guarantee #1 rankings on Google?',
-        answer: 'No reputable SEO agency can guarantee specific rankings — Google\'s algorithm considers over 200 factors and changes frequently. What we do guarantee is following proven, white-hat SEO practices, transparent reporting, and a strategy designed to maximize your chances of ranking for your target keywords.',
+        answer: 'We can’t promise a particular position. We can show you which pages appear for the searches you care about, what we change and how visibility and enquiries move over time.',
       },
       {
         question: 'What SEO tools do you use?',
@@ -481,7 +598,7 @@ const servicesData = [
       'Custom n8n automation workflows that connect your tools, eliminate manual tasks, and streamline operations — from CRM integrations to content pipelines.',
     subtitle: 'Custom n8n Workflows That Automate Your Business Operations',
     description:
-      'Orbitrix Solutions builds custom n8n automation workflows that connect your existing tools and eliminate repetitive manual tasks. From CRM integrations and lead routing to content pipelines and data syncing, our n8n automations save businesses 20+ hours per week while reducing errors and improving consistency.',
+      'Orbitrix Solutions builds custom n8n automation workflows that connect your existing tools and eliminate repetitive manual tasks. From CRM integrations and lead routing to content pipelines and data syncing, we map each step and test how the workflow handles missing information or a failed connection.',
     benefits: [
       'Custom n8n workflows tailored to your specific business processes',
       'CRM integration and automated lead routing',

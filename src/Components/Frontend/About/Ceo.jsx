@@ -1,5 +1,6 @@
 import React from 'react'
-import PageIntro from '../../PageIntro';
+import { Link } from 'react-router-dom';
+import PageIntro, { PageGuide } from '../../PageIntro';
 import SEO from '../../SEO'
 import Footer from '../../Footer'
 import Breadcrumbs from '../../Breadcrumbs'
@@ -65,6 +66,25 @@ const Ceo = () => {
         </div>
       </section>
 
+      <div className="page-guide-band">
+        <PageGuide id="engineering" title="The decisions behind a build"
+          intro="Abdul’s work connects what visitors see with the tools the team uses behind the scenes. Take a class booking. A teacher needs to publish dates, a student wants a place and the organiser needs a dependable attendance list."
+          items={[
+            ['What can the team edit?', 'A WordPress page can give the teacher a way to change the class description, add a photo and explain what to bring. A useful test is whether the teacher can publish the next class independently.'],
+            ['Where does the booking live?', 'If the organiser already has a booking tool, the first step is to see what it supports. A custom React screen may be useful when people need to compare several dates, locations or options in one place.'],
+            ['What happens if a connection fails?', 'A missing confirmation email should be distinguishable from a failed booking. Tracing a test request through the application and its integrations helps staff decide when to resend a message and when to investigate.'],
+          ]}>
+          <Link to="/compare/wordpress-vs-react">Compare WordPress and React ↗</Link>
+        </PageGuide>
+      </div>
+      <PageGuide id="working-together" title="What to share with the team"
+        intro="A short note about a recurring difficulty is enough to start a conversation. For a rebuild, include a link to something you want to keep as well as something you want to change."
+        items={[
+          ['A task we can walk through', 'Describe the starting page, what you click and where you have to stop and call someone. A screenshot with identifying details removed is helpful.'],
+          ['A sign the change has worked', 'Tell us what should happen on a good day. For example, an organiser can open a class list and see every confirmed student without comparing two spreadsheets.'],
+        ]}>
+        <Link to="/contact">Start a conversation ↗</Link>
+      </PageGuide>
       <Footer />
     </main>
   )

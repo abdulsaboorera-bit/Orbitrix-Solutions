@@ -113,6 +113,7 @@ const Footer = () => {
               <ul className="f-links">
                 <li><Link to="/" className="f-link">Home</Link></li>
                 <li><Link to="/about" className="f-link">About Us</Link></li>
+                <li><Link to="/how-we-work" className="f-link">How We Work</Link></li>
                 <li><Link to="/projects" className="f-link">Projects</Link></li>
                 <li><Link to="/careers" className="f-link">Careers</Link></li>
                 <li><Link to="/industries" className="f-link">Industries</Link></li>
@@ -130,6 +131,9 @@ const Footer = () => {
               <ul className="f-links">
                 <li><Link to="/services/wordpress-development" className="f-link">WordPress Development</Link></li>
                 <li><Link to="/services/react-development" className="f-link">React Web Development</Link></li>
+                <li><Link to="/services/ecommerce-development" className="f-link">E-commerce Development</Link></li>
+                <li><Link to="/services/website-redesign" className="f-link">Website Redesign</Link></li>
+                <li><Link to="/services/website-maintenance" className="f-link">Website Maintenance</Link></li>
                 <li><Link to="/services/seo-services" className="f-link">SEO Services</Link></li>
                 <li><Link to="/services/ai-ads-marketing" className="f-link">AI Ads &amp; Marketing</Link></li>
                 <li><Link to="/services/digital-marketing" className="f-link">Digital Marketing</Link></li>

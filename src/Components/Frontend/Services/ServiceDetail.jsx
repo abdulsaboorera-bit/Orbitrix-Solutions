@@ -9,7 +9,8 @@ import servicesData from './servicesData';
 import serviceDetailsContent from './serviceDetailsContent';
 import serviceExamples from './serviceExamples';
 import serviceLocations from '../Locations/serviceLocations';
-import ServiceLocationPage from '../Locations/ServiceLocationPage';
+import LocationPage from '../Locations/LocationPage';
+import SearchPerformance from './SearchPerformance';
 import './ServiceDetail.css';
 
 const sections = [
@@ -22,6 +23,7 @@ const sections = [
 ];
 
 const relatedProjects = {
+  'ecommerce-development': ['Fonalize', 'fonalize-brand-website'],
   'wordpress-development': ['Prime Safari Dubai', 'prime-safari-dubai'],
   'react-development': ['GetSalons', 'getsalons'],
   'seo-services': ['Fonalize search campaign', 'fonalize-seo-campaign'],
@@ -34,7 +36,7 @@ export default function ServiceDetail() {
   const serviceSlug = slug === 'social-media-marketing' ? 'social-media-account-management' : slug;
   const service = servicesData.find(({ id }) => id === serviceSlug);
 
-  if (Object.hasOwn(serviceLocations, slug)) return <ServiceLocationPage />;
+  if (Object.hasOwn(serviceLocations, slug)) return <LocationPage />;
 
   if (!service) {
     return (
@@ -61,6 +63,14 @@ export default function ServiceDetail() {
   };
   const relatedServices = service.relatedLinks.map((link) => servicesData.find((item) => item.slug === link.slug)).filter(Boolean);
   const relatedProject = relatedProjects[service.id];
+  const showSearch = service.id === 'seo-services';
+  const showAutomation = service.id === 'ai-automation-services';
+  const pageSections = [
+    ...sections.slice(0, 2),
+    ...(showSearch ? [['search-performance', 'Search reports']] : []),
+    ...(showAutomation ? [['automation-workflows', 'Workflow screenshots']] : []),
+    ...sections.slice(2),
+  ];
 
   return (
     <main id="main-content" className="service-guide">
@@ -73,7 +83,7 @@ export default function ServiceDetail() {
           <a className="page-intro-secondary" href="#deliverables">See what we can build <span aria-hidden="true">↓</span></a>
         </div>
       </PageIntro>
-      <PageSections items={sections} />
+      <PageSections items={pageSections} />
 
       <section id="deliverables" className="service-guide-section page-shell" aria-labelledby="deliverables-title">
         <div className="service-guide-columns">
@@ -124,6 +134,31 @@ export default function ServiceDetail() {
         </div>
       </section>
 
+      {showSearch && (
+        <section id="search-performance" className="service-guide-section page-shell" aria-labelledby="search-performance-title">
+          <SearchPerformance />
+        </section>
+      )}
+
+      {showAutomation && (
+        <section id="automation-workflows" className="service-guide-section page-shell" aria-labelledby="automation-workflows-title">
+          <h2 id="automation-workflows-title">See how a request moves through a workflow</h2>
+          <p>These Orbitrix workflow demos use sample requests. Open a case study to see the steps and what happens when a colleague needs to take over.</p>
+          <div className="service-guide-columns automation-cases">
+            <Link className="service-guide-related" to="/projects/ai-voice-agent-salon">
+              <img src="/case-studies/ai-voice-agent-salon-demo.webp" alt="A sample salon call passes through availability checking and appointment confirmation" loading="lazy" decoding="async" />
+              <h3>Salon appointment voice agent <span aria-hidden="true">↗</span></h3>
+              <p>Check availability, confirm an appointment and pass special requests to staff.</p>
+            </Link>
+            <Link className="service-guide-related" to="/projects/ai-whatsapp-chatbot">
+              <img src="/case-studies/ai-whatsapp-chatbot-demo.webp" alt="A sample WhatsApp request passes through a reply and handoff workflow" loading="lazy" decoding="async" />
+              <h3>WhatsApp assistant <span aria-hidden="true">↗</span></h3>
+              <p>Answer routine messages and hand a conversation over with the context intact.</p>
+            </Link>
+          </div>
+        </section>
+      )}
+
       <section id="process" className="service-guide-band" aria-labelledby="process-title">
         <div className="service-guide-section page-shell">
           <h2 id="process-title">How it works</h2>
@@ -137,7 +172,7 @@ export default function ServiceDetail() {
 
       <section id="tools" className="service-guide-section page-shell" aria-labelledby="tools-title">
         <h2 id="tools-title">Tools we work with</h2>
-        <p>We choose the stack after we’ve looked at what your team uses and what the project needs.</p>
+        <p>{detail.toolAdvice}</p>
         <ul className="service-guide-tags">{detail.tools.map((tool) => <li key={tool}>{tool}</li>)}</ul>
       </section>
 

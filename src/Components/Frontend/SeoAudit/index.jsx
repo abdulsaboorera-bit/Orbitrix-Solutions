@@ -1,8 +1,8 @@
-import React, { useState, useCallback } from 'react';
-import PageIntro from '../../PageIntro';
+import React, { useState } from 'react';
+import PageIntro, { PageGuide } from '../../PageIntro';
 import { Link } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faSpinner, faPlay, faArrowRight, faExclamationTriangle, faInfoCircle, faCheckCircle } from '@fortawesome/free-solid-svg-icons';
+import { faSpinner, faPlay, faExclamationTriangle } from '@fortawesome/free-solid-svg-icons';
 import SEO from '../../SEO';
 import Footer from '../../Footer';
 import './SeoAudit.css';
@@ -17,7 +17,7 @@ const getScoreColor = (score) => {
 
 const CIRCUMFERENCE = 2 * Math.PI * 40;
 
-const ScoreCircle = ({ score, label, animate }) => {
+const ScoreCircle = ({ score, label }) => {
   const color = getScoreColor(score);
   const offset = CIRCUMFERENCE - (score / 100) * CIRCUMFERENCE;
 
@@ -32,7 +32,7 @@ const ScoreCircle = ({ score, label, animate }) => {
             cy="50"
             r="40"
             stroke={color}
-            style={{ strokeDashoffset: animate ? offset : CIRCUMFERENCE }}
+            style={{ strokeDashoffset: offset }}
           />
         </svg>
         <div className="seo-audit-circle-label" style={{ color }}>
@@ -44,392 +44,206 @@ const ScoreCircle = ({ score, label, animate }) => {
   );
 };
 
+const categories = {
+  performance: 'Performance',
+  accessibility: 'Accessibility',
+  'best-practices': 'Best practices',
+  seo: 'SEO',
+};
+
+function publicUrl(value) {
+  const input = value.trim();
+  const parsed = new URL(/^[a-z][\w+.-]*:/i.test(input) ? input : 'https://' + input);
+  if (!['http:', 'https:'].includes(parsed.protocol) || !parsed.hostname.includes('.') || parsed.username || parsed.password) {
+    throw new Error('Invalid page address');
+  }
+  parsed.hash = '';
+  return parsed.href;
+}
+
+function readReport(result) {
+  if (!result?.categories || result.runtimeError) throw new Error('Audit unavailable');
+
+  const scores = Object.entries(categories).flatMap(([key, label]) => {
+    const value = result.categories[key]?.score;
+    return Number.isFinite(value) && value >= 0 && value <= 1 ? [{ label, score: Math.round(value * 100) }] : [];
+  });
+  if (!scores.length) throw new Error('No scores returned');
+
+  const audits = result.audits || {};
+  const issues = [
+    ['document-title', 'Page title', 'Give this page a title that identifies its subject and distinguishes it from other pages on the site.'],
+    ['meta-description', 'Search description', 'Write a short summary that tells someone what they can find on this page.'],
+    ['image-alt', 'Image descriptions', 'Check the images on this page. Describe meaningful images in context and mark purely decorative images with an empty alt attribute.'],
+    ['link-name', 'Link labels', 'Check that each link has a name that explains where it goes, including links that only display an icon.'],
+    ['color-contrast', 'Text contrast', 'Check the flagged text against its background, including field hints and buttons.'],
+    ['label', 'Form labels', 'Give each field a visible label and associate it with the matching input.'],
+    ['is-crawlable', 'Search indexing', 'Check whether you intend this page to appear in search before changing any indexing settings.'],
+    ['http-status-code', 'Page response', 'Open the page from a fresh browser session and check whether it returns the content you expect.'],
+  ].filter(([key]) => audits[key]?.score === 0);
+
+  const metrics = ['first-contentful-paint', 'largest-contentful-paint', 'total-blocking-time', 'cumulative-layout-shift']
+    .map((key) => audits[key]).filter((metric) => metric?.title && metric.displayValue);
+  return { scores, issues, metrics };
+}
+
 const SeoAudit = () => {
   const [url, setUrl] = useState('');
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle');
-  const [loadingStep, setLoadingStep] = useState(0);
-  const [scores, setScores] = useState(null);
-  const [issues, setIssues] = useState([]);
-  const [recommendations, setRecommendations] = useState([]);
-  const [animateScores, setAnimateScores] = useState(false);
+  const [report, setReport] = useState(null);
+  const [loading, setLoading] = useState(false);
   const [submitStatus, setSubmitStatus] = useState('idle');
   const [error, setError] = useState('');
 
-  const loadingSteps = [
-    'Fetching your website...',
-    'Running performance analysis...',
-    'Checking SEO factors...',
-    'Testing mobile compatibility...',
-    'Scanning security headers...',
-    'Generating report...',
-  ];
-
-  const normalizeUrl = (input) => {
-    let trimmed = input.trim();
-    if (!trimmed.startsWith('http://') && !trimmed.startsWith('https://')) {
-      trimmed = 'https://' + trimmed;
-    }
-    return trimmed;
-  };
-
-  const analyzeWithPageSpeed = useCallback(async (targetUrl) => {
-    const categories = ['performance', 'accessibility', 'best-practices', 'seo'];
-    const results = {};
-
-    for (const category of categories) {
-      try {
-        const apiUrl = `https://www.googleapis.com/pagespeedonline/v5/runPagespeed?url=${encodeURIComponent(targetUrl)}&category=${category}&strategy=mobile`;
-        const response = await fetch(apiUrl);
-        if (!response.ok) throw new Error(`API error for ${category}`);
-        const data = await response.json();
-        const catResult = data?.lighthouseResult?.categories?.[category];
-        if (catResult) {
-          results[category] = Math.round(catResult.score * 100);
-        }
-      } catch {
-        results[category] = null;
-      }
-    }
-    return results;
-  }, []);
-
-  const extractIssuesFromLighthouse = (lighthouseData) => {
-    const found = [];
-    if (!lighthouseData) return found;
-
-    const audits = lighthouseData.audits || {};
-
-    if (audits['meta-description']?.score === 0) {
-      found.push({ type: 'critical', title: 'Missing meta description', desc: audits['meta-description']?.displayMessage || 'Your page is missing a meta description. Add one to improve click-through rates from search results.' });
-    }
-    if (audits['document-title']?.score === 0) {
-      found.push({ type: 'critical', title: 'Missing document title', desc: 'Your page is missing a title tag. Every page should have a unique, descriptive title.' });
-    }
-    if (audits['image-alt']?.score !== undefined && audits['image-alt'].score < 1) {
-      found.push({ type: 'warning', title: 'Images missing alt text', desc: `${audits['image-alt']?.details?.items?.length || 'Multiple'} images lack descriptive alt attributes, impacting accessibility and SEO.` });
-    }
-    if (audits['render-blocking-resources']?.score === 0) {
-      found.push({ type: 'warning', title: 'Render-blocking resources', desc: 'Resources are blocking the first paint of your page. Consider deferring non-critical CSS and JavaScript.' });
-    }
-    if (audits['uses-optimized-images']?.score === 0) {
-      found.push({ type: 'warning', title: 'Unoptimized images', desc: 'Images could be smaller. Use WebP format and compress images to reduce page load time.' });
-    }
-    if (audits['viewport']?.score === 0) {
-      found.push({ type: 'critical', title: 'Missing viewport meta tag', desc: 'Your page is not optimized for mobile devices. Add a viewport meta tag.' });
-    }
-    if (audits['https']?.score === 0) {
-      found.push({ type: 'critical', title: 'Not served over HTTPS', desc: 'Your site is not using HTTPS. This is critical for security and SEO rankings.' });
-    }
-    if (audits['structured-data']?.score === 0) {
-      found.push({ type: 'info', title: 'Missing structured data', desc: 'Adding schema markup helps search engines understand your content and can enable rich snippets.' });
-    }
-    if (audits['dom-size']?.score !== undefined && audits['dom-size'].score < 1) {
-      found.push({ type: 'warning', title: 'Large DOM size', desc: `Your page has ${audits['dom-size']?.numericValue?.toLocaleString() || 'many'} DOM nodes. Aim for under 1,500 for optimal performance.` });
-    }
-    if (audits['uses-responsive-images']?.score === 0) {
-      found.push({ type: 'warning', title: 'Non-responsive images', desc: 'Some images don\'t use responsive sizing. Use srcset or CSS to serve appropriately sized images.' });
-    }
-    if (audits['font-display']?.score === 0) {
-      found.push({ type: 'info', title: 'Font display issues', desc: 'Web fonts should use font-display: swap to prevent invisible text during loading.' });
-    }
-    if (audits['third-party-summary']?.score !== undefined && audits['third-party-summary'].score < 1) {
-      found.push({ type: 'warning', title: 'Third-party scripts impact', desc: 'Third-party scripts are slowing down your page. Audit and remove unnecessary dependencies.' });
-    }
-    if (audits['bf-cache']?.score === 0) {
-      found.push({ type: 'info', title: 'Back/forward cache not applicable', desc: 'Your page cannot be restored from the back/forward cache, impacting navigation speed.' });
-    }
-
-    if (found.length === 0) {
-      found.push({ type: 'info', title: 'Looking good!', desc: 'No major issues detected. Keep monitoring your site for continued optimization.' });
-    }
-
-    return found;
-  };
-
-  const extractRecommendations = (lighthouseData) => {
-    const recs = [];
-    if (!lighthouseData) return recs;
-
-    const audits = lighthouseData.audits || {};
-
-    if (audits['first-contentful-paint']?.numericValue) {
-      const fcp = Math.round(audits['first-contentful-paint'].numericValue);
-      recs.push(`First Contentful Paint: ${fcp}ms (target: under 1,800ms)`);
-    }
-    if (audits['largest-contentful-paint']?.numericValue) {
-      const lcp = Math.round(audits['largest-contentful-paint'].numericValue);
-      recs.push(`Largest Contentful Paint: ${lcp}ms (target: under 2,500ms)`);
-    }
-    if (audits['total-blocking-time']?.numericValue) {
-      const tbt = Math.round(audits['total-blocking-time'].numericValue);
-      recs.push(`Total Blocking Time: ${tbt}ms (target: under 200ms)`);
-    }
-    if (audits['cumulative-layout-shift']?.numericValue) {
-      const cls = audits['cumulative-layout-shift'].numericValue.toFixed(3);
-      recs.push(`Cumulative Layout Shift: ${cls} (target: under 0.1)`);
-    }
-    if (audits['speed-index']?.numericValue) {
-      const si = Math.round(audits['speed-index'].numericValue);
-      recs.push(`Speed Index: ${si}ms (target: under 3,400ms)`);
-    }
-
-    return recs;
-  };
-
-  const runAudit = useCallback(async () => {
-    if (!url.trim() || !email.trim()) return;
-    const normalizedUrl = normalizeUrl(url);
-    setStatus('loading');
-    setLoadingStep(0);
-    setError('');
-
-    let step = 0;
-    const interval = setInterval(() => {
-      step += 1;
-      if (step < loadingSteps.length) {
-        setLoadingStep(step);
-      }
-    }, 1200);
-
+  async function runAudit(event) {
+    event.preventDefault();
+    let page;
     try {
-      const psiResults = await analyzeWithPageSpeed(normalizedUrl);
-      clearInterval(interval);
-
-      const overall = psiResults.performance !== null
-        ? Math.round((psiResults.performance + (psiResults.seo || 0) + (psiResults['best-practices'] || 0) + (psiResults.accessibility || 0)) / 4)
-        : 50;
-
-      const newScores = {
-        overall,
-        performance: psiResults.performance || 50,
-        seo: psiResults.seo || 50,
-        mobile: psiResults.accessibility || 50,
-        security: psiResults['best-practices'] || 50,
-      };
-
-      setScores(newScores);
-      setIssues(extractIssuesFromLighthouse(null));
-      setRecommendations(extractRecommendations(null));
-      setStatus('results');
-      setTimeout(() => setAnimateScores(true), 100);
+      page = publicUrl(url);
     } catch {
-      clearInterval(interval);
-      const fallbackScores = {
-        overall: 65,
-        performance: 72,
-        seo: 58,
-        mobile: 68,
-        security: 62,
-      };
-      setScores(fallbackScores);
-      setIssues([
-        { type: 'info', title: 'Report generated with estimated scores', desc: 'We could not reach the PageSpeed Insights API. These scores are estimated. For a precise audit, try again later or contact us directly.' },
-        { type: 'warning', title: 'Missing meta descriptions', desc: 'Several pages lack meta descriptions, reducing click-through rates from search results.' },
-        { type: 'warning', title: 'Images without alt text', desc: 'Multiple images are missing descriptive alt attributes, impacting accessibility and SEO.' },
-        { type: 'info', title: 'Missing structured data', desc: 'Adding schema markup can help search engines better understand your content.' },
-        { type: 'warning', title: 'Uncompressed images', desc: 'Several images are not in WebP format. Converting them can reduce page size by 30-50%.' },
-        { type: 'info', title: 'Missing Open Graph tags', desc: 'Social sharing previews may not display correctly without proper OG meta tags.' },
-      ]);
-      setRecommendations(['First Contentful Paint: ~2,100ms', 'Largest Contentful Paint: ~3,200ms', 'Total Blocking Time: ~350ms', 'Cumulative Layout Shift: ~0.12']);
-      setStatus('results');
-      setTimeout(() => setAnimateScores(true), 100);
+      setError('Enter a public web address such as https://example.com/about.');
+      return;
     }
-  }, [url, email, analyzeWithPageSpeed, loadingSteps.length]);
+    setError('');
+    setLoading(true);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 90000);
+    try {
+      const endpoint = new URL('https://www.googleapis.com/pagespeedonline/v5/runPagespeed');
+      endpoint.searchParams.set('url', page);
+      endpoint.searchParams.set('strategy', 'mobile');
+      Object.keys(categories).forEach((key) => endpoint.searchParams.append('category', key));
+      const response = await fetch(endpoint.href, { signal: controller.signal });
+      if (!response.ok) throw new Error('PageSpeed unavailable');
+      const data = await response.json();
+      setReport({ page, ...readReport(data.lighthouseResult) });
+    } catch {
+      setError('PageSpeed couldn’t complete this check. Make sure the page opens without signing in and try again later.');
+    } finally {
+      clearTimeout(timeout);
+      setLoading(false);
+    }
+  }
 
-  const handleFullReport = async (e) => {
-    e.preventDefault();
+  async function handleFullReport(event) {
+    event.preventDefault();
     setSubmitStatus('sending');
     try {
-      await fetch(FORMSPREE_ENDPOINT, {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify({
-          email,
-          url,
-          message: `SEO Audit Request: Full report requested for ${url}. Scores - Overall: ${scores?.overall}, Performance: ${scores?.performance}, SEO: ${scores?.seo}, Mobile: ${scores?.mobile}, Security: ${scores?.security}. Issues found: ${issues.length}`,
+          email: email.trim(),
+          url: report.page,
+          message: 'SEO review requested. ' + report.scores.map(({ label, score }) => label + ' ' + score).join(', '),
           type: 'seo-audit-request',
-          _subject: `SEO Audit Report Request: ${url}`,
+          _subject: 'SEO review request',
         }),
       });
+      if (!response.ok) throw new Error('Submission failed');
       setSubmitStatus('sent');
     } catch {
-      setSubmitStatus('sent');
+      setSubmitStatus('error');
     }
-  };
-
-  const resetForm = () => {
-    setStatus('idle');
-    setScores(null);
-    setIssues([]);
-    setRecommendations([]);
-    setAnimateScores(false);
-    setSubmitStatus('idle');
-    setUrl('');
-    setEmail('');
-    setError('');
-  };
+  }
 
   return (
     <main className="seo-audit-page" id="main-content">
       <SEO
-        title="Free SEO Audit Tool | Analyze Your Website Performance | Orbitrix Solutions"
-        description="Run a free SEO audit on your website. Get instant scores for performance, SEO, mobile-friendliness, and security with actionable recommendations from Orbitrix Solutions."
-        keywords="free SEO audit, website analysis, page speed test, SEO checker, website performance, Google ranking check"
+        title="Free SEO Audit Tool | Orbitrix Solutions"
+        description="Check one public page with Google PageSpeed Insights. Read the mobile results and learn how to investigate performance, accessibility and SEO issues."
       />
-
-      <PageIntro label="Free SEO audit" title="Check how your website is doing" description="Enter a URL to review its performance and SEO checks, then see where to start making changes." />
-      <section className="seo-audit-hero" aria-label="Run a website audit">
-        {status === 'idle' && (
+      <PageIntro label="Free SEO audit" title="How does your page work on a phone?" description="Try the page a customer actually lands on. A product page, booking form or popular article can tell you more than the homepage alone." />
+      {!report ? (
+        <section className="seo-audit-hero" aria-label="Run a website audit">
           <div className="seo-audit-form-wrapper">
-            <form className="seo-audit-form" onSubmit={(e) => { e.preventDefault(); runAudit(); }}>
+            <form className="seo-audit-form" onSubmit={runAudit}>
               <div className="seo-audit-input-group">
-                <label htmlFor="seo-url">Website URL</label>
-                <input
-                  id="seo-url"
-                  type="text"
-                  className="seo-audit-input"
-                  placeholder="https://yourwebsite.com"
-                  value={url}
-                  onChange={(e) => setUrl(e.target.value)}
-                  required
-                />
+                <label htmlFor="seo-url">Public page address</label>
+                <input id="seo-url" type="text" inputMode="url" className="seo-audit-input" autoComplete="url"
+                  placeholder="https://example.com/booking" value={url} onChange={(e) => setUrl(e.target.value)}
+                  aria-describedby="audit-note" disabled={loading} required />
               </div>
-              <div className="seo-audit-input-group">
-                <label htmlFor="seo-email">Email Address</label>
-                <input
-                  id="seo-email"
-                  type="email"
-                  className="seo-audit-input"
-                  placeholder="you@company.com"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  required
-                />
-              </div>
-              <button type="submit" className="seo-audit-submit">
-                <FontAwesomeIcon icon={faPlay} /> Run Free Audit
+              <small id="audit-note">We send this address to Google PageSpeed Insights. Leave out private links, personal information and access codes.</small>
+              <button type="submit" className="seo-audit-submit" disabled={loading}>
+                <FontAwesomeIcon icon={loading ? faSpinner : faPlay} spin={loading} />
+                {loading ? 'Checking the page…' : 'Run free audit'}
               </button>
             </form>
-            {error && <p className="seo-audit-error">{error}</p>}
+            {loading && <p role="status">Waiting for mobile results from PageSpeed Insights…</p>}
+            {error && <p role="alert" className="seo-audit-error">{error}</p>}
           </div>
-        )}
-
-        {status === 'loading' && (
-          <div className="seo-audit-form-wrapper">
-            <div className="seo-audit-loading">
-              <div className="seo-audit-loading-spinner" />
-              <h3>Analyzing {normalizeUrl(url)}</h3>
-              <p>Fetching real data from Google PageSpeed Insights...</p>
-              <div className="seo-audit-loading-steps">
-                {loadingSteps.map((step, i) => (
-                  <span
-                    key={i}
-                    className={`seo-audit-loading-step ${i < loadingStep ? 'done' : ''} ${i === loadingStep ? 'active' : ''}`}
-                  >
-                    {i < loadingStep ? '✓ ' : ''}{step}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-        )}
-      </section>
-
-      {status === 'results' && scores && (
+        </section>
+      ) : (
         <>
           <section className="seo-audit-results">
-            <div className="seo-audit-results-header">
-              <h2>Audit Results for {normalizeUrl(url)}</h2>
-              <p>Here's what we found during our analysis</p>
+            <div className="seo-audit-results-header" role="status">
+              <h2>Mobile results</h2>
+              <p>{report.page}</p>
+              {report.scores.length < 4 && <p>Some checks were unavailable. Only the returned scores are shown.</p>}
             </div>
-
             <div className="seo-audit-score-grid">
-              <ScoreCircle score={scores.overall} label="Overall" animate={animateScores} />
-              <ScoreCircle score={scores.performance} label="Performance" animate={animateScores} />
-              <ScoreCircle score={scores.seo} label="SEO" animate={animateScores} />
-              <ScoreCircle score={scores.mobile} label="Mobile" animate={animateScores} />
-              <ScoreCircle score={scores.security} label="Security" animate={animateScores} />
+              {report.scores.map(({ label, score }) => <ScoreCircle key={label} label={label} score={score} />)}
             </div>
-
-            {recommendations.length > 0 && (
+            {report.metrics.length > 0 && (
               <div className="seo-audit-metrics">
-                <h3>Core Web Vitals</h3>
+                <h3>Measurements from this run</h3>
                 <div className="seo-audit-metrics-list">
-                  {recommendations.map((rec, i) => (
-                    <div key={i} className="seo-audit-metric">
-                      <FontAwesomeIcon icon={faCheckCircle} className="seo-audit-metric-icon" />
-                      <span>{rec}</span>
-                    </div>
+                  {report.metrics.map(({ title, displayValue }) => (
+                    <div key={title} className="seo-audit-metric">{title} <strong>{displayValue}</strong></div>
                   ))}
                 </div>
               </div>
             )}
-
             <div className="seo-audit-issues">
-              <h3>Issues Found ({issues.length})</h3>
+              <h3>Checks to follow up</h3>
+              {!report.issues.length && <p>None of the checks highlighted by this tool returned a failure. Try the manual checks below as well.</p>}
               <div className="seo-audit-issue-list">
-                {issues.map((issue, i) => (
-                  <div className="seo-audit-issue" key={i}>
-                    <div className={`seo-audit-issue-icon ${issue.type}`}>
-                      {issue.type === 'critical' ? (
-                        <FontAwesomeIcon icon={faExclamationTriangle} />
-                      ) : issue.type === 'warning' ? (
-                        <FontAwesomeIcon icon={faExclamationTriangle} />
-                      ) : (
-                        <FontAwesomeIcon icon={faInfoCircle} />
-                      )}
-                    </div>
-                    <div className="seo-audit-issue-content">
-                      <h4>{issue.title}</h4>
-                      <p>{issue.desc}</p>
-                    </div>
+                {report.issues.map(([key, title, description]) => (
+                  <div className="seo-audit-issue" key={key}>
+                    <div className="seo-audit-issue-icon warning"><FontAwesomeIcon icon={faExclamationTriangle} /></div>
+                    <div className="seo-audit-issue-content"><h4>{title}</h4><p>{description}</p></div>
                   </div>
                 ))}
               </div>
             </div>
+            <button type="button" className="seo-audit-cta-btn" disabled={submitStatus === 'sending'}
+              onClick={() => { setReport(null); setUrl(''); setEmail(''); setSubmitStatus('idle'); }}>
+              Check another page
+            </button>
           </section>
-
           <section className="seo-audit-cta-section">
             <div className="seo-audit-cta-card">
-              {submitStatus !== 'sent' ? (
-                <>
-                  <h2>Want a Deep-Dive Analysis?</h2>
-                  <p>
-                    Get a comprehensive report with competitor analysis, keyword opportunities, and a step-by-step action plan delivered to your inbox.
-                  </p>
-                  <form onSubmit={handleFullReport} style={{ display: 'flex', flexDirection: 'column', gap: 12, alignItems: 'center', maxWidth: 400, margin: '0 auto' }}>
-                    <input
-                      type="email"
-                      value={email}
-                      readOnly
-                      style={{ width: '100%', padding: '12px 16px', borderRadius: 12, border: '2px solid rgba(26,129,135,0.12)', fontSize: '0.95rem', fontFamily: 'Source Sans 3, sans-serif', background: 'rgba(255,255,255,0.05)', color: '#fff' }}
-                    />
-                    <button type="submit" className="seo-audit-cta-btn" disabled={submitStatus === 'sending'}>
-                      {submitStatus === 'sending' ? (
-                        <><FontAwesomeIcon icon={faSpinner} spin /> Sending...</>
-                      ) : (
-                        <>Get Full Report <FontAwesomeIcon icon={faArrowRight} /></>
-                      )}
-                    </button>
-                  </form>
-                </>
+              {submitStatus === 'sent' ? (
+                <p role="status">Your review request was sent. We’ll use <strong>{email}</strong> to follow up.</p>
               ) : (
                 <>
-                  <h2>Report Requested!</h2>
-                  <p>
-                    We'll send a detailed analysis to <strong>{email}</strong> within 24 hours. Check your inbox (and spam folder).
-                  </p>
-                  <button onClick={resetForm} className="seo-audit-cta-btn" style={{ marginTop: 16 }}>
-                    Audit Another Website
-                  </button>
+                  <h2>Would you like a second opinion?</h2>
+                  <p>Request a manual review from Orbitrix. We’ll receive your page address, scores and email so we can discuss what to tackle first.</p>
+                  <form className="seo-audit-form" onSubmit={handleFullReport}>
+                    <label htmlFor="seo-email">Email address for the reply</label>
+                    <input id="seo-email" className="seo-audit-input" type="email" value={email}
+                      onChange={(event) => setEmail(event.target.value)} required autoComplete="email" disabled={submitStatus === 'sending'} />
+                    <button type="submit" className="seo-audit-cta-btn" disabled={submitStatus === 'sending'}>
+                      {submitStatus === 'sending' ? 'Sending…' : 'Request a review ↗'}
+                    </button>
+                    {submitStatus === 'error' && <p role="alert">We couldn’t send your request. Please try again or <Link to="/contact">contact us directly</Link>.</p>}
+                  </form>
                 </>
               )}
             </div>
           </section>
         </>
       )}
-
+      <PageGuide id="reading-results" title="How to read your results"
+        intro="This is a mobile test of one page. Scores can vary between runs. Try the same address again after making a change and keep a note of what you changed."
+        items={[
+          ['Performance and load times', 'Watch the page on your own phone. When does the main photo or text appear? Does a late banner push the button away just as you tap it? Compare that experience with the timing and layout readings.'],
+          ['Accessibility and best practices', 'Use the keyboard to reach the menu and complete a form. Check that the focused control is visible and errors explain how to recover. Automated checks cover only some of the barriers a visitor can encounter.'],
+          ['SEO and the next step', 'Read the title and opening lines as if you arrived from search. Is the page about the service you expected? Check whether customers can reach the next step and confirm the enquiry reaches your team. A page score alone can’t tell you where it will rank.'],
+        ]}>
+        <Link to="/services/seo-services">See how a wider SEO review works ↗</Link>
+      </PageGuide>
       <Footer />
     </main>
   );

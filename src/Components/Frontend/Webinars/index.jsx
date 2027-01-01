@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react'
-import PageIntro from '../../PageIntro';
+import PageIntro, { PageGuide } from '../../PageIntro';
 import { Link } from 'react-router-dom'
 import SEO from '../../SEO'
 import Footer from '../../Footer'
@@ -15,7 +15,7 @@ const topicsCovered = [
       </svg>
     ),
     title: 'AI Automation',
-    description: 'Artificial intelligence, machine learning, chatbots, and workflow automation.',
+    description: 'Follow an enquiry from a shared inbox to the right person. Decide which messages can be sorted automatically and when a colleague should step in.',
   },
   {
     icon: (
@@ -23,8 +23,8 @@ const topicsCovered = [
         <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
       </svg>
     ),
-    title: 'SEO Mastery',
-    description: 'Search engine optimization, keyword research, technical audits, and ranking strategies.',
+    title: 'Search and SEO',
+    description: 'Take a question customers ask on the phone and turn it into a useful service page. Check the title, links and next step from a visitor’s perspective.',
   },
   {
     icon: (
@@ -33,7 +33,7 @@ const topicsCovered = [
       </svg>
     ),
     title: 'Web Development',
-    description: 'Modern frameworks, responsive design, performance optimization, and e-commerce.',
+    description: 'Compare two approaches to a class timetable. See what an editor can manage in WordPress and when an interactive booking screen might help.',
   },
   {
     icon: (
@@ -42,7 +42,7 @@ const topicsCovered = [
       </svg>
     ),
     title: 'Digital Marketing',
-    description: 'PPC advertising, email marketing, content marketing, and conversion optimization.',
+    description: 'Trace an advert through to a completed enquiry and spot where the promise in the ad gets lost on the landing page.',
   },
   {
     icon: (
@@ -51,7 +51,7 @@ const topicsCovered = [
       </svg>
     ),
     title: 'Social Media Growth',
-    description: 'Platform strategies, community management, influencer marketing, and analytics.',
+    description: 'Turn recurring comments into a short series of posts. Plan who checks the answers and how to update a post if availability changes.',
   },
   {
     icon: (
@@ -60,7 +60,7 @@ const topicsCovered = [
       </svg>
     ),
     title: 'Analytics & Data',
-    description: 'Data tracking, KPI measurement, reporting dashboards, and data-driven decisions.',
+    description: 'Compare form submissions with actual enquiries. Look for repeated events, incomplete records and visits where someone needed help to finish.',
   },
 ]
 
@@ -158,8 +158,8 @@ const Webinars = () => {
         <div className="wb-container">
           <div className="wb-section-header wb-reveal">
             <span className="wb-label">What We'll Cover</span>
-            <h2>Topics Coming in Our Webinars</h2>
-            <p>We'll cover the full spectrum of digital skills to help you succeed online.</p>
+            <h2>Questions we’ll explore</h2>
+            <p>These are the topics we’re preparing. Session dates are still open.</p>
           </div>
           <div className="wb-topics-grid">
             {topicsCovered.map((topic, i) => (
@@ -174,12 +174,21 @@ const Webinars = () => {
       </section>
 
       {/* ─── NOTIFY ME FORM ─── */}
+      <PageGuide id="practice" title="Try a short exercise now"
+        intro="Choose a page on your site and ask a colleague who rarely uses it to request a callback on a phone. Use a test address and let the team receiving the message know in advance."
+        items={[
+          ['Watch the first choice', 'Ask what they expect to happen when they tap the main button. Note the first place where they stop to read twice, scroll back or ask you for help.'],
+          ['Check both sides', 'Read the confirmation and the message the team receives. Is it clear who should respond and what the customer has already asked for?'],
+          ['Choose one change', 'Try a clearer button label, a shorter form or a more specific confirmation. Repeat the exercise with someone new before tackling a larger redesign.'],
+        ]}>
+        <Link to="/how-we-work">See a full booking walkthrough ↗</Link>
+      </PageGuide>
       <section className="wb-section wb-form-section" ref={formRef}>
         <div className="wb-container">
           <div className="wb-section-header wb-reveal">
             <span className="wb-label">Stay Updated</span>
-            <h2>Get Notified When We Launch</h2>
-            <p>Be the first to know when our free webinars go live. No spam — just a quick heads-up when we're ready.</p>
+            <h2>Hear when a session opens</h2>
+            <p>Leave your name and email to request a notification when the schedule is available.</p>
           </div>
 
           {status === 'success' ? (
@@ -267,7 +276,7 @@ const Webinars = () => {
               <span className="wb-cta-badge">Explore Now</span>
               <h2>Check Out Our Free Tools</h2>
               <p>
-                While you wait for our webinars, explore our free digital tools — website analyzers, SEO checkers, AI prompt generators, and more to help you grow your business today.
+                Check a public page, draft a search description or test your site’s speed while you wait for the next session.
               </p>
               <Link to="/tools" className="wb-cta-btn">
                 Browse Free Tools
@@ -284,7 +293,7 @@ const Webinars = () => {
                   </svg>
                 </div>
                 <h4>Free Digital Tools</h4>
-                <p>Website analyzers, SEO checkers, AI prompt generators, and more — all free to use.</p>
+                <p>Start with the same page you used for the exercise and keep a note of what you find.</p>
               </div>
             </div>
           </div>

@@ -9,11 +9,34 @@ import Services from './Services';
 import FAQ from './FAQ';
 import './index.css';
 
-const problems = [
-  ['An outdated website makes it hard to book or get a quote', 'Website development', '/services/wordpress-development'],
-  ['People are searching for your services but landing elsewhere', 'Search engine optimization', '/services/seo-services'],
-  ['Paid ads bring traffic but few useful inquiries', 'Digital marketing', '/services/digital-marketing'],
-  ['Your team copies the same information between tools', 'Workflow automation', '/services/n8n-automation'],
+const goals = [
+  {
+    title: 'Launch a website or store',
+    description: 'Give customers a clear way to explore your services, compare products, book or ask for a quote.',
+    service: 'Explore web development',
+    to: '/services/wordpress-development',
+    icon: 'browser',
+  },
+  {
+    title: 'Get found in search',
+    description: 'See which pages customers land on and what gets in their way before they make an enquiry.',
+    service: 'Explore SEO',
+    to: '/services/seo-services',
+    icon: 'search',
+  },
+  {
+    title: 'Take repeat work off your team',
+    description: 'Connect your inbox, calendar or CRM so someone can follow up without entering the same details twice.',
+    service: 'Explore AI automation',
+    to: '/services/ai-automation-services',
+    icon: 'workflow',
+  },
+];
+
+const planningGuides = [
+  ['WordPress or React?', 'Compare how an editor updates a service page with how a customer uses a booking dashboard. The maintenance work is different for each.', 'wordpress-vs-react'],
+  ['Keep Wix or build a custom site?', 'Decide whether your current setup can handle the next change, from a new section to a connection with your stock system.', 'wix-vs-custom-website'],
+  ['Hire in-house or work with an agency?', 'Think about who will make decisions during the build and who will be there to keep the site running afterwards.', 'in-house-vs-agency'],
 ];
 
 const steps = [
@@ -55,6 +78,27 @@ export default function Home() {
           description="Orbitrix Solutions builds WordPress and React websites, improves search visibility, and automates business workflows with n8n and AI."
         />
         <Hero />
+        <section id="starting-point" className="studio-goals" aria-labelledby="goals-heading">
+          <div className="studio-wrap studio-section" data-studio-reveal>
+            <h2 id="goals-heading">What would make work easier?</h2>
+            <div className="studio-goal-grid">
+              {goals.map(({ title, description, service, to, icon }) => (
+                <Link key={to} to={to} className="studio-goal">
+                  <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+                    {icon === 'browser' && <path d="M4 6h24v20H4zM4 11h24M8 15h9v7H8zM20 16h4m-4 5h4" />}
+                    {icon === 'search' && <><circle cx="14" cy="14" r="8" /><path d="m20 20 7 7M10 14h8" /></>}
+                    {icon === 'workflow' && <path d="M4 6h9v8H4zM19 18h9v8h-9zM13 10h10v8M8 14v8h11" />}
+                  </svg>
+                  <h3>{title}</h3>
+                  <p>{description}</p>
+                  <span>{service} <span aria-hidden="true">↗</span></span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+        <Services />
+        <BookingExample />
         <section className="studio-wrap studio-section studio-split studio-introduction" aria-labelledby="team-heading" data-studio-reveal>
           <div className="studio-team-copy">
             <h2 id="team-heading">Technology should make your day easier</h2>
@@ -70,27 +114,12 @@ export default function Home() {
             </figcaption>
           </figure>
         </section>
-        <Services />
-        <BookingExample />
-        <section className="studio-problems" aria-labelledby="problems-heading">
-          <div className="studio-wrap studio-section studio-split">
-            <h2 id="problems-heading">Start with what’s getting in the way</h2>
-            <ul className="studio-problem-list" data-studio-reveal>
-              {problems.map(([problem, service, to]) => (
-                <li key={to}>
-                  <p>{problem}</p>
-                  <Link className="studio-link" to={to}>{service} <span aria-hidden="true">↗</span></Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
         <section className="studio-team" aria-labelledby="process-heading">
           <div className="studio-wrap studio-section studio-split">
             <div className="studio-team-copy" data-studio-reveal>
               <h2 id="process-heading">From the first call to launch</h2>
               <p>You’ll know what’s being built, when you can review it, and how to manage it afterwards.</p>
-              <Link className="studio-link" to="/about">How we work with clients <span aria-hidden="true">↗</span></Link>
+              <Link className="studio-link" to="/how-we-work">Follow a project from start to finish <span aria-hidden="true">↗</span></Link>
             </div>
             <ol className="studio-workflow" data-studio-reveal>
               {steps.map(([title, description]) => <li key={title}><strong>{title}</strong> {description}</li>)}
@@ -106,6 +135,22 @@ export default function Home() {
           <dl className="studio-tool-list" data-studio-reveal>
             {technologies.map(([group, tools]) => <div key={group}><dt>{group}</dt><dd>{tools}</dd></div>)}
           </dl>
+        </section>
+        <section className="studio-planning" aria-labelledby="planning-heading">
+          <div className="studio-wrap studio-section" data-studio-reveal>
+            <div className="studio-section-head">
+              <h2 id="planning-heading">Decisions before you build</h2>
+              <Link className="studio-link" to="/how-we-work">Prepare your brief <span aria-hidden="true">↗</span></Link>
+            </div>
+            <div className="studio-planning-grid">
+              {planningGuides.map(([title, description, slug]) => (
+                <article key={slug}>
+                  <h3><Link to={'/compare/' + slug}>{title} <span aria-hidden="true">↗</span></Link></h3>
+                  <p>{description}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </section>
         <FAQ />
       </main>

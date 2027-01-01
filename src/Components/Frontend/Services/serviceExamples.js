@@ -1,5 +1,41 @@
 // Illustrative briefs for visitors comparing services, separate from client case studies.
 const serviceExamples = {
+  'ecommerce-development': {
+    title: 'A Friday order for Saturday collection',
+    situation: 'A bakery takes weekend orders by message. Someone can select a cake for tomorrow even when the kitchen has already filled its last collection slot.',
+    approach: 'We’d ask the bakery to show us a busy Saturday. Which cakes need advance notice? Can two small orders share a slot? The answers shape a calendar customers see before completing the order.',
+    decision: 'The kitchen needs a quick way to close a date. A simple capacity field may be enough before considering a separate scheduling system.',
+    checks: [
+      'If the last slot fills while someone is shopping, can they pick a new date without losing the basket?',
+      'Does the order email include the branch and collection window?',
+      'Can staff see tomorrow’s orders in collection order?',
+    ],
+    handover: 'A sample order for each collection method, a short guide to blocking dates and a list of the settings that control the calendar.',
+  },
+  'website-redesign': {
+    title: 'When the best entrance is an old guide',
+    situation: 'People looking for help with a repair land on a useful article from years ago. The article still answers their question, but its contact link points to a department that has since closed.',
+    approach: 'We’d keep the guide at its familiar address, check the advice with the repair team and add a clear route to the right service. We’d also check whether other guides share the same outdated link.',
+    decision: 'If updating the article and the shared navigation solves the problem, the rest of the site can wait. We can watch how readers use the revised page before changing every template.',
+    checks: [
+      'Can a reader reach the right repair team from the guide on a phone?',
+      'Do saved links and linked manuals still open?',
+      'Can an editor update the department contact in one place?',
+    ],
+    handover: 'A content map, a tested article template and a list of remaining pages ordered by how often customers depend on them.',
+  },
+  'website-maintenance': {
+    title: 'The form works, but the inbox is empty',
+    situation: 'A manager notices a quiet week. The contact page still shows a thank-you message. A customer calls to ask why nobody has replied.',
+    approach: 'We’d send a clearly marked test message and follow it through the form record, the mail service and the receiving inbox. That helps distinguish a failed submission from a delivery or filtering problem.',
+    decision: 'If the enquiry was saved, a member of your team can review missed requests while we fix delivery. We’d agree who checks that queue and how to avoid answering anyone twice.',
+    checks: [
+      'Does a failed submission give the visitor a useful next step?',
+      'Does the right person receive a test from each form?',
+      'Who notices if the connection fails again?',
+    ],
+    handover: 'A record of the cause and fix, a repeatable delivery check and a fallback procedure for the person responsible for enquiries.',
+  },
   'wordpress-development': {
     title: 'An online store that’s easy to keep current',
     situation: 'Imagine you sell furniture in several finishes. A popular table sells out in oak, but walnut is still available. Your team needs to change one option without taking the whole product offline or calling a developer.',

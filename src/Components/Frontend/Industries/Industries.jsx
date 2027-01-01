@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
-import PageIntro from '../../PageIntro';
+import PageIntro, { PageGuide } from '../../PageIntro';
 import Footer from '../../Footer';
 
 const industries = [
@@ -34,6 +34,17 @@ export default function Industries() {
           </Link>
         ))}
       </nav>
+      <div className="page-guide-band">
+        <PageGuide id="starting-point" title="Which guide fits your business?"
+          intro="A single business can have several audiences. A furniture maker might sell standard shelves online and take enquiries for fitted kitchens. Follow the task you want to improve first."
+          items={[
+            ['When customers need to choose', 'Start with the online store or property agency guides. Both look at how people narrow down a list, check what’s available and keep a choice when they come back.'],
+            ['When someone needs a time or place', 'The restaurant and practice guides cover choosing a branch, getting directions and telling an appointment request from a confirmed booking.'],
+            ['When your team needs more context', 'The construction and small business guides show how to gather enough detail for a useful reply without making a customer complete a lengthy form.'],
+          ]}>
+          <Link to="/contact">Describe a different workflow ↗</Link>
+        </PageGuide>
+      </div>
       <Footer />
     </main>
   );

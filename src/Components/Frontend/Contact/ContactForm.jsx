@@ -6,6 +6,9 @@ import { faSpinner, faCheckCircle, faExclamationCircle, faPaperPlane } from '@fo
 const FORMSPREE_ENDPOINT = "https://formspree.io/f/xpqgpzdq"
 const emptyForm = { from_name: '', from_email: '', company: '', phone: '', service: '', message: '' }
 const serviceOptions = {
+  'ecommerce-development': 'web-development',
+  'website-redesign': 'web-development',
+  'website-maintenance': 'web-development',
   'wordpress-development': 'web-development',
   'react-development': 'web-development',
   'seo-services': 'seo',

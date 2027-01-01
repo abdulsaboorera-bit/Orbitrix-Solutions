@@ -92,6 +92,8 @@
   margin-bottom: 0;
 }
 
+.service-guide #tools p { max-width: 76ch; }
+
 .service-guide-tags {
   list-style: none;
   display: flex;
@@ -179,3 +181,7 @@
     grid-template-columns: 1fr;
   }
 }
+
+.automation-cases { margin-top: 20px; }
+.automation-cases img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-radius: 6px; margin-bottom: 14px; }
+#search-performance, #automation-workflows { scroll-margin-top: 96px; }

@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import PageIntro from '../../PageIntro';
+import PageIntro, { PageGuide } from '../../PageIntro';
 import { Link } from 'react-router-dom';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
@@ -90,8 +90,8 @@ const ApplyPage = () => {
     if (!formData.cv && !formData.cvLink.trim()) {
       newErrors.cv = 'Please upload your CV or paste a link.';
     }
-    if (formData.cvLink.trim() && !showLargeFileMsg) {
-      // If user typed a link and no large file warning, clear cv error
+    if (showLargeFileMsg && !/^https?:\/\/\S+$/i.test(formData.cvLink.trim())) {
+      newErrors.cvLink = 'Add a sharing link for files over 200 KB or choose a smaller file.';
     }
     return newErrors;
   };
@@ -177,7 +177,7 @@ const ApplyPage = () => {
       <Breadcrumbs />
 
       {/* Hero */}
-      <PageIntro label="Careers" title={`Apply for ${formData.position}`} description="Use the form below to share your experience with Orbitrix Solutions." />
+      <PageIntro label="Careers" title={`Apply for ${formData.position}`} description="Choose a role, attach your CV and tell us about a piece of work you know well. A short note about your contribution helps us understand what you’d like to do next." />
 
       {/* Application Form */}
       <section className="careers-section careers-form-section">
@@ -308,7 +308,7 @@ const ApplyPage = () => {
                         <>
                           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                           <span>Click to upload your CV or drag and drop</span>
-                          <span className="careers-file-hint">PDF, DOC, or DOCX (Max 5MB)</span>
+                          <span className="careers-file-hint">PDF, DOC or DOCX up to 5 MB. Files over 200 KB need a sharing link.</span>
                         </>
                       )}
                     </div>
@@ -356,7 +356,7 @@ const ApplyPage = () => {
                     id="coverLetter"
                     name="coverLetter"
                     rows="5"
-                    placeholder="Tell us why you would be a great fit for this role and Orbitrix Solutions..."
+                    placeholder="What were you asked to do? What did you change, and how did you check it worked?"
                     value={formData.coverLetter}
                     onChange={handleChange}
                   ></textarea>
@@ -429,6 +429,18 @@ const ApplyPage = () => {
         </div>
       </section>
 
+      {submitStatus !== 'success' && (
+        <PageGuide id="application-guidance" title="Choosing a work sample"
+          intro="If you’d like to share an example, put a link in your message and point us to the part you worked on. A personal or coursework project can show how you think, too."
+          items={[
+            ['Design and development', 'Pick one screen or interaction and explain a decision you made. For example, show how a form works on a small phone and what happens when someone leaves a field empty.'],
+            ['Writing, search and marketing', 'Tell us who the piece was for and what you wanted the reader to do next. One early draft with a short explanation of your edits can be useful alongside the finished work.'],
+            ['Project management', 'Describe a moment when priorities changed. How did you decide what to move, communicate the decision and check that everyone understood the new plan?'],
+            ['Before sharing', 'Check links in a signed-out browser and only include work you have permission to share. You can describe a confidential project in general terms and leave out names or private details.'],
+          ]}>
+          <Link to="/careers">Back to careers ↗</Link>
+        </PageGuide>
+      )}
       <Footer />
     </main>
   );

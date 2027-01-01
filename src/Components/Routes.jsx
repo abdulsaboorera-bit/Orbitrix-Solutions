@@ -3,6 +3,7 @@ import { Routes as RouterRoutes, Route, Navigate } from 'react-router-dom';
 
 import Home from './Frontend/Home';
 const About = lazy(() => import('./Frontend/About'));
+const HowWeWork = lazy(() => import('./Frontend/About/HowWeWork'));
 const Ceo = lazy(() => import('./Frontend/About/Ceo'));
 const Services = lazy(() => import('./Frontend/Services'));
 const ServiceDetail = lazy(() => import('./Frontend/Services/ServiceDetail'));
@@ -48,6 +49,7 @@ const AppRoutes = () => {
         <RouterRoutes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
+          <Route path="/how-we-work" element={<HowWeWork />} />
           <Route path="/about/ceo" element={<Ceo />} />
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />

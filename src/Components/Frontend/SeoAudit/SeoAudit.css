@@ -154,31 +154,6 @@
   font-size: 0.95rem;
 }
 
-.seo-audit-loading-steps {
-  display: flex;
-  justify-content: center;
-  gap: 32px;
-  margin-top: 24px;
-}
-
-.seo-audit-loading-step {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: var(--orbit-muted-faint);
-  transition: color 0.3s ease;
-}
-
-.seo-audit-loading-step.active {
-  color: var(--orbit-teal);
-  font-weight: 600;
-}
-
-.seo-audit-loading-step.done {
-  color: #1aa356;
-}
-
 /* Results */
 .seo-audit-results {
   padding: 48px 6% 60px;
@@ -204,7 +179,7 @@
 /* Score Grid */
 .seo-audit-score-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 20px;
   margin-bottom: 40px;
 }
@@ -442,7 +417,7 @@
 /* Responsive */
 @media (max-width: 992px) {
   .seo-audit-score-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -455,11 +430,6 @@
   }
   .seo-audit-score-grid {
     grid-template-columns: repeat(2, 1fr);
-  }
-  .seo-audit-loading-steps {
-    flex-direction: column;
-    gap: 12px;
-    align-items: center;
   }
   .seo-audit-cta-card {
     padding: 36px 24px;
@@ -483,4 +453,15 @@
   font-size: 0.92rem;
   margin-top: 12px;
   text-align: center;
+}
+
+.seo-audit-page { overflow-wrap: anywhere; }
+.seo-audit-input { width: 100%; min-width: 0; }
+.seo-audit-form small { color: var(--orbit-muted-strong); line-height: 1.5; }
+.seo-audit-form-wrapper p[role] { margin: 16px auto 0; }
+.seo-audit-form button:disabled { opacity: .75; cursor: wait; }
+.seo-audit-results > button { margin-top: 20px; }
+.seo-audit-cta-card .seo-audit-form { max-width: 400px; margin-inline: auto; }
+@media (max-width: 440px) {
+  .seo-audit-score-grid { grid-template-columns: minmax(0,1fr); }
 }

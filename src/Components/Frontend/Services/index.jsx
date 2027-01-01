@@ -16,7 +16,7 @@ const servicesSchema = {
   "name": "Orbitrix Solutions",
   "description": "Professional web development, SEO, AI automation, and digital marketing services for businesses in the USA, Canada, UK, Germany, and beyond.",
   "url": "https://orbitrixsolutions.com/services",
-  "serviceType": ["Web Development", "SEO Services", "AI Automation", "n8n Automation", "Digital Marketing", "Social Media Account Management"],
+  "serviceType": ["Web Development", "E-commerce Development", "Website Redesign", "Website Maintenance", "SEO Services", "AI Automation", "n8n Automation", "Digital Marketing", "Social Media Account Management"],
   "areaServed": [
     "United States", "Canada", "United Kingdom", "Germany", "Netherlands"
   ],
@@ -56,7 +56,7 @@ const Services = () => {
           ['Visitors arrive but rarely get in touch', 'Try the main action on a phone. Does the page answer questions about availability and next steps? Is a mandatory form field getting in the way? Fix those points before sending more visitors to the same page. If visits have fallen, review search visibility first.'],
           ['Your staff keep retyping information', 'Follow one inquiry from the inbox to the last system someone updates. A fixed set of steps usually calls for a simple integration. If people need to read and sort free-form messages, an AI assistant may be useful alongside staff review.'],
         ]}>
-        <Link to="/contact">Talk through the options ↗</Link>
+        <Link to="/how-we-work">See how a project takes shape ↗</Link>
       </PageGuide>
       <WhyChooseUs />
       <Industries />

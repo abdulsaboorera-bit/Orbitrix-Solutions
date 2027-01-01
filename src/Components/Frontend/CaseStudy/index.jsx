@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import {
@@ -11,73 +11,39 @@ import {
   faUser,
   faIndustry,
   faClipboardList,
-  faChartLine,
 } from '@fortawesome/free-solid-svg-icons';
 import { faLinkedin, faFacebook } from '@fortawesome/free-brands-svg-icons';
 import PageIntro, { PageSections } from '../../PageIntro';
 import SEO from '../../SEO';
 import Breadcrumbs from '../../Breadcrumbs';
 import Footer from '../../Footer';
-import AIAutomation from './AIAutomation';
-import AIVoiceAgent from './AIVoiceAgent';
-import AIChatbot from './AIChatbot';
-import AIEmailAutomation from './AIEmailAutomation';
-import AIBlogPublisher from './AIBlogPublisher';
-import AISocialMediaPoster from './AISocialMediaPoster';
+import CaseStudyGallery from './CaseStudyGallery';
+import { hasCaseStudyGallery } from './caseStudyCaptures';
+import SearchPerformance from '../Services/SearchPerformance';
 import { getProjectBySlug, getRelatedProjects, getAdjacentProjects } from '../../../Data/projects';
+import planningNotes from './planningNotes';
 import './index.css';
-import './AIAutomation.css';
-
-const AI_AUTOMATION_SLUGS = [
-  'ai-automation-suite',
-  'ai-voice-agent-salon',
-  'ai-whatsapp-chatbot',
-  'ai-email-autoresponder',
-  'ai-blog-autopublisher',
-  'ai-social-media-poster',
-];
-
-const AnimatedBar = ({ value, displayValue, label, delay }) => {
-  const barRef = useRef(null);
-  const [isVisible, setIsVisible] = useState(false);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.2 }
-    );
-    if (barRef.current) observer.observe(barRef.current);
-    return () => observer.disconnect();
-  }, []);
-
-  return (
-    <div className="cs-chart-bar-wrap" ref={barRef} style={{ transitionDelay: `${delay}ms` }}>
-      <div className="cs-chart-bar-label">{label}</div>
-      <div className="cs-chart-bar-track">
-        <div
-          className={`cs-chart-bar-fill ${isVisible ? 'animate' : ''}`}
-          style={{ '--bar-width': `${value}%`, transitionDelay: `${delay}ms` }}
-        >
-          <span className="cs-chart-bar-value">{displayValue}</span>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 const CaseStudy = () => {
   const { slug } = useParams();
   const project = getProjectBySlug(slug);
+  const notes = planningNotes[slug];
 
   if (!project) {
     return <Navigate to="/projects" replace />;
   }
 
+  const isSearch = project.category === 'seo';
+  const showResults = project.category === 'website-development';
+  const hasScreens = hasCaseStudyGallery(slug);
+  const sections = [
+    ['cs-challenge', 'The brief'],
+    ['cs-solution', 'What we built'],
+    ...(hasScreens ? [['cs-screens', 'Screenshots']] : []),
+    ...(isSearch ? [['cs-search', 'Search reports']] : []),
+    ...(showResults ? [['cs-results', 'Results']] : []),
+    ['cs-deliverables', 'Deliverables'],
+    ...(notes ? [['cs-planning', 'Planning notes']] : []),
+  ];
   const related = getRelatedProjects(slug, 3);
   const { prev, next } = getAdjacentProjects(slug);
 
@@ -122,15 +88,15 @@ const CaseStudy = () => {
       <article className="case-study-page" aria-label={`Case study: ${project.name}`}>
         <PageIntro label={project.categoryLabel} title={project.name} description={project.shortDescription}>
           <div className="page-intro-actions">
-            {project.url && project.url !== '#' && (
-              <a href={project.url} target="_blank" rel="noreferrer" className="page-intro-primary">
-                Visit the live site <span aria-hidden="true">&#8599;</span>
+            {(hasScreens || isSearch) && (
+              <a className="page-intro-primary" href={hasScreens ? '#cs-screens' : '#cs-search'}>
+                {hasScreens ? 'See screenshots' : 'See search reports'} <span aria-hidden="true">↓</span>
               </a>
             )}
-            <Link to="/projects" className="page-intro-secondary">All projects</Link>
+            <Link to="/projects" className="page-intro-secondary">All case studies</Link>
           </div>
         </PageIntro>
-        <PageSections items={[['cs-challenge', 'The brief'], ['cs-solution', 'What we built'], ['cs-results', 'Results'], ['cs-deliverables', 'Deliverables']]} />
+        <PageSections items={sections} />
 
         <div className="cs-container">
           {/* Project Meta Bar */}
@@ -165,20 +131,6 @@ const CaseStudy = () => {
             </div>
           </div>
 
-          {project.heroImage && !AI_AUTOMATION_SLUGS.includes(project.slug) && (
-            <figure className="cs-project-preview">
-              <img src={project.heroImage} alt={`${project.name} project preview`} loading="lazy" decoding="async" />
-            </figure>
-          )}
-
-          {/* AI Automation Visualization — right after meta bar */}
-          {project.slug === 'ai-automation-suite' && <AIAutomation />}
-          {project.slug === 'ai-voice-agent-salon' && <AIVoiceAgent />}
-          {project.slug === 'ai-whatsapp-chatbot' && <AIChatbot />}
-          {project.slug === 'ai-email-autoresponder' && <AIEmailAutomation />}
-          {project.slug === 'ai-blog-autopublisher' && <AIBlogPublisher />}
-          {project.slug === 'ai-social-media-poster' && <AISocialMediaPoster />}
-
           {/* Challenge */}
           <section className="cs-section reveal-left" aria-labelledby="cs-challenge">
             <div className="cs-section-header">
@@ -206,66 +158,23 @@ const CaseStudy = () => {
             <p className="cs-section-text">{project.solution}</p>
           </section>
 
-          {/* Results */}
-          <section className="cs-results reveal-scale" aria-labelledby="cs-results">
-            <div className="cs-section-header">
-              <span className="cs-section-number">04</span>
-              <h2 id="cs-results">What changed</h2>
-            </div>
-            <div className="cs-results-grid">
-              {project.results.map((result, idx) => (
-                <div key={idx} className="cs-result-card">
-                  <span className="cs-result-metric">{result.metric}</span>
-                  <span className="cs-result-label">{result.label}</span>
-                </div>
-              ))}
-            </div>
-          </section>
+          {hasScreens && <CaseStudyGallery key={slug} project={project} />}
 
-          {/* Animated Chart */}
-          {project.chartData && (
-            <section className="cs-chart-section reveal-blur" aria-labelledby="cs-chart">
-              <div className="cs-section-header">
-                <FontAwesomeIcon icon={faChartLine} className="cs-section-icon" />
-                <h2 id="cs-chart">{project.chartTitle}</h2>
-              </div>
-              <div className="cs-chart-container">
-                {project.chartData.map((item, idx) => (
-                  <AnimatedBar
-                    key={item.label}
-                    value={item.value}
-                    displayValue={item.displayValue}
-                    label={item.label}
-                    delay={idx * 100}
-                  />
-                ))}
-                <div className="cs-chart-y-label">{project.chartMetric}</div>
-              </div>
+          {isSearch && (
+            <section id="cs-search" className="cs-search" aria-labelledby="search-performance-title">
+              <SearchPerformance />
+              <p className="cs-search-note">These supplied reports illustrate how we read search performance. The property names were omitted from the screenshots.</p>
             </section>
           )}
 
-          {/* Key Highlights Before/After */}
-          {project.keyHighlights && (
-            <section className="cs-highlights-section cs-section-alt reveal-scale" aria-labelledby="cs-highlights">
-              <div className="cs-section-header">
-                <span className="cs-section-number">05</span>
-                <h2 id="cs-highlights">Key Improvements</h2>
-              </div>
-              <div className="cs-highlights-grid">
-                {project.keyHighlights.map((item, idx) => (
-                  <div key={idx} className="cs-highlight-card">
-                    <span className="cs-highlight-label">{item.label}</span>
-                    <div className="cs-highlight-comparison">
-                      <div className="cs-highlight-before">
-                        <span className="cs-highlight-tag">Before</span>
-                        <span className="cs-highlight-value">{item.before}{item.unit}</span>
-                      </div>
-                      <FontAwesomeIcon icon={faArrowRight} className="cs-highlight-arrow" />
-                      <div className="cs-highlight-after">
-                        <span className="cs-highlight-tag">After</span>
-                        <span className="cs-highlight-value">{item.after}{item.unit}</span>
-                      </div>
-                    </div>
+          {showResults && (
+            <section className="cs-results reveal-scale" aria-labelledby="cs-results">
+              <div className="cs-section-header"><h2 id="cs-results">What changed</h2></div>
+              <div className="cs-results-grid">
+                {project.results.map(({ metric, label }) => (
+                  <div key={label} className="cs-result-card">
+                    <span className="cs-result-metric">{metric}</span>
+                    <span className="cs-result-label">{label}</span>
                   </div>
                 ))}
               </div>
@@ -302,7 +211,7 @@ const CaseStudy = () => {
           </section>
 
           {/* Testimonial */}
-          {project.testimonial && (
+          {showResults && project.testimonial && (
             <section className="cs-testimonial reveal-scale" aria-label="Client testimonial">
               <div className="cs-quote-icon">&ldquo;</div>
               <blockquote className="cs-testimonial-quote">
@@ -312,6 +221,21 @@ const CaseStudy = () => {
                 <strong>{project.testimonial.author}</strong>
                 <span>{project.testimonial.role}</span>
               </div>
+            </section>
+          )}
+
+          {notes && (
+            <section id="cs-planning" className="cs-planning" aria-labelledby="cs-planning-title">
+              <p className="cs-planning-label">Planning something similar?</p>
+              <h2 id="cs-planning-title">{notes.title}</h2>
+              <p>{notes.context}</p>
+              {notes.checks.map(([title, detail]) => (
+                <div key={title}>
+                  <h3>{title}</h3>
+                  <p>{detail}</p>
+                </div>
+              ))}
+              <Link to={'/services/' + notes.link[0]}>{notes.link[1]} <span aria-hidden="true">↗</span></Link>
             </section>
           )}
 
@@ -361,7 +285,7 @@ const CaseStudy = () => {
             </Link>
           </nav>
 
-          {/* Related Projects */}
+          {/* Related case studies */}
           {related.length > 0 && (
             <section className="cs-related reveal-scale" aria-labelledby="cs-related-heading">
               <h2 id="cs-related-heading">Related Projects</h2>
@@ -370,7 +294,7 @@ const CaseStudy = () => {
                   <Link to={`/projects/${rel.slug}`} key={rel.slug} className="cs-related-card">
                     <div className="cs-related-thumb">
                       {rel.thumb ? (
-                        <img src={rel.thumb} alt={`${rel.name} preview`} loading="lazy" width="800" height="380" decoding="async" />
+                        <img src={rel.thumb} alt="" loading="lazy" width="800" height="380" decoding="async" />
                       ) : (
                         <div style={{ width: '100%', height: '100%', background: '#0b5c61', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontWeight: 700, fontSize: '0.95rem' }}>
                           {rel.name}
@@ -391,7 +315,7 @@ const CaseStudy = () => {
             </section>
           )}
 
-          {/* Back to Projects */}
+          {/* All case studies */}
           <div className="cs-back reveal-blur">
             <Link to="/projects" className="cs-back-link">
               <FontAwesomeIcon icon={faArrowLeft} />

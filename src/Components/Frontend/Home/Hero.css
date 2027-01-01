@@ -1,0 +1,103 @@
+.hero-solutions {
+  min-width: 0;
+  color: #eaf9f3;
+  background: #103b37;
+  border: 1px solid #45736c;
+  border-radius: 16px;
+  box-shadow: 10px 14px 0 #092521;
+  padding: clamp(12px, 2vw, 24px);
+}
+
+.hero-solutions-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin-bottom: 12px;
+}
+.hero-solutions-title { font-size: .91rem; font-weight: 700; }
+.hero-solutions-views { display: flex; flex-wrap: wrap; gap: 3px; margin: 0; padding: 0; border: 0; }
+.hero-solutions-views label { position: relative; cursor: pointer; }
+.hero-solutions-views input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hero-solutions-views label span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  padding-inline: 8px;
+  color: #dbefe9;
+  font-size: .8rem;
+  font-weight: 650;
+  border-radius: 5px;
+}
+.hero-solutions-views input:checked + span { background: #a3e5d7; color: #102f2d; }
+.hero-solutions-views input:focus-visible + span { outline: 2px solid #b5f4e5; outline-offset: 2px; }
+.hero-solutions-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  align-content: start;
+  gap: 9px;
+  min-height: 318px;
+}
+.hero-solutions-panel:not([data-view='overview']) { grid-template-columns: minmax(0, 1fr); }
+.hero-visual-block {
+  min-width: 0;
+  padding: clamp(9px, 1.45vw, 18px);
+  border: 1px solid #416d66;
+  border-radius: 8px;
+  background: #12302d;
+}
+.studio-home .hero-visual-block h2 { margin-bottom: 4px; font-size: clamp(.97rem, 1.6vw, 1.26rem); letter-spacing: -.018em; }
+.hero-visual-block p, .hero-chart-axis { color: #c1e1d9; font-size: .83rem; }
+.hero-growth svg { display: block; width: 100%; height: 105px; margin: 14px 0 4px; overflow: visible; }
+[data-view='growth'] .hero-growth svg { height: 164px; }
+.hero-chart-grid { stroke: #41665f; fill: none; vector-effect: non-scaling-stroke; }
+.hero-chart-area { fill: #295851; }
+.hero-chart-line { stroke: #a3e5d7; stroke-width: 2; fill: none; vector-effect: non-scaling-stroke; }
+.hero-chart-axis { display: flex; justify-content: space-between; gap: 5px; }
+.hero-channels svg { display: block; width: min(100%, 97px); margin-inline: auto; }
+.hero-channels ul { display: flex; gap: 1px 8px; justify-content: center; list-style: none; padding: 0; margin: 0; flex-wrap: wrap; }
+.hero-channels li { display: inline-flex; align-items: center; gap: 3px; color: #c1e1d9; font-size: .73rem; white-space: nowrap; }
+.hero-channels li::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: #a3e5d7; }
+.hero-channels li:nth-child(2)::before { background: #68b6ae; }
+.hero-channels li:nth-child(3)::before { background: #58827c; }
+.hero-workflow { grid-column: 1 / -1; }
+.hero-workflow ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  padding: 0;
+  list-style: none;
+  margin: 10px 0 0;
+}
+.hero-workflow li { display: flex; align-items: center; gap: 6px; font-size: .83rem; font-weight: 650; }
+.hero-flow-icon {
+  display: grid;
+  flex: 0 0 25px;
+  height: 25px;
+  border-radius: 50%;
+  place-items: center;
+  background: #285950;
+  color: #d5f6ef;
+}
+[data-view='automation'] .hero-workflow ol { margin-block: 18px; }
+[data-view='automation'] .hero-workflow li {
+  flex-direction: column;
+  align-items: start;
+  min-height: 90px;
+  padding: 8px;
+  border: 1px solid #416d66;
+  border-radius: 7px;
+}
+[data-view='automation'] .hero-flow-icon { flex-basis: auto; width: 32px; height: 32px; }
+.hero-visual-block a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #b5f4e5; font-weight: 650; text-decoration: underline; text-underline-offset: .18em; }
+@media (max-width: 390px) {
+  .hero-workflow li { flex-direction: column; align-items: start; }
+  .hero-flow-icon { flex-basis: auto; width: 25px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-solutions { animation: hero-solutions-enter .5s ease-out both; }
+  .hero-chart-line { stroke-dasharray: 1; animation: hero-chart-draw .95s ease-out both; }
+}
+@keyframes hero-solutions-enter { from { opacity: .45; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes hero-chart-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }

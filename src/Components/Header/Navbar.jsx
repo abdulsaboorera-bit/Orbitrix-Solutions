@@ -7,8 +7,8 @@ const menus = {
     heading: 'What do you need help with?',
     featured: ['/services', 'Explore all services'],
     groups: [
-      ['Web development', ['/services/wordpress-development', 'WordPress & online stores'], ['/services/react-development', 'React & web applications']],
-      ['Search visibility', ['/services/seo-services', 'Search engine optimization'], ['/free-seo-audit', 'Free SEO audit']],
+      ['Web development', ['/services/wordpress-development', 'WordPress websites'], ['/services/react-development', 'React & web applications'], ['/services/ecommerce-development', 'E-commerce stores']],
+      ['Site improvements', ['/services/website-redesign', 'Website redesign'], ['/services/website-maintenance', 'Maintenance & support'], ['/services/seo-services', 'Search engine optimization']],
       ['Marketing', ['/services/digital-marketing', 'Digital marketing'], ['/services/ai-ads-marketing', 'Paid advertising'], ['/services/social-media-account-management', 'Social media management']],
       ['Automation', ['/services/ai-automation-services', 'AI assistants & chatbots'], ['/services/n8n-automation', 'n8n workflows']],
     ],
@@ -18,15 +18,15 @@ const menus = {
     featured: ['/about', 'About us'],
     groups: [
       ['People', ['/about/ceo', 'Meet the founder'], ['/careers', 'Careers'], ['/partners', 'Partner with us']],
-      ['Approach', ['/testimonials', 'Client feedback'], ['/industries', 'Industries'], ['/locations', 'Where we work']],
+      ['Approach', ['/how-we-work', 'How we work'], ['/testimonials', 'Client feedback'], ['/industries', 'Industries'], ['/locations', 'Where we work']],
     ],
   },
   Resources: {
     heading: 'Plan your next project',
     featured: ['/tools', 'All free tools'],
     groups: [
-      ['Learn', ['/blog', 'Articles & guides'], ['/webinars', 'Webinars']],
-      ['Plan & test', ['/tools/speed-test', 'Website speed test'], ['/tools/meta-tag-generator', 'Meta tag generator']],
+      ['Learn', ['/compare/wordpress-vs-react', 'WordPress or React?'], ['/compare/wix-vs-custom-website', 'Wix or a custom site?'], ['/compare/in-house-vs-agency', 'In-house or agency?'], ['/blog', 'Articles & guides'], ['/webinars', 'Webinars']],
+      ['Plan & test', ['/free-seo-audit', 'Free SEO audit'], ['/tools/speed-test', 'Website speed test'], ['/tools/meta-tag-generator', 'Meta tag generator']],
     ],
   },
 };

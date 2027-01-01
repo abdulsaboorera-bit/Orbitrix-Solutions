@@ -344,3 +344,5 @@
     padding: 40px 4%;
   }
 }
+
+.location-cities > p { color: var(--orbit-muted-strong); margin-bottom: 16px; line-height: 1.6; }

@@ -11,6 +11,7 @@ const services = [
     examples: ['New websites and redesigns', 'Booking flows and customer portals', 'Performance and mobile improvements'],
     links: [
       { label: 'WordPress', to: '/services/wordpress-development' },
+      { label: 'Online stores', to: '/services/ecommerce-development' },
       { label: 'React', to: '/services/react-development' },
     ],
   },
