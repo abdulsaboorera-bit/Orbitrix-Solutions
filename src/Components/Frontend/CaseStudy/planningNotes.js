@@ -62,15 +62,6 @@ const planningNotes = {
     ],
     link: ['react-development', 'Designing a booking application'],
   },
-  'fonalize-seo-campaign': {
-    title: 'Reading a change in product search traffic',
-    context: 'Search traffic can shift when a popular model goes out of stock, a category is renamed or an article starts appearing for a new question. Separate those changes before judging whether a page edit helped.',
-    checks: [
-      ['Group similar searches', 'Compare people looking for a particular model with those researching how refurbished phones are graded. Each group needs a different landing page and a different next action.'],
-      ['Keep a change log', 'Record edits, redirects and stock changes alongside search and enquiry trends. Revisit comparable periods and flag other explanations before attributing a change to the campaign.'],
-    ],
-    link: ['seo-services', 'Planning a search review'],
-  },
   'ai-automation-suite': {
     title: 'Choosing a first workflow to test',
     context: 'A demonstration can show how several tools fit together. For a live pilot, start with a small, repeatable task where someone can check the output before it affects a customer.',

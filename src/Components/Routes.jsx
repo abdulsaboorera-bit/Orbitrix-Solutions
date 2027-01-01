@@ -54,6 +54,7 @@ const AppRoutes = () => {
           <Route path="/services" element={<Services />} />
           <Route path="/services/:slug" element={<ServiceDetail />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/fonalize-seo-campaign" element={<Navigate to="/projects?category=seo" replace />} />
           <Route path="/projects/:slug" element={<CaseStudy />} />
           <Route path="/blog" element={<BlogList />} />
           <Route path="/blog/:slug" element={<BlogArticle />} />

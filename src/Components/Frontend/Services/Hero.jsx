@@ -56,7 +56,7 @@ const Hero = () => {
 
         <nav className="services-hero-trust" aria-label="Examples of our work">
           <Link className="trust-item" to="/projects/prime-safari-dubai">Tour booking website</Link>
-          <Link className="trust-item" to="/projects/fonalize-seo-campaign">Search campaign</Link>
+          <Link className="trust-item" to="/projects?category=seo">Search Console reports</Link>
           <Link className="trust-item" to="/projects/ai-voice-agent-salon">Appointment automation</Link>
         </nav>
       </div>

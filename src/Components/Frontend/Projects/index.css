@@ -41,3 +41,18 @@
 .work-card:is(:hover, :focus-visible) .work-card-action { text-decoration: underline; text-underline-offset: .2em; }
 @media (min-width: 881px) { .work-list li:nth-child(even) .work-card-media { order: 1; } }
 @media (max-width: 880px) { .work-card { grid-template-columns: minmax(0, 1fr); } }
+
+.work-reports { display: grid; gap: clamp(16px, 3vw, 32px); }
+.work-reports figure {
+  margin: 0;
+  padding: clamp(10px, 3vw, 26px);
+  border: 1px solid color-mix(in srgb, var(--orbit-ink) 19%, transparent);
+  border-radius: 14px;
+  background: var(--orbit-white);
+}
+.work-reports figcaption { margin-bottom: 12px; }
+.work-reports h2 { margin: 0 0 5px; font-size: clamp(1.15rem, 2.4vw, 1.75rem); }
+.work-reports p { margin: 0; color: var(--orbit-muted-strong); }
+.work-reports a { display: block; cursor: zoom-in; border-radius: 8px; overflow: hidden; }
+.work-reports a:focus-visible { outline: 2px solid var(--orbit-teal-strong); outline-offset: 4px; }
+.work-reports img { display: block; width: 100%; height: auto; }

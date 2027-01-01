@@ -19,7 +19,6 @@ import Breadcrumbs from '../../Breadcrumbs';
 import Footer from '../../Footer';
 import CaseStudyGallery from './CaseStudyGallery';
 import { hasCaseStudyGallery } from './caseStudyCaptures';
-import SearchPerformance from '../Services/SearchPerformance';
 import { getProjectBySlug, getRelatedProjects, getAdjacentProjects } from '../../../Data/projects';
 import planningNotes from './planningNotes';
 import './index.css';
@@ -32,14 +31,12 @@ const CaseStudy = () => {
     return <Navigate to="/projects" replace />;
   }
 
-  const isSearch = project.category === 'seo';
   const showResults = project.category === 'website-development';
   const hasScreens = hasCaseStudyGallery(slug);
   const sections = [
     ['cs-challenge', 'The brief'],
     ['cs-solution', 'What we built'],
     ...(hasScreens ? [['cs-screens', 'Screenshots']] : []),
-    ...(isSearch ? [['cs-search', 'Search reports']] : []),
     ...(showResults ? [['cs-results', 'Results']] : []),
     ['cs-deliverables', 'Deliverables'],
     ...(notes ? [['cs-planning', 'Planning notes']] : []),
@@ -88,9 +85,9 @@ const CaseStudy = () => {
       <article className="case-study-page" aria-label={`Case study: ${project.name}`}>
         <PageIntro label={project.categoryLabel} title={project.name} description={project.shortDescription}>
           <div className="page-intro-actions">
-            {(hasScreens || isSearch) && (
-              <a className="page-intro-primary" href={hasScreens ? '#cs-screens' : '#cs-search'}>
-                {hasScreens ? 'See screenshots' : 'See search reports'} <span aria-hidden="true">↓</span>
+            {hasScreens && (
+              <a className="page-intro-primary" href="#cs-screens">
+                See screenshots <span aria-hidden="true">↓</span>
               </a>
             )}
             <Link to="/projects" className="page-intro-secondary">All case studies</Link>
@@ -159,13 +156,6 @@ const CaseStudy = () => {
           </section>
 
           {hasScreens && <CaseStudyGallery key={slug} project={project} />}
-
-          {isSearch && (
-            <section id="cs-search" className="cs-search" aria-labelledby="search-performance-title">
-              <SearchPerformance />
-              <p className="cs-search-note">These supplied reports illustrate how we read search performance. The property names were omitted from the screenshots.</p>
-            </section>
-          )}
 
           {showResults && (
             <section className="cs-results reveal-scale" aria-labelledby="cs-results">

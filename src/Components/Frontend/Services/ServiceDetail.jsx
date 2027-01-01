@@ -26,7 +26,6 @@ const relatedProjects = {
   'ecommerce-development': ['Fonalize', 'fonalize-brand-website'],
   'wordpress-development': ['Prime Safari Dubai', 'prime-safari-dubai'],
   'react-development': ['GetSalons', 'getsalons'],
-  'seo-services': ['Fonalize search campaign', 'fonalize-seo-campaign'],
   'ai-automation-services': ['Salon appointment voice agent', 'ai-voice-agent-salon'],
   'n8n-automation': ['AI automation suite', 'ai-automation-suite'],
 };
